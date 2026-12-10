@@ -15,7 +15,6 @@
   --warm:#b45309; --amber:#fef3c7; --amber-line:#fcd34d;
   --green:#15803d; --green-bg:#dcfce7;
   --red:#b91c1c; --red-bg:#fee2e2;
-  --purple:#6d28d9; --purple-bg:#ede9fe;
   --radius:14px; --shadow:0 4px 16px rgba(15,41,66,.06);
   --small:0.875rem;
 }
@@ -88,6 +87,21 @@ section+section{margin-top:3rem}
 .brief p+p{margin-top:.45rem}
 .source-links{display:flex;gap:.35rem .8rem;flex-wrap:wrap;margin-top:.5rem;font-size:.82rem}
 .source-links a{overflow-wrap:anywhere}
+
+/* Presentation Schedule Card */
+.talk-card{margin-top:1rem;background:var(--sheet);border:1px solid #93c5fd;border-top:4px solid var(--accent);border-radius:var(--radius);padding:1.2rem 1.35rem;box-shadow:var(--shadow)}
+.talk-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem}
+.talk-head h3{font-size:1.08rem;color:var(--navy)}
+.talk-head span{font-size:.82rem;color:var(--muted);font-weight:650}
+.talk-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.talk-table th,.talk-table td{padding:.65rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.talk-table th{background:#eff6ff;color:var(--navy);font-weight:750;font-size:.82rem;white-space:nowrap}
+.talk-table tr:last-child td{border-bottom:0}
+.talk-room{display:inline-block;background:var(--navy);color:#fde68a;font-weight:750;font-size:.78rem;padding:.15rem .5rem;border-radius:6px;margin-top:.25rem}
+.talk-id{display:inline-block;background:var(--accent-bg);color:#0369a1;font-weight:700;font-size:.78rem;padding:.12rem .45rem;border-radius:6px;margin-right:.35rem}
+.talk-title{font-weight:700;color:var(--ink);display:block;margin-top:.25rem}
+.talk-meta{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.talk-tip{margin-top:.85rem;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:.75rem 1rem;font-size:.88rem;color:var(--navy)}
 
 .rows{margin-top:1rem;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.95fr) minmax(0,2.45fr);gap:1rem;padding:.95rem 1.2rem;align-items:start}
@@ -203,6 +217,10 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--mute
   .wrap{width:calc(100% - 24px)}
   .hero-inner,.brief{grid-template-columns:1fr}
   .brief>div+div{border-left:0;border-top:1px solid var(--line)}
+  .talk-table thead{display:none}
+  .talk-table,.talk-table tbody,.talk-table tr,.talk-table td{display:block;width:100%}
+  .talk-table tr{padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .talk-table td{padding:.25rem 0;border-bottom:0}
   .row{grid-template-columns:1fr 1fr;row-gap:.45rem}
   .row .row-notes{grid-column:1/-1}
   .row.heading{display:none}
@@ -240,7 +258,7 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--mute
 <header class="hero">
   <div class="wrap hero-inner">
     <div>
-      <div class="hero-badge">AIAA SciTech 2027 · 學生早鳥票已購 · 住宿排除 Hyatt</div>
+      <div class="hero-badge">AIAA SciTech 2027 · 學生早鳥票已購 · 3 場發表已排定 · 住宿排除 Hyatt</div>
       <h1>AIAA SciTech 2027<span>佛州行前企劃與查核指南</span></h1>
       <p class="trip-time">2027 年 1 月 7–21 日（15 日） · <time datetime="2026-12-10">2026/12/10 交叉查核更新版</time></p>
     </div>
@@ -279,7 +297,7 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--mute
     <a class="kpi green" href="#conference">
       <div class="kpi-label">AIAA 學生早鳥票</div>
       <div class="kpi-val">已完成（US$249）</div>
-      <div class="kpi-sub">含週一–五議程、展場與 1/12 歡迎酒會</div>
+      <div class="kpi-sub">3 場發表已排定（1/13–15 下午 · Celebration 廳）</div>
     </a>
     <a class="kpi blue" href="#budget-calc">
       <div class="kpi-label">單人預估總花費（即時試算）</div>
@@ -409,6 +427,71 @@ footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--mute
         <div class="source-links"><a href="https://scitech.aiaa.org/registration/" target="_blank" rel="noopener">AIAA 註冊費率</a><a href="#lodging">查看平價住宿候選</a></div>
       </div>
     </div>
+
+    <div class="talk-card">
+      <div class="talk-head">
+        <h3>三人論文發表時刻表（美東時間 EST · Hyatt Regency Orlando）</h3>
+        <span>NCKU 團隊 · 皆排於下午時段</span>
+      </div>
+      <table class="talk-table">
+        <thead>
+          <tr>
+            <th style="width:19%">日期與時間（EST）</th>
+            <th style="width:20%">發表人與單位</th>
+            <th>論文編號、場次與題目</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong class="num">1/13（三）16:10–16:30</strong><br>
+              <span class="talk-room">Celebration 7</span>
+            </td>
+            <td>
+              <strong>Chen Yan Yang</strong><br>
+              <span class="subtle">NCKU</span>
+            </td>
+            <td>
+              <span class="talk-id">AIAA-2027-1880</span><span class="subtle">順位 0003 · LP-11: Liquid Propulsion Component D...（Technical Paper Session）</span>
+              <span class="talk-title">The Observation of Flame Distribution Affected by Swirling Effect among the Liquid Cyclonic Injection Elements</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong class="num">1/14（四）16:10–16:30</strong><br>
+              <span class="talk-room">Celebration 4</span>
+            </td>
+            <td>
+              <strong>Chen An Wang</strong><br>
+              <span class="subtle">National Cheng Kung University</span>
+            </td>
+            <td>
+              <span class="talk-id">AIAA-2027-2598</span><span class="subtle">順位 0003 · PC-33: Spray and Droplets I（Technical Paper Session）</span>
+              <span class="talk-title">The Observation of Liquid Prefilming Atomization by Double-layer Air Blast</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong class="num">1/15（五）14:00–14:20</strong><br>
+              <span class="talk-room">Celebration 9</span>
+            </td>
+            <td>
+              <strong>Ming Han Jiang</strong><br>
+              <span class="subtle">National Cheng Kung University</span>
+            </td>
+            <td>
+              <span class="talk-id">AIAA-2027-3037</span><span class="subtle">順位 0004</span>
+              <span class="talk-title">The Design and Performance Test of a 50-lbf H₂O₂/W2JP Hypergolic Liquid Rocket Engine</span>
+              <div class="talk-meta">共同作者：Ming Han Jiang*, Zhe-Wei Lin, Yu-Ta Chen</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="talk-tip">
+        <strong>會場動線提醒：</strong>三位皆排於不同天的下午時段且都在 <strong>Celebration 廳（7、4、9）</strong>，上午時段未被卡死，可彈性安排議程或休息。建議 <strong>1/12（二）下午領證時一併先勘查 Celebration 4、7、9 會議廳與 Speaker Ready Room 位置</strong>，並確認簡報檔案上傳規範。
+      </div>
+    </div>
+
     <div id="conference-data"></div>
   </section>
 
@@ -642,10 +725,10 @@ const itinerary = [
   [9,'六','會前','甘迺迪太空中心（KSC）必去全日','09:00 開園即入場。優先參觀 Atlantis 太空梭展館、園區巴士導覽前往阿波羅／農神 5 號中心、39 號發射台觀景。傍晚順遊免費的 Space View Park 或可可海灘碼頭。','泰特斯維爾／可可海灘',['ksc','kscp','spacePark']],
   [10,'日','會前','Valiant 航空館 → 聖奧古斯丁與聖馬可堡','上午參觀 Valiant Air Command 航空館（可飛古董軍機與修復機庫）。午後沿 I-95 北上美國最古城市聖奧古斯丁，於聖馬可堡現場啟用 US$250 非居民國家公園年票（涵蓋全車三人）。American Space Museum 週日休館勿白跑。','聖奧古斯丁／戴通納一帶',['valiant','fort','digital','asm']],
   [11,'一','會前','戴通納賽道 ＋ 藍泉州立公園（或改參加 AIAA CAP）','上午戴通納賽道導覽＋賽車名人堂；午後至藍泉州立公園賞 1 月避冬野生海牛（須提前 60 天上網預約車位，平日人潮遠少於 MLK 連假）。若優先參加 AIAA CAP／Night CAP 則留在奧蘭多。','奧蘭多平價旅館',['daytona','blueReserve','cap']],
-  [12,'二','研討會','溫特帕克半日 ＋ AIAA 領證與歡迎酒會','上午溫特帕克搭 Scenic Boat Tour 湖泊遊船、參觀 Morse Museum（週二開放，帶台灣英文學生證可試 $3 票）。下午進駐國際大道平價旅館、至 Hyatt 領取識別證並參加 17:30–19:00 歡迎酒會。','國際大道平價旅館（如 Rosen Inn）',['boat','morse','expo','rosenPointe']],
-  [13,'三','研討會','AIAA SciTech 技術議程與展場','白天參加議程與展場（08:45–16:00）。晚間空檔可搭 I-RIDE Trolley 至 ICON Park（免費入場／4–7 樓免費停車）或逛 Disney Springs。','國際大道平價旅館',['program','expo','eye','springs']],
-  [14,'四','研討會','AIAA SciTech 技術議程與展場末日','展場開放至 14:00。依個人 Planner 參與發表與技術場次。','國際大道平價旅館',['program','expo']],
-  [15,'五','研討會','AIAA SciTech 最終日與奧蘭多採買','完成最後一日議程，傍晚至 Orlando International Premium Outlets 或 Mall at Millenia 逛街補給。','國際大道平價旅館',['program','outlets','millenia']],
+  [12,'二','研討會','溫特帕克半日 ＋ AIAA 領證、勘場與歡迎酒會','上午溫特帕克搭 Scenic Boat Tour 湖泊遊船、參觀 Morse Museum（週二開放，帶台灣英文學生證可試 $3 票）。下午進駐國際大道平價旅館（如 Rosen Inn）、至 Hyatt 領證並先勘查 Celebration 4/7/9 會議廳與 Speaker Ready Room 位置，17:30–19:00 參加全體歡迎酒會。','國際大道平價旅館（如 Rosen Inn）',['boat','morse','expo','rosenPointe']],
+  [13,'三','研討會','AIAA 議程與展場 ＋【發表 1】Chen Yan Yang（16:10）','白天參加議程與 Expo Hall（08:45–16:00）。【重點發表】16:10–16:30 EST 於 Celebration 7 由 Chen Yan Yang 發表 AIAA-2027-1880（LP-11，順位 0003，建議 15:30 前入座）。16:30 結束後晚間可搭 I-RIDE Trolley 至 ICON Park（免費入場／4–7 樓免費停車）或逛 Disney Springs 用餐。','國際大道平價旅館',['program','expo','eye','springs']],
+  [14,'四','研討會','AIAA 議程與展場末日 ＋【發表 2】Chen An Wang（16:10）','上午與中午參加議程及 Expo Hall 末日（08:45–14:00），14:00–15:30 緩衝演練。【重點發表】16:10–16:30 EST 於 Celebration 4 由 Chen An Wang 發表 AIAA-2027-2598（PC-33: Spray and Droplets I，順位 0003）。傍晚結束後自由活動。','國際大道平價旅館',['program','expo']],
+  [15,'五','研討會','AIAA 最終日 ＋【發表 3】Ming Han Jiang（14:00）→ 慶功採買','上午最後一日議程，中午準備。【重點發表】14:00–14:20 EST 於 Celebration 9 由 Ming Han Jiang 發表 AIAA-2027-3037（順位 0004）。14:20 三人發表全數完工，15:00 後可前往 Orlando International Premium Outlets 或 Mall at Millenia 慶功採買，晚間整理行李備戰隔日南下。','國際大道平價旅館',['program','outlets','millenia']],
   [16,'六','會後','Bok Tower Gardens → 南下邁阿密','上午自奧蘭多南下約 1 小時，停留 Bok Tower Gardens 聆聽 13:00 歌唱塔 60 口編鐘演奏。午後續行約 3 小時抵邁阿密（避開 MLK 連假首日往 Key West 的塞車潮）。','邁阿密平價旅館',['bokFaq','holiday']],
   [17,'日','會後','維斯蓋亞莊園、Wynwood 與邁阿密街區','上午參觀維斯蓋亞莊園（避開週二休館）；下午走訪 Wynwood Walls（18+ 成人 $12，戶外街區免費）、南海灘裝飾藝術區（Art Deco）與小哈瓦那。','邁阿密平價旅館',['viz','wyn','mbGarage','little']],
   [18,'一','會後','大沼澤地國家公園 → 傍晚逆向南下基韋斯特','MLK 聯邦假日。出示國家公園年票免費進入大沼澤地（Shark Valley 導覽車或 Anhinga Trail，另可外圍搭汽船）。約 15:00–16:00 沿 US-1 逆向南下，與收假北返車潮錯開。','基韋斯特（若超預算改住 Marathon）',['holiday','ever','tram','airboat']],
@@ -723,6 +806,7 @@ const audit = [
 const tasks = [
   ['c_aiaa_done','完成 AIAA SciTech 2027 學生早鳥票註冊（US$249）'],
   ['c_aiaa_print','列印紙本：AIAA 註冊確認信、論文接受證明與回程機票'],
+  ['c_slides','確認 AIAA 簡報檔案上傳／Speaker Ready Room 規範，備妥 USB 與雲端雙份簡報（1/13 16:10、1/14 16:10、1/15 14:00）'],
   ['c_esta','申請 ESTA（US$40.62）並列印紙本核准頁'],
   ['c_military','（如適用）申請役男短期出境核准通知單並列印紙本'],
   ['c_bluespring','【急迫】上佛州州立公園官網搶訂 1/11 藍泉州立公園車輛名額'],
