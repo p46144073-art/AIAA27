@@ -1,1103 +1,1994 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="description" content="AIAA SciTech Forum 2027 佛州行前企劃、航班租車、住宿預算與總花費試算指南。">
-<title>AIAA SciTech 2027｜佛州行前企劃與查核指南</title>
-<style>
-:root{
-  --navy:#0f2942; --navy-deep:#091b2e; --navy-soft:#1b3b5a;
-  --ink:#152536; --body:#33495e; --muted:#5a7184;
-  --page:#f1f5f9; --sheet:#ffffff; --line:#d8e2ec;
-  --accent:#0284c7; --accent-bg:#e0f2fe;
-  --warm:#b45309; --amber:#fef3c7; --amber-line:#fcd34d;
-  --green:#15803d; --green-bg:#dcfce7;
-  --red:#b91c1c; --red-bg:#fee2e2;
-  --radius:14px; --shadow:0 4px 16px rgba(15,41,66,.06);
-  --small:0.875rem;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--page);color:var(--ink);font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15.5px;line-height:1.65}
-::selection{background:#bae6fd;color:var(--navy-deep)}
-[hidden]{display:none!important}
-a{color:#0369a1;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{color:#b45309}
-:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
-h1,h2,h3,h4,p{margin:0}
-h1,h2,h3{line-height:1.3}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-time,.num,.amount,output{font-variant-numeric:tabular-nums}
-.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
-.skip{position:absolute;inset:0 auto auto 1rem;padding:.6rem 1rem;background:#fff;z-index:20;transform:translateY(-120%);border-radius:0 0 8px 8px}
-.skip:focus{transform:none}
-
-/* Hero */
-.hero{background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 55%,var(--navy-soft) 100%);color:#fff;padding:2.8rem 0 2.6rem}
-.hero-inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:2.2rem}
-.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:.28rem .75rem;border-radius:999px;font-size:.82rem;color:#e0f2fe;margin-bottom:.85rem}
-.hero h1{font-size:clamp(2.1rem,4.5vw,3.3rem);letter-spacing:-.03em;font-weight:800;line-height:1.12}
-.hero h1 span{display:block;font-size:.52em;color:#bae6fd;font-weight:600;letter-spacing:.02em;margin-top:.45em}
-.trip-time{margin-top:.9rem;color:#cbd5e1;font-size:.94rem}
-.hero-route{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:1.1rem 1.25rem;display:grid;grid-template-columns:1fr minmax(20px,.6fr) 1fr minmax(20px,.6fr) 1fr;align-items:center;text-align:center;backdrop-filter:blur(6px)}
-.hero-route strong{display:block;font-size:1.2rem;color:#fde68a;letter-spacing:.03em}
-.hero-route span{display:block;color:#e2e8f0;font-size:.78rem;margin-top:.15rem}
-.hero-route i{height:2px;background:linear-gradient(90deg,#38bdf8,#fde68a);border-radius:2px}
-.hero-route-note{color:#cbd5e1;font-size:.83rem;margin-top:.65rem;text-align:center}
-
-/* Sticky Nav */
-.topnav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;gap:.35rem;overflow-x:auto;padding:.55rem 0;scrollbar-width:thin}
-.topnav a,.print-button{white-space:nowrap;text-decoration:none;color:var(--body);padding:.45rem .85rem;border-radius:999px;font-size:.88rem;font-weight:650;transition:background .15s,color .15s}
-.topnav a:hover,.topnav a.active{background:var(--accent-bg);color:#0369a1}
-.print-button{background:var(--navy);color:#fff;border:0;margin-left:auto;padding:.45rem .95rem}
-.print-button:hover{background:var(--navy-soft)}
-
-/* Main & KPIs */
-main{padding:1.8rem 0 4.5rem}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.1rem}
-.kpi{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1.15rem;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-.kpi:hover{transform:translateY(-2px);border-color:#93c5fd}
-.kpi-label{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.kpi-val{font-size:1.35rem;font-weight:800;color:var(--navy);margin:.35rem 0 .25rem;line-height:1.25}
-.kpi-sub{font-size:.82rem;color:var(--body)}
-.kpi.green{border-top:4px solid var(--green)}
-.kpi.blue{border-top:4px solid var(--accent)}
-.kpi.amber{border-top:4px solid #d97706}
-.kpi.red{border-top:4px solid var(--red)}
-
-.alert-banner{background:var(--amber);border:1px solid var(--amber-line);border-left:5px solid #d97706;border-radius:12px;padding:.95rem 1.2rem;margin-bottom:2rem;display:flex;gap:.85rem;align-items:flex-start}
-.alert-banner strong{color:#92400e;display:block;margin-bottom:.2rem;font-size:.96rem}
-.alert-banner p{font-size:.9rem;color:#78350f}
-
-/* Sections */
-section+section{margin-top:3rem}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--line)}
-.section-head h2{font-size:clamp(1.38rem,2.5vw,1.75rem);color:var(--navy);letter-spacing:-.02em}
-.section-head p,.subtle{color:var(--muted);font-size:var(--small)}
-
-/* Cards & Rows */
-.brief{display:grid;grid-template-columns:1.2fr .8fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--sheet);box-shadow:var(--shadow)}
-.brief>div{padding:1.2rem 1.35rem}
-.brief>div+div{border-left:1px solid var(--line);background:#f8fafc}
-.brief h3{font-size:1.05rem;color:var(--navy);margin-bottom:.4rem}
-.brief p+p{margin-top:.45rem}
-.source-links{display:flex;gap:.35rem .8rem;flex-wrap:wrap;margin-top:.5rem;font-size:.82rem}
-.source-links a{overflow-wrap:anywhere}
-
-/* Presentation Schedule Card */
-.talk-card{margin-top:1rem;background:var(--sheet);border:1px solid #93c5fd;border-top:4px solid var(--accent);border-radius:var(--radius);padding:1.2rem 1.35rem;box-shadow:var(--shadow)}
-.talk-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem}
-.talk-head h3{font-size:1.08rem;color:var(--navy)}
-.talk-head span{font-size:.82rem;color:var(--muted);font-weight:650}
-.talk-table{width:100%;border-collapse:collapse;font-size:.9rem}
-.talk-table th,.talk-table td{padding:.65rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.talk-table th{background:#eff6ff;color:var(--navy);font-weight:750;font-size:.82rem;white-space:nowrap}
-.talk-table tr:last-child td{border-bottom:0}
-.talk-room{display:inline-block;background:var(--navy);color:#fde68a;font-weight:750;font-size:.78rem;padding:.15rem .5rem;border-radius:6px;margin-top:.25rem}
-.talk-id{display:inline-block;background:var(--accent-bg);color:#0369a1;font-weight:700;font-size:.78rem;padding:.12rem .45rem;border-radius:6px;margin-right:.35rem}
-.talk-title{font-weight:700;color:var(--ink);display:block;margin-top:.25rem}
-.talk-meta{font-size:.82rem;color:var(--muted);margin-top:.2rem}
-.talk-tip{margin-top:.85rem;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:.75rem 1rem;font-size:.88rem;color:var(--navy)}
-
-.rows{margin-top:1rem;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.95fr) minmax(0,2.45fr);gap:1rem;padding:.95rem 1.2rem;align-items:start}
-.row+.row{border-top:1px solid var(--line)}
-.row.heading{padding-block:.6rem;background:#e8f0f7;font-size:.82rem;font-weight:750;color:var(--navy)}
-.row h3{font-size:.98rem;color:var(--ink)}
-.row small{color:var(--muted);font-size:.8rem}
-.row p,.timeline p{color:var(--body);font-size:.93rem}
-.amount{font-size:1rem;font-weight:750;color:var(--navy);display:block;overflow-wrap:anywhere}
-
-/* Tags */
-.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:.12rem .48rem;margin-top:.3rem;line-height:1.45}
-.tag.verified{background:var(--green-bg);color:var(--green)}
-.tag.done{background:#15803d;color:#fff}
-.tag.updated{background:var(--red-bg);color:var(--red)}
-.tag.dynamic{background:var(--amber);color:#92400e}
-.tag.quote{background:var(--accent-bg);color:#0369a1}
-.tag.pending{background:#e2e8f0;color:#334155}
-
-/* Filter Tools */
-.tools{display:flex;align-items:end;flex-wrap:wrap;gap:.7rem;margin:.85rem 0}
-.tools label{display:grid;gap:.25rem;font-size:.82rem;font-weight:700;color:var(--navy)}
-.tools input,.tools select,.calc input,.calc select{border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:.48rem .7rem;min-height:40px;font-size:.92rem}
-.tools input{width:min(100%,22rem);min-width:12rem}
-.tools .count{align-self:center;color:var(--muted);font-size:var(--small);margin-left:auto}
-.empty{padding:1.2rem;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px solid var(--line)}
-
-/* Timeline */
-.timeline{margin:0;padding:0;list-style:none;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.timeline li{display:grid;grid-template-columns:minmax(6.2rem,.85fr) minmax(0,3.1fr) minmax(0,1.25fr);gap:1rem;padding:.95rem 1.2rem;align-items:start}
-.timeline li+li{border-top:1px solid var(--line)}
-.timeline li[data-type="研討會"]{background:#f0f9ff}
-.timeline li[data-type="返程"]{background:#fffbeb}
-.timeline h3{font-size:1rem;color:var(--navy);margin-bottom:.25rem}
-.timeline time{font-weight:800;color:var(--navy);display:block}
-.stay{font-size:.86rem;color:var(--muted);background:#f8fafc;padding:.45rem .65rem;border-radius:8px;border:1px solid #e2e8f0}
-.stay b{display:block;color:var(--navy);font-size:.78rem;margin-bottom:.1rem}
-
-/* Calculators & Notes */
-.note,.calc{border-radius:var(--radius);border:1px solid var(--line);padding:1.2rem 1.35rem;background:var(--sheet);margin-top:1rem;box-shadow:var(--shadow)}
-.note.soft{background:#f0f7ff;border-color:#bfdbfe}
-.note.warm{background:var(--amber);border-color:var(--amber-line)}
-.note h3,.calc h3{font-size:1.08rem;color:var(--navy);margin-bottom:.4rem}
-.note p+p{margin-top:.5rem}
-.calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:.8rem 0}
-.calc-grid label{display:grid;gap:.25rem;font-size:.84rem;font-weight:650;color:var(--body)}
-.calc input,.calc select{width:100%}
-.calc-out{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:.85rem 1rem;font-weight:750;color:var(--navy);font-size:1.05rem;margin-top:.6rem}
-
-/* Total Cost Estimator */
-.cost-shell{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;box-shadow:var(--shadow)}
-.cost-top-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem}
-.toggle-pill{display:inline-flex;align-items:center;gap:.5rem;background:#f0fdf4;border:1px solid #86efac;padding:.45rem .85rem;border-radius:999px;font-size:.88rem;font-weight:700;color:#166534;cursor:pointer}
-.toggle-pill input{width:17px;height:17px;accent-color:#15803d}
-.cost-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
-.cost-card{border-radius:12px;padding:1.05rem 1.15rem;border:1px solid var(--line);background:#f8fafc}
-.cost-card.primary{background:linear-gradient(135deg,#0f2942,#1e40af);color:#fff;border:0}
-.cost-card.primary .c-lbl,.cost-card.primary .c-sub{color:#dbeafe}
-.cost-card.secondary{background:#f0f9ff;border-color:#7dd3fc}
-.c-lbl{font-size:.8rem;font-weight:700;color:var(--muted)}
-.c-num{font-size:1.55rem;font-weight:850;margin:.25rem 0;letter-spacing:-.02em}
-.c-sub{font-size:.82rem;color:var(--body)}
-
-.bar-wrap{margin:1.1rem 0 1.35rem}
-.bar-track{display:flex;height:18px;border-radius:999px;overflow:hidden;background:#e2e8f0}
-.bar-seg{height:100%;transition:width .25s ease}
-.bar-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:.55rem;font-size:.82rem;color:var(--body)}
-.bar-legend span{display:inline-flex;align-items:center;gap:.35rem}
-.bar-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
-
-.cost-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
-.cost-group{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1rem}
-.cost-group h4{font-size:.94rem;color:var(--navy);margin-bottom:.7rem;padding-bottom:.35rem;border-bottom:1px solid #e2e8f0}
-.field-row{display:grid;grid-template-columns:1fr 125px;gap:.6rem;align-items:center;margin-bottom:.55rem;font-size:.86rem}
-.field-row:last-child{margin-bottom:0}
-.field-row input,.field-row select{padding:.38rem .55rem;min-height:34px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;text-align:right}
-.field-row select{text-align:left}
-.ticket-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem .8rem;margin-top:.5rem}
-.ticket-checks label{display:flex;align-items:center;gap:.45rem;font-size:.84rem;color:var(--body);cursor:pointer;padding:.2rem 0}
-.ticket-checks input{width:16px;height:16px;accent-color:var(--accent);flex:none}
-
-.cost-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.8rem}
-.cost-table th,.cost-table td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left}
-.cost-table th{background:#e8f0f7;color:var(--navy);font-weight:750}
-.cost-table td.num,.cost-table th.num{text-align:right}
-.cost-table tr.total-row{background:#f0f9ff;font-weight:800;color:var(--navy)}
-
-/* Accordion & Tasks */
-.accordion details{border-bottom:1px solid var(--line);padding:.65rem 0}
-.accordion details:last-child{border-bottom:0}
-.accordion summary{cursor:pointer;font-weight:700;color:var(--navy);padding:.2rem 0}
-.accordion details p{padding:.35rem 0 .2rem 1rem;font-size:.92rem;color:var(--body)}
-.accordion details .source-links{padding-left:1rem}
-
-.tasks{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem;margin-top:.8rem;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);padding:.5rem 1.2rem;box-shadow:var(--shadow)}
-.task{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:.93rem}
-.task input{width:18px;height:18px;flex:none;margin:.2rem 0 0;accent-color:#15803d}
-.task:has(input:checked) span{color:var(--muted);text-decoration:line-through}
-.progress-row{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
-progress{height:.85rem;width:min(36vw,15rem);accent-color:#15803d}
-.btn{color:var(--navy);border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:.4rem .8rem;font-size:.86rem;font-weight:650}
-.btn:hover{background:#f1f5f9}
-.btn.danger{border-color:#fca5a5;color:var(--red);background:#fef2f2}
-
-footer{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--muted);font-size:var(--small);text-align:center}
-
-@media(max-width:920px){
-  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cost-results,.cost-inputs{grid-template-columns:1fr}
-  .ticket-checks{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:720px){
-  .wrap{width:calc(100% - 24px)}
-  .hero-inner,.brief{grid-template-columns:1fr}
-  .brief>div+div{border-left:0;border-top:1px solid var(--line)}
-  .talk-table thead{display:none}
-  .talk-table,.talk-table tbody,.talk-table tr,.talk-table td{display:block;width:100%}
-  .talk-table tr{padding:.75rem 0;border-bottom:1px solid var(--line)}
-  .talk-table td{padding:.25rem 0;border-bottom:0}
-  .row{grid-template-columns:1fr 1fr;row-gap:.45rem}
-  .row .row-notes{grid-column:1/-1}
-  .row.heading{display:none}
-  .timeline li{grid-template-columns:5.2rem minmax(0,1fr)}
-  .timeline .stay{grid-column:1/-1}
-  .tasks,.calc-grid,.ticket-checks{grid-template-columns:1fr}
-  .kpi-grid{grid-template-columns:1fr}
-}
-
-/* Print / Export PDF */
-@media print{
-  html{scroll-padding:0}
-  body{background:#fff;color:#111;font-size:9.5pt}
-  .wrap{width:100%}
-  .hero{background:#fff;color:#111;padding:.8rem 0;border-bottom:2px solid #111}
-  .hero h1 span,.trip-time,.hero-route strong,.hero-route span,.hero-route-note,.hero-badge{color:#222;border-color:#999}
-  .hero-route{border:1px solid #999;background:#fff}
-  .topnav,.tools,.skip,.btn,.cost-inputs,.cost-top-bar,.calc-grid,#price-empty{display:none!important}
-  .kpi,.rows,.timeline,.note,.calc,.cost-shell,.tasks{box-shadow:none;border-color:#bbb}
-  .kpi-grid{grid-template-columns:repeat(4,1fr)}
-  .cost-results{grid-template-columns:repeat(3,1fr)}
-  .cost-card.primary{background:#eee;color:#111;border:1px solid #888}
-  .cost-card.primary .c-lbl,.cost-card.primary .c-sub{color:#333}
-  .row:not(.heading),.timeline li,.cost-table tr{break-inside:avoid}
-  #price-data[hidden]{display:block!important}
-  .row[hidden],.timeline li[hidden]{display:grid!important}
-  a{color:#111}
-  .source-links{font-size:7.5pt}
-}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">跳至主要內容</a>
-
-<header class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <div class="hero-badge">AIAA SciTech 2027 · 學生早鳥票已購 · 3 場發表已排定 · 住宿排除 Hyatt</div>
-      <h1>AIAA SciTech 2027<span>佛州行前企劃與查核指南</span></h1>
-      <p class="trip-time">2027 年 1 月 7–21 日（15 日） · <time datetime="2026-12-10">2026/12/10 交叉查核更新版</time></p>
-    </div>
-    <div>
-      <div class="hero-route" aria-label="佛州主要路線">
-        <div><strong>MCO</strong><span>奧蘭多進</span></div>
-        <i aria-hidden="true"></i>
-        <div><strong>Keys</strong><span>跨海群島</span></div>
-        <i aria-hidden="true"></i>
-        <div><strong>MIA</strong><span>邁阿密出</span></div>
-      </div>
-      <p class="hero-route-note">華航組經西雅圖（含 1×23kg） · 日航組經東京（含 2×23kg）</p>
-    </div>
-  </div>
-</header>
-
-<nav class="topnav" aria-label="頁面目錄">
-  <div class="wrap nav-inner" id="nav-links">
-    <a href="#budget-calc">總花費試算</a>
-    <a href="#conference">研討會</a>
-    <a href="#itinerary">15 日行程</a>
-    <a href="#prices">景點與票價</a>
-    <a href="#transport">航班與租車</a>
-    <a href="#lodging">住宿與預算</a>
-    <a href="#tasks">行前待辦</a>
-    <a href="#audit">查核紀錄</a>
-    <button class="print-button" type="button" id="print">列印／存 PDF</button>
-  </div>
-</nav>
-
-<main id="main" class="wrap">
-  <noscript><p class="note warm">請開啟瀏覽器的 JavaScript 以使用互動試算、篩選與待辦進度功能。</p></noscript>
-
-  <!-- Top KPI Cards -->
-  <div class="kpi-grid">
-    <a class="kpi green" href="#conference">
-      <div class="kpi-label">AIAA 學生早鳥票</div>
-      <div class="kpi-val">已完成（US$249）</div>
-      <div class="kpi-sub">3 場發表已排定（1/13–15 下午 · Celebration 廳）</div>
-    </a>
-    <a class="kpi blue" href="#budget-calc">
-      <div class="kpi-label">單人預估總花費（即時試算）</div>
-      <div class="kpi-val num" id="kpi-cost">計算中…</div>
-      <div class="kpi-sub" id="kpi-cost-sub">點擊微調機票、租車、住宿與門票</div>
-    </a>
-    <a class="kpi amber" href="#lodging">
-      <div class="kpi-label">住宿預算上限（排除 Hyatt）</div>
-      <div class="kpi-val">NT$1,200–1,800／人晚</div>
-      <div class="kpi-sub">三人房每晚 NT$3,600–5,400 · 全程未定 TBD</div>
-    </a>
-    <a class="kpi red" href="#tasks">
-      <div class="kpi-label">目前最急迫動作</div>
-      <div class="kpi-val">藍泉預約 ＋ 開票鎖價</div>
-      <div class="kpi-sub">1/11 藍泉 60 天窗口已開 · 1/19 乾龜島渡輪停航</div>
-    </a>
-  </div>
-
-  <div class="alert-banner">
-    <div>
-      <strong>最新查核重點提示（2026/12/10 更新）</strong>
-      <p>1. <strong>無須申辦 ISIC 國際學生證</strong>：Wynwood Walls 官網已無大學生票（18 歲以上一律 US$12）；全趟僅 Morse Museum 有 US$5 學生價差（遠低於辦證費 NT$400–480），帶台灣大學英文學生證嘗試即可。2. <strong>乾龜島渡輪 1/19 維護停航</strong>且漲至 US$260，1/19 改以基韋斯特本島步行。3. <strong>華航組回程切勿選 18:09 MIA 直達</strong>（僅剩 65 分鐘趕 23:10 關櫃）。</p>
-    </div>
-  </div>
-
-  <!-- Section 1: Total Cost Estimator -->
-  <section id="budget-calc">
-    <div class="section-head">
-      <h2>互動式總花費試算</h2>
-      <p>即時連動頂部看板 · 自動儲存於本機瀏覽器 · 列印 PDF 自動輸出完整明細表</p>
-    </div>
-    <div class="cost-shell">
-      <div class="cost-top-bar">
-        <label class="toggle-pill">
-          <input type="checkbox" id="c-exclude-aiaa" checked>
-          <span>扣除已付 AIAA 學生票（US$249），僅算剩餘待付開銷</span>
-        </label>
-        <div style="display:flex;gap:.6rem;align-items:center">
-          <label style="font-size:.84rem;font-weight:700;color:var(--navy)">美元匯率
-            <input type="number" id="c-fx" value="33.09" step="0.01" style="width:76px;padding:.3rem .45rem;border:1px solid #cbd5e1;border-radius:6px;margin-left:.3rem">
-          </label>
-          <button type="button" class="btn" id="c-reset">重設預設值</button>
-        </div>
-      </div>
-
-      <div class="cost-results">
-        <div class="cost-card primary">
-          <div class="c-lbl">華航組（單人預估）</div>
-          <div class="c-num num" id="out-ci-twd">—</div>
-          <div class="c-sub num" id="out-ci-usd">—</div>
-        </div>
-        <div class="cost-card secondary">
-          <div class="c-lbl">日航組（單人預估）</div>
-          <div class="c-num num" id="out-jl-twd">—</div>
-          <div class="c-sub num" id="out-jl-usd">—</div>
-        </div>
-        <div class="cost-card">
-          <div class="c-lbl">全團三人合計（2 華航 ＋ 1 日航）</div>
-          <div class="c-num num" id="out-team-twd">—</div>
-          <div class="c-sub num" id="out-team-shared">共同分攤（車／油／年票／停車）每人：—</div>
-        </div>
-      </div>
-
-      <div class="bar-wrap">
-        <div class="bar-track" id="cost-bar"></div>
-        <div class="bar-legend" id="cost-legend"></div>
-      </div>
-
-      <div class="cost-inputs">
-        <div class="cost-group">
-          <h4>1. 機票與交通（台幣／美元）</h4>
-          <div class="field-row"><label for="c-ci-intl">華航組：台北↔西雅圖（TWD）</label><input type="number" id="c-ci-intl" value="27064" step="100"></div>
-          <div class="field-row"><label for="c-ci-dom">華航組：達美國內段 MIA 早班（TWD，含1託運）</label><input type="number" id="c-ci-dom" value="16246" step="100"></div>
-          <div class="field-row"><label for="c-jl-all">日航組：台北↔佛州 MIA 聯票（TWD，含2託運）</label><input type="number" id="c-jl-all" value="49802" step="100"></div>
-          <div class="field-row"><label for="c-car-total">Alamo 台灣版 13 天租車總價（TWD，3人分攤）</label>
-            <select id="c-car-total">
-              <option value="28377" selected>標準 SUV · 單人駕 NT$28,377</option>
-              <option value="23440">中型 SUV · 單人駕 NT$23,440</option>
-              <option value="33025">標準 SUV ＋1駕套餐 NT$33,025</option>
-              <option value="28088">中型 SUV ＋1駕套餐 NT$28,088</option>
-            </select>
-          </div>
-          <div class="field-row"><label for="c-fuel-toll">全車油資＋過路費＋TollPass（USD，3人分攤）</label><input type="number" id="c-fuel-toll" value="190" step="10"></div>
-          <div class="field-row"><label for="c-parking">全車景點＋旅館停車費合計（USD，3人分攤）</label><input type="number" id="c-parking" value="120" step="10"></div>
-        </div>
-
-        <div class="cost-group">
-          <h4>2. 住宿、餐飲與行政規費（每人）</h4>
-          <div class="field-row"><label for="c-hotel-night">每人每晚住宿預算（TWD，目標 1200–1800）</label><input type="number" id="c-hotel-night" value="1500" step="100"></div>
-          <div class="field-row"><label for="c-nights">住宿總晚數（1/7–1/20 共 14 晚）</label><input type="number" id="c-nights" value="14" min="1" max="20"></div>
-          <div class="field-row"><label for="c-food-day">每人每日餐飲與雜費（USD）</label><input type="number" id="c-food-day" value="45" step="5"></div>
-          <div class="field-row"><label for="c-esta">ESTA 規費（USD，2026/10/16 新制 $40.62）</label><input type="number" id="c-esta" value="40.62" step="1"></div>
-          <div class="field-row"><label for="c-ins">旅平險＋不便險＋國際駕照（TWD／人）</label><input type="number" id="c-ins" value="2500" step="100"></div>
-          <div class="field-row"><label for="c-nps-pass">國家公園非居民年票（USD，全車 $250÷3）</label><input type="number" id="c-nps-pass" value="250" step="10"></div>
-        </div>
-
-        <div class="cost-group" style="grid-column:1/-1">
-          <h4>3. 景點門票勾選（每人 USD，含稅估計可自行調整）</h4>
-          <div class="ticket-checks" id="c-tickets"></div>
-        </div>
-      </div>
-
-      <table class="cost-table" id="cost-breakdown-table">
-        <thead>
-          <tr><th>支出類別</th><th class="num">華航組（單人 TWD）</th><th class="num">日航組（單人 TWD）</th><th>計算基準說明</th></tr>
-        </thead>
-        <tbody id="cost-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Section 2: Conference -->
-  <section id="conference">
-    <div class="section-head">
-      <h2>研討會與會場</h2>
-      <p>所有會場時間均為美東時間（EST）</p>
-    </div>
-    <div class="brief">
-      <div>
-        <h3>1/11（一）至 1/15（五）｜Hyatt Regency Orlando</h3>
-        <p>地址：9801 International Drive, Orlando, FL 32819。原定 1/13–15 出席，1/12 下午可提前領證並參加 17:30–19:00 全體歡迎酒會。1/11 的 CAP 與 Night CAP 與原定戴通納／藍泉同日，可視需求二選一。</p>
-        <div class="source-links"><a href="https://scitech.aiaa.org/" target="_blank" rel="noopener">AIAA 官方首頁</a><a href="https://scitech.aiaa.org/hotel-travel/" target="_blank" rel="noopener">會場與交通</a><a href="https://eppro01.ativ.me/web/planner.php?id=AIAASCITECH27" target="_blank" rel="noopener">2027 議程規劃器</a></div>
-      </div>
-      <div>
-        <h3>學生早鳥 US$249（已購買）</h3>
-        <p>原定早鳥截止 2026/12/14，目前已全員完成註冊。會議期間<strong>不住 Hyatt Regency Orlando</strong>，改住國際大道沿線平價雙床旅館（每人每晚 NT$1,200–1,800），搭 I-RIDE Trolley（$2/趟）或自駕往返會場。</p>
-        <div class="source-links"><a href="https://scitech.aiaa.org/registration/" target="_blank" rel="noopener">AIAA 註冊費率</a><a href="#lodging">查看平價住宿候選</a></div>
-      </div>
-    </div>
-
-    <div class="talk-card">
-      <div class="talk-head">
-        <h3>三人論文發表時刻表（美東時間 EST · Hyatt Regency Orlando）</h3>
-        <span>NCKU 團隊 · 皆排於下午時段</span>
-      </div>
-      <table class="talk-table">
-        <thead>
-          <tr>
-            <th style="width:19%">日期與時間（EST）</th>
-            <th style="width:20%">發表人與單位</th>
-            <th>論文編號、場次與題目</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <strong class="num">1/13（三）16:10–16:30</strong><br>
-              <span class="talk-room">Celebration 7</span>
-            </td>
-            <td>
-              <strong>Chen Yan Yang</strong><br>
-              <span class="subtle">NCKU</span>
-            </td>
-            <td>
-              <span class="talk-id">AIAA-2027-1880</span><span class="subtle">順位 0003 · LP-11: Liquid Propulsion Component D...（Technical Paper Session）</span>
-              <span class="talk-title">The Observation of Flame Distribution Affected by Swirling Effect among the Liquid Cyclonic Injection Elements</span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong class="num">1/14（四）16:10–16:30</strong><br>
-              <span class="talk-room">Celebration 4</span>
-            </td>
-            <td>
-              <strong>Chen An Wang</strong><br>
-              <span class="subtle">National Cheng Kung University</span>
-            </td>
-            <td>
-              <span class="talk-id">AIAA-2027-2598</span><span class="subtle">順位 0003 · PC-33: Spray and Droplets I（Technical Paper Session）</span>
-              <span class="talk-title">The Observation of Liquid Prefilming Atomization by Double-layer Air Blast</span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <strong class="num">1/15（五）14:00–14:20</strong><br>
-              <span class="talk-room">Celebration 9</span>
-            </td>
-            <td>
-              <strong>Ming Han Jiang</strong><br>
-              <span class="subtle">National Cheng Kung University</span>
-            </td>
-            <td>
-              <span class="talk-id">AIAA-2027-3037</span><span class="subtle">順位 0004</span>
-              <span class="talk-title">The Design and Performance Test of a 50-lbf H₂O₂/W2JP Hypergolic Liquid Rocket Engine</span>
-              <div class="talk-meta">共同作者：Ming Han Jiang*, Zhe-Wei Lin, Yu-Ta Chen</div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="talk-tip">
-        <strong>會場動線提醒：</strong>三位皆排於不同天的下午時段且都在 <strong>Celebration 廳（7、4、9）</strong>，上午時段未被卡死，可彈性安排議程或休息。建議 <strong>1/12（二）下午領證時一併先勘查 Celebration 4、7、9 會議廳與 Speaker Ready Room 位置</strong>，並確認簡報檔案上傳規範。
-      </div>
-    </div>
-
-    <div id="conference-data"></div>
-  </section>
-
-  <!-- Section 3: 15-Day Itinerary -->
-  <section id="itinerary">
-    <div class="section-head">
-      <h2>15 日行程表（1/7–1/21）</h2>
-      <p>日期以活動所在地為準，住宿依入住夜列出 · 已避開各館休館日與連假塞車方向</p>
-    </div>
-    <div class="tools">
-      <label>顯示階段
-        <select id="phase">
-          <option value="all">全部 15 天</option>
-          <option>抵達</option>
-          <option>會前</option>
-          <option>研討會</option>
-          <option>會後</option>
-          <option>返程</option>
-        </select>
-      </label>
-      <span class="count" id="day-count" role="status"></span>
-    </div>
-    <ol id="days" class="timeline"></ol>
-  </section>
-
-  <!-- Section 4: Prices & Attractions -->
-  <section id="prices">
-    <div class="section-head">
-      <h2>景點、門票與停車查核</h2>
-      <p>已更新 Wynwood Walls（18+ $12 無大學生票）與 Morse Museum（無需 ISIC）</p>
-    </div>
-    <div class="tools">
-      <label>搜尋關鍵字<input id="price-search" type="search" placeholder="例如：學生、停車、海牛、免費"></label>
-      <label>分類
-        <select id="price-cat">
-          <option value="all">全部類別</option>
-          <option>主行程</option>
-          <option>主題樂園</option>
-          <option>備案</option>
-          <option>市區與停車</option>
-        </select>
-      </label>
-      <label>查核狀態
-        <select id="price-status">
-          <option value="all">全部狀態</option>
-          <option value="verified">官方費率</option>
-          <option value="updated">已修正／補充</option>
-          <option value="dynamic">依日期浮動</option>
-        </select>
-      </label>
-      <span class="count" id="price-count" role="status"></span>
-    </div>
-    <div id="price-data"></div>
-    <p class="empty" id="price-empty" hidden>找不到符合的項目，請調整關鍵字或篩選條件。</p>
-
-    <div class="calc">
-      <h3>國家公園非居民年票試算（大沼澤地 ＋ 聖馬可堡）</h3>
-      <p style="font-size:.9rem;color:var(--body)">非美國居民同乘一輛私人租車：大沼澤地每車 US$35 ＋ 16 歲以上每人 US$100；聖馬可堡每人 US$15（單張年票涵蓋持票人與最多共 4 名成人）。</p>
-      <div class="calc-grid">
-        <label>16 歲以上非居民人數<input type="number" id="adults" min="1" max="15" step="1" value="3"></label>
-        <label>年票購買方式
-          <select id="pass-fee">
-            <option value="0">現場購買／數位年票（免運費）</option>
-            <option value="7.5">USGS 實體郵寄（加 US$7.50）</option>
-          </select>
-        </label>
-      </div>
-      <div class="calc-out" id="park-total" aria-live="polite"></div>
-      <div class="source-links"><a href="https://www.nps.gov/ever/planyourvisit/fees.htm" target="_blank" rel="noopener">大沼澤地 NPS 費率</a><a href="https://www.nps.gov/casa/planyourvisit/fees.htm" target="_blank" rel="noopener">聖馬可堡 NPS 費率</a><a href="https://www.recreation.gov/pass/" target="_blank" rel="noopener">Recreation.gov 數位年票</a></div>
-    </div>
-  </section>
-
-  <!-- Section 5: Flights & Car Rental -->
-  <section id="transport">
-    <div class="section-head">
-      <h2>航班、行李與 Alamo 租車指南</h2>
-      <p>航班為當地時間 · 含 25 歲單人駕駛省 NT$16,600 評估與過路費規則</p>
-    </div>
-    <div id="transport-data"></div>
-    <div class="note accordion" id="connections">
-      <h3>轉機、失接應對 SOP 與西雅圖過夜評估</h3>
-      <div id="sop-data"></div>
-    </div>
-  </section>
-
-  <!-- Section 6: Lodging & Budget -->
-  <section id="lodging">
-    <div class="section-head">
-      <h2>住宿候選、預算與行前文件</h2>
-      <p>全程住宿狀態：<strong>未定 TBD</strong> · 已排除高價 Hyatt Regency Orlando</p>
-    </div>
-
-    <div class="calc">
-      <h3>平價住宿預算試算器（目標：每人每晚 NT$1,200–1,800）</h3>
-      <p style="font-size:.9rem;color:var(--body)">輸入單人預算與同房人數，即時換算每房每晚含稅＋停車之美元上限（依臺銀即期賣出 33.09 估算）。</p>
-      <div class="calc-grid">
-        <label>每人每晚預算上限（TWD）<input type="number" id="h-per-person" value="1800" min="800" max="5000" step="100"></label>
-        <label>同房人數<input type="number" id="h-people" value="3" min="1" max="6" step="1"></label>
-        <label>會議期間晚數（1/12–1/16）<input type="number" id="h-nights" value="4" min="1" max="14" step="1"></label>
-      </div>
-      <div class="calc-out" id="hotel-budget-out" aria-live="polite"></div>
-      <div class="source-links"><a href="https://rate.bot.com.tw/xrt" target="_blank" rel="noopener">臺灣銀行牌告匯率</a></div>
-    </div>
-
-    <div id="hotel-data"></div>
-    <div id="admin-data"></div>
-  </section>
-
-  <!-- Section 7: Tasks -->
-  <section id="tasks">
-    <div class="section-head">
-      <h2>行前待辦清單</h2>
-      <p id="save-note">勾選進度自動儲存於本機瀏覽器</p>
-    </div>
-    <div class="progress-row">
-      <progress id="progress" aria-label="行前待辦完成進度"></progress>
-      <strong id="progress-label" aria-live="polite"></strong>
-      <button class="btn" id="reset" type="button">重設進度（按兩下確認）</button>
-    </div>
-    <div class="tasks" id="task-data"></div>
-  </section>
-
-  <!-- Section 8: Audit Log -->
-  <section id="audit">
-    <div class="section-head">
-      <h2>事實查核與修正紀錄</h2>
-      <p>所有金額、法規與停航異動之交叉查證備忘</p>
-    </div>
-    <div id="audit-data"></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">AIAA SciTech 2027 佛州行前企劃 · 查核基準日 2026/12/10 · 單一 HTML 檔可離線開啟或部署至 GitHub Pages / Cloudflare Pages</div>
-</footer>
-
-<script>
-const sources = {
-  aiaa:['AIAA 2027 官網','https://scitech.aiaa.org/'],
-  reg:['AIAA 註冊費率','https://scitech.aiaa.org/registration/'],
-  expo:['AIAA 展場時間','https://scitech.aiaa.org/sponsor-exhibit/expo-hall-hours/'],
-  cap:['AIAA CAP 活動頁','https://scitech.aiaa.org/program/career-accelerator-program/'],
-  release:['AIAA 官方新聞稿','https://aiaa.org/2026/11/18/aiaa-scitech-forum-2027-to-address-resilience-in-a-changing-world/'],
-  program:['2027 議程規劃器','https://eppro01.ativ.me/web/planner.php?id=AIAASCITECH27'],
-  housing:['AIAA 會場交通','https://scitech.aiaa.org/hotel-travel/'],
-  rosenPointe:['Rosen Inn Pointe 官網','https://www.roseninn9000.com/rooms/deluxe-double-room-with-two-double-beds'],
-  rosenPointeTerms:['Rosen Pointe 停車與規定','https://www.roseninn9000.com/faq'],
-  rosenIntl:['Rosen Inn International','https://www.roseninn7600.com/rooms/deluxe-double-room-with-two-double-beds'],
-  rosenIntlFees:['Rosen Intl 停車費','https://www.roseninn7600.com/services-and-amenities'],
-  daysInn:['Days Inn 會展中心店','https://www.wyndhamhotels.com/days-inn/orlando-florida/days-inn-orlando-convention-center-international-drive'],
-  holiday:['美國聯邦假日 OPM','https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/'],
-  ksc:['KSC 官方售票','https://tickets.kennedyspacecenter.com/webstore/shop/viewitems.aspx?c=admission&cg=consumer'],
-  kscp:['KSC 停車資訊','https://www.kennedyspacecenter.com/info/plan-your-visit/travel-information-and-parking/'],
-  valiant:['Valiant 航空館','https://www.valiantaircommand.com/tickets'],
-  fort:['聖馬可堡 NPS','https://www.nps.gov/casa/planyourvisit/fees.htm'],
-  daytona:['Daytona 賽道導覽','https://www.daytonainternationalspeedway.com/tours/'],
-  daytonaFees:['賽車名人堂票價','https://www.mshf.com/museum/know-before-you-go/index'],
-  blue:['藍泉州立公園費率','https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park/hours-fees'],
-  blueFaq:['藍泉預約問答','https://www.floridastateparks.org/learn/frequently-asked-questions-blue-spring-day-use'],
-  blueReserve:['佛州州立公園預約入口','https://reserve.floridastateparks.org/'],
-  boat:['Winter Park 遊船','https://www.scenicboattours.com/'],
-  morse:['Morse Museum 票價','https://morsemuseum.org/plan-your-visit/'],
-  bok:['Bok Tower 購票','https://boktowergardens.org/buyonlineandsave/'],
-  bokFaq:['Bok Tower 演奏時間','https://boktowergardens.org/faq/'],
-  viz:['Vizcaya 官方資訊','https://vizcaya.org/welcome/'],
-  wyn:['Wynwood Walls 票價','https://thewynwoodwalls.com/admissions'],
-  wynp:['Wynwood 停車','https://thewynwoodwalls.com/info'],
-  heming:['海明威故居票價','https://www.hemingwayhome.com/rates-info'],
-  ever:['大沼澤地 NPS','https://www.nps.gov/ever/planyourvisit/fees.htm'],
-  nps:['NPS 非居民政策','https://www.nps.gov/aboutus/nonresident-fees.htm'],
-  digital:['Recreation.gov 數位年票','https://www.recreation.gov/pass/'],
-  tram:['Shark Valley 導覽車','https://www.sharkvalleytramtours.com/tram-tours/hours-and-rates-for-shark-valley-everglades-tram-tours/'],
-  airboat:['Coopertown 汽船','https://www.coopertownairboats.com/tickets.php'],
-  disney:['迪士尼門票','https://disneyworld.disney.go.com/admission/tickets/'],
-  springs:['Disney Springs','https://www.disneysprings.com/visit/'],
-  uni:['環球影城門票','https://www.universalorlando.com/web/en/us/tickets-packages/park-tickets'],
-  uniParking:['環球影城停車','https://www.universalorlando.com/web/en/us/plan-your-visit/hours-information/directions-and-parking'],
-  sea:['SeaWorld 門票','https://seaworld.com/orlando/tickets/'],
-  asm:['American Space Museum','https://americanspacemuseum.org/visit'],
-  merritt:['Merritt Island 保護區','https://www.fws.gov/locations/merritt-island-national-wildlife-refuge'],
-  three:['三姐妹泉票價','https://www.crystalriverfl.org/1327/Ticket-Information'],
-  dry:['Yankee Freedom 渡輪','https://www.drytortugas.com/tickets/'],
-  dryClosed:['乾龜島停航公告','https://www.drytortugas.com/stand-by-waitlist/'],
-  dryAir:['乾龜島水上飛機','https://keywestseaplanecharters.com/rates/'],
-  eye:['ICON Park 摩天輪','https://iconparkorlando.com/deals/the-orlando-eye-general-admission/'],
-  spacePark:['Space View Park','https://titusville.com/m/NewsFlash/Home/Detail/1150'],
-  cocoa:['可可海灘停車','https://www.cityofcocoabeach.com/parking'],
-  outlets:['Orlando Outlets','https://www.premiumoutlets.com/outlet/orlando-international'],
-  millenia:['Mall at Millenia','https://www.mallatmillenia.com/'],
-  mbGarage:['Miami Beach 車庫','https://www.miamibeachfl.gov/city-hall/parking/parking-garages-lot-locations/parking-garage-rates/'],
-  little:['小哈瓦那指南','https://www.miamiandbeaches.com/neighborhoods/little-havana'],
-  buoy:['最南端臨時地標','https://www.cityofkeywest-fl.gov/Facilities/Facility/Details/Southernmost-Point-amp-Buoy-44'],
-  pigeon:['Pigeon Key 導覽','https://pigeonkey.net/discover/guided-tours/'],
-  trolley:['I-RIDE Trolley','https://www.internationaldriveorlando.com/iride-trolley/'],
-  ci:['華航官網','https://flights.china-airlines.com/en-tw/flights-from-taipei-to-seattle'],
-  ciCheck:['華航報到關櫃規定','https://www.china-airlines.com/tw/zh/prepare-for-the-fly/information/check-in/service'],
-  delta:['達美航空官網','https://www.delta.com/'],
-  deltaBag:['達美託運費率','https://www.delta.com/us/en/baggage/checked-baggage'],
-  deltaCheck:['達美國內報到','https://www.delta.com/content/www/en_US/traveling-with-us/check-in/requirements.html'],
-  jal:['日本航空台灣','https://www.jal.co.jp/tw/zh-tw/'],
-  jalBag:['日航國際行李','https://www.jal.co.jp/jp/en/inter/baggage/checked/'],
-  dot:['美國 DOT 退費規定','https://www.transportation.gov/individuals/aviation-consumer-protection/refunds'],
-  alamoTwReserve:['Alamo 台灣官網','https://www.alamo.tw/reserve.html'],
-  alamoTwAge:['Alamo 駕駛年齡','https://www.alamo.tw/faq/age.html'],
-  alamoMia:['Alamo MIA 24H 站點','https://www.alamo.com/en/car-rental-locations/us/fl/miami-international-airport-41av.html'],
-  alamoSkip:['Alamo Skip the Counter','https://www.alamo.com/en/reserve/skip-the-counter-lookup.html'],
-  toll:['Alamo TollPass','https://www.alamo.com/en/customer-support/car-rental-faqs/toll-fees/other-states.html'],
-  sun:['SunPass 官方問答','https://www.sunpass.com/en/support/faq.shtml'],
-  visitor:['Visitor Toll Pass','https://visitortollpass.com/faq/'],
-  mia:['MIA 租車中心','https://www.miami-airport.com/car-rentals.asp'],
-  mover:['MIA Mover 免費電車','https://www.miami-airport.com/public-transportation.asp'],
-  gsaFL:['GSA 佛州基準','https://www.gsa.gov/travel/plan-book/per-diem-rates/per-diem-rates-results?action=perdiems_report&city=&fiscal_year=2027&state=FL&zip='],
-  gsaSEA:['GSA 西雅圖基準','https://www.gsa.gov/travel/plan-book/per-diem-rates/per-diem-rates-results?action=perdiems_report&city=Seattle&fiscal_year=2027&state=WA&zip='],
-  esta:['CBP ESTA 官方','https://esta.cbp.dhs.gov/'],
-  estaFee:['ESTA FY2027 新規費','https://www.federalregister.gov/d/2026-20185'],
-  military:['役男短期出境','https://www.gov.tw/News_Content_2_371238'],
-  idp:['國際駕照申請','https://www.thb.gov.tw/cp.aspx?Create=1&n=96'],
-  isic:['ISIC 台灣辦證費','https://www.isic.com.tw/']
-};
-
-const conference = [
-  ['AIAA 學生早鳥票（已購買）','US$249（原標準 US$299）','done','含週一至週五技術議程、週二至週四展場、1/12 週二歡迎酒會。未明列線上論文集或週三／四午晚餐。請妥善保存註冊收據與確認信。',['reg']],
-  ['Expo Hall 展場與歡迎酒會','學生票內含','verified','1/12（二）13:00–19:00，17:30–19:00 為全體與會者歡迎酒會。1/13 08:45–16:00（17:00 企業夥伴酒會限受邀者）。1/14 08:45–14:00。',['reg','expo']],
-  ['CAP 與 Night CAP','1/11（一）細節待公布','updated','AIAA 公告 CAP 與 Night CAP 皆排於 1/11（一），與原定戴通納／藍泉郊遊衝突。是否免費供餐或需額外報名，依官網後續公告為準。',['cap','release','program']],
-  ['會場通勤（不住 Hyatt）','I-RIDE Trolley US$2／趟','verified','Hyatt Regency Orlando 位於國際大道 I-RIDE Trolley 第 21 站。住宿改選 Rosen Inn 等國際大道平價旅館（停車僅 $10/晚，無度假村費），免負擔 Hyatt 每日 $45+ 停車與 $50 度假村費。',['housing','trolley']]
-];
-
-const itinerary = [
-  [7,'四','抵達','華航組抵西雅圖（SEA）；日航組可選同日出發','華航 CI022 23:35 TPE→18:10 SEA，入境領行李後於西雅圖機場周邊過夜（或評估航廈過夜，但隔日國內段 08:25 起飛，強烈建議睡飯店）。日航組若選 1/7 出發，當晚 23:59 抵 MCO。','SEA 機場周邊（日航組依出發日）',['ci','deltaCheck']],
-  [8,'五','抵達','飛抵奧蘭多（MCO）取車會合','華航組搭達美 DL328 08:25 SEA→17:00 MCO 直達，落地取車（Alamo Skip the Counter）並順路採買飲水補給。日航組若 1/8 出發則 23:59 抵 MCO，搭飯店接駁車或由隊友接機會合。晚間可逛免費停車之 Disney Springs。','MCO 機場周邊（含接駁）',['delta','alamoSkip','springs']],
-  [9,'六','會前','甘迺迪太空中心（KSC）必去全日','09:00 開園即入場。優先參觀 Atlantis 太空梭展館、園區巴士導覽前往阿波羅／農神 5 號中心、39 號發射台觀景。傍晚順遊免費的 Space View Park 或可可海灘碼頭。','泰特斯維爾／可可海灘',['ksc','kscp','spacePark']],
-  [10,'日','會前','Valiant 航空館 → 聖奧古斯丁與聖馬可堡','上午參觀 Valiant Air Command 航空館（可飛古董軍機與修復機庫）。午後沿 I-95 北上美國最古城市聖奧古斯丁，於聖馬可堡現場啟用 US$250 非居民國家公園年票（涵蓋全車三人）。American Space Museum 週日休館勿白跑。','聖奧古斯丁／戴通納一帶',['valiant','fort','digital','asm']],
-  [11,'一','會前','戴通納賽道 ＋ 藍泉州立公園（或改參加 AIAA CAP）','上午戴通納賽道導覽＋賽車名人堂；午後至藍泉州立公園賞 1 月避冬野生海牛（須提前 60 天上網預約車位，平日人潮遠少於 MLK 連假）。若優先參加 AIAA CAP／Night CAP 則留在奧蘭多。','奧蘭多平價旅館',['daytona','blueReserve','cap']],
-  [12,'二','研討會','溫特帕克半日 ＋ AIAA 領證、勘場與歡迎酒會','上午溫特帕克搭 Scenic Boat Tour 湖泊遊船、參觀 Morse Museum（週二開放，帶台灣英文學生證可試 $3 票）。下午進駐國際大道平價旅館（如 Rosen Inn）、至 Hyatt 領證並先勘查 Celebration 4/7/9 會議廳與 Speaker Ready Room 位置，17:30–19:00 參加全體歡迎酒會。','國際大道平價旅館（如 Rosen Inn）',['boat','morse','expo','rosenPointe']],
-  [13,'三','研討會','AIAA 議程與展場 ＋【發表 1】Chen Yan Yang（16:10）','白天參加議程與 Expo Hall（08:45–16:00）。【重點發表】16:10–16:30 EST 於 Celebration 7 由 Chen Yan Yang 發表 AIAA-2027-1880（LP-11，順位 0003，建議 15:30 前入座）。16:30 結束後晚間可搭 I-RIDE Trolley 至 ICON Park（免費入場／4–7 樓免費停車）或逛 Disney Springs 用餐。','國際大道平價旅館',['program','expo','eye','springs']],
-  [14,'四','研討會','AIAA 議程與展場末日 ＋【發表 2】Chen An Wang（16:10）','上午與中午參加議程及 Expo Hall 末日（08:45–14:00），14:00–15:30 緩衝演練。【重點發表】16:10–16:30 EST 於 Celebration 4 由 Chen An Wang 發表 AIAA-2027-2598（PC-33: Spray and Droplets I，順位 0003）。傍晚結束後自由活動。','國際大道平價旅館',['program','expo']],
-  [15,'五','研討會','AIAA 最終日 ＋【發表 3】Ming Han Jiang（14:00）→ 慶功採買','上午最後一日議程，中午準備。【重點發表】14:00–14:20 EST 於 Celebration 9 由 Ming Han Jiang 發表 AIAA-2027-3037（順位 0004）。14:20 三人發表全數完工，15:00 後可前往 Orlando International Premium Outlets 或 Mall at Millenia 慶功採買，晚間整理行李備戰隔日南下。','國際大道平價旅館',['program','outlets','millenia']],
-  [16,'六','會後','Bok Tower Gardens → 南下邁阿密','上午自奧蘭多南下約 1 小時，停留 Bok Tower Gardens 聆聽 13:00 歌唱塔 60 口編鐘演奏。午後續行約 3 小時抵邁阿密（避開 MLK 連假首日往 Key West 的塞車潮）。','邁阿密平價旅館',['bokFaq','holiday']],
-  [17,'日','會後','維斯蓋亞莊園、Wynwood 與邁阿密街區','上午參觀維斯蓋亞莊園（避開週二休館）；下午走訪 Wynwood Walls（18+ 成人 $12，戶外街區免費）、南海灘裝飾藝術區（Art Deco）與小哈瓦那。','邁阿密平價旅館',['viz','wyn','mbGarage','little']],
-  [18,'一','會後','大沼澤地國家公園 → 傍晚逆向南下基韋斯特','MLK 聯邦假日。出示國家公園年票免費進入大沼澤地（Shark Valley 導覽車或 Anhinga Trail，另可外圍搭汽船）。約 15:00–16:00 沿 US-1 逆向南下，與收假北返車潮錯開。','基韋斯特（若超預算改住 Marathon）',['holiday','ever','tram','airboat']],
-  [19,'二','會後','基韋斯特本島全日步行','海明威故居、杜瓦街、最南端臨時地標（原廣場施工中）、馬洛里廣場日落。注意：乾龜島 Yankee Freedom 渡輪公告本日維修停航，若必去僅剩水上飛機（$527 起）。','基韋斯特／Marathon',['heming','buoy','dryClosed','dryAir']],
-  [20,'三','會後','七英里大橋北返邁阿密機場周邊','白天自駕經七英里大橋，停留免費的舊七英里橋步道賞海（登 Pigeon Key 另付 $15）。下午返抵 MIA 機場周邊飯店整理行李並早睡。','MIA 機場周邊（含接駁）',['pigeon','mia']],
-  [21,'四','返程','MIA 租車中心還車 → 搭免費 MIA Mover 離境','華航組搭 05:40（ATL 轉）或 07:15（LAX 轉）抵 SEA，寄放行李休息，最晚 23:10 完成隔日 00:10 華航 CI021 報到。日航組搭 07:57 MIA→JFK→HND→TSA 聯票返台。','飛行途中',['alamoMia','mover','ciCheck','jal']]
-];
-
-const prices = [
-  ['甘迺迪太空中心 KSC','成人 1 日 US$77＋稅','verified','必去核心。私人小客車停車另收 US$15／車。建議 09:00 開園入場，涵蓋 Atlantis 太空梭與農神 5 號中心。',['ksc','kscp'],'主行程'],
-  ['Valiant Air Command 航空博物館','線上 US$23／現場 US$25','verified','泰特斯維爾機場旁，展出可飛古董軍機與修復機庫。每日 09:00–17:00。',['valiant'],'主行程'],
-  ['聖馬可堡 Castillo de San Marcos','US$15／16 歲以上','verified','美國最古老磚石星形要塞。可在此處購買或啟用 US$250 國家公園年票（含持票人共 4 名成人免門票）。',['fort','nps'],'主行程'],
-  ['戴通納賽道導覽＋賽車名人堂','成人 US$31／人','verified','60 分鐘賽道導覽含名人堂門票（單逛名人堂 $20）；場館不收現金。',['daytona','daytonaFees'],'主行程'],
-  ['藍泉州立公園 Blue Spring','US$6／車（2–8 人）','verified','2026/7/15 起全面強制線上預約（提前 60 天開放），1/11 名額已開搶，無預約不得入場。1 月保護期僅開放木棧道賞海牛。',['blue','blueFaq','blueReserve'],'主行程'],
-  ['Winter Park Scenic Boat Tour','成人 US$20（含稅）','verified','10:00–16:00 每整點現場排隊購票發船，無網路預售，穿梭湖泊與人工運河。',['boat'],'主行程'],
-  ['Morse Museum（蒂芙尼美術館）','成人 US$8／學生 US$3','updated','價差僅 US$5（約 NT$165），不須花 NT$400–480 辦 ISIC 國際學生證；帶台灣大學英文學生證（或手機存英文在學證明）現場嘗試即可。週一休館；11–4 月週五 16:00–20:00 免費。',['morse','isic'],'主行程'],
-  ['Bok Tower Gardens','線上 US$22／現場 US$25','verified','每日 08:00–18:00，歌唱塔 60 口編鐘現場演奏為 13:00 與 15:00。',['bok','bokFaq'],'主行程'],
-  ['維斯蓋亞莊園 Vizcaya','成人修復期優惠 US$25','verified','原價 US$32，週二休館（週三至週一 09:30–16:30）。排於 1/17 週日正常開放。',['viz'],'主行程'],
-  ['Wynwood Walls（壁畫館區）','成人 18+ US$12／青少年 US$5','updated','【已修正】官網已無大學生優惠票，18 歲以上一律 US$12（僅 13–17 歲為 $5、當地居民免費），無須辦 ISIC。周邊街區壁畫免費逛，附近車庫停車約 US$20–40。',['wyn','wynp'],'主行程'],
-  ['大沼澤地國家公園 Everglades','US$35／車 ＋ US$100／非居民','verified','三人單買需 US$335；1/18 雖為 MLK 聯邦假日但非居民不免票，務必使用 US$250 非居民年票入場。',['ever','nps','holiday'],'主行程'],
-  ['非居民 America the Beautiful 年票','US$250／張（涵蓋整車）','verified','三人同遊大沼澤地（$335）＋聖馬可堡（$45）共 $380，買年票直接現省 US$130。可現場買或線上買數位版免運費。',['digital','ever','fort'],'主行程'],
-  ['海明威故居 Hemingway Home','現金 US$19（刷卡約 US$19.57）','updated','每日 09:00–17:00，刷卡／行動支付另加 3% 手續費，建議備現金。',['heming'],'主行程'],
-  ['華特迪士尼世界（備案）','1 日單園 US$119 起＋稅','dynamic','浮動票價，一般停車 US$35／日；若僅逛 Disney Springs 則免門票且免費自助停車。',['disney','springs'],'主題樂園'],
-  ['奧蘭多環球影城／Epic Universe（備案）','單園 US$124.99／Epic $139.99 起','dynamic','一般預付停車 US$35／車。Volcano Bay 水上樂園維護休園至 2027/4/1 前，1 月不開放。',['uni','uniParking'],'主題樂園'],
-  ['SeaWorld Orlando（備案）','廣告起價 US$69.99 起＋稅','dynamic','雲霄飛車與海洋生態，一般停車 US$35 起／車。',['sea'],'主題樂園'],
-  ['American Space Museum（備案）','成人 US$10','verified','週一至週六 10:00–17:00（一般週日休館），收藏早期真實發射控制面板。',['asm'],'備案'],
-  ['Merritt Island Black Point 車道（備案）','US$10／車日票','updated','【已修正】非免費，USFWS 收取 $10 日票，持有聯邦國家公園年票可折抵免付。',['merritt'],'備案'],
-  ['三姐妹泉 Three Sisters Springs（備案）','冬季非居民成人 US$20','verified','含接駁車與木棧道（11/15–3/31 冬季保護季泉道內禁泳），位於奧蘭多西北方。',['three'],'備案'],
-  ['Shark Valley 導覽車／Coopertown 汽船','導覽車 US$36／汽船 US$39','updated','均為大沼澤地園區外加體驗，不含國家公園入園費（汽船業者另列 $8 園區費）。',['tram','airboat'],'備案'],
-  ['乾龜島渡輪／水上飛機（備案）','渡輪 US$260（1/19 停航）／飛機 $527 起','updated','【重大異動】Yankee Freedom 渡輪已調漲為 $260 且 2027/1/19 維護停航；當日僅能改搭水上飛機或留本島步行。',['dry','dryClosed','dryAir'],'備案'],
-  ['奧蘭多／邁阿密免費逛街地標','步行 US$0（停車依區另計）','verified','奧蘭多：Disney Springs（免費停）、ICON Park（4–7 樓免費停，摩天輪 $29.99）、Outlets、Mall at Millenia。邁阿密：South Beach（市營車庫平日 $4/1-2h）、小哈瓦那、舊七英里橋（登 Pigeon Key $15）。',['springs','eye','outlets','mbGarage','pigeon'],'市區與停車']
-];
-
-const transport = [
-  ['華航組｜台北 ↔ 西雅圖（CI022 / CI021）','參考價 NT$27,064（依開票為準）','quote','1/7 23:35 TPE→18:10 SEA；回程 1/22 00:10 SEA→1/23 05:20 TPE。關櫃死線為起飛前 60 分鐘（23:10）。行李依艙等含 1–2 件 23kg。',['ci','ciCheck']],
-  ['華航組｜達美國內段（12/9 報價含 1×23kg）','MIA 早班 NT$16,246／晚班 $15,923','quote','去程：1/8 DL328 08:25 SEA→17:00 MCO 直達。回程（1/21）：推薦 05:40（ATL 轉 2h08m，12:38 抵 SEA）或 07:15（LAX 轉 1h10m，14:26 抵 SEA）。嚴禁選 18:09 MIA 直達（22:05 抵 SEA，僅剩 65 分鐘領行李重掛，極高失接風險）。',['delta','deltaBag']],
-  ['日航組｜台北 ↔ 佛州聯票（含 2×23kg）','MIA 回 NT$49,802／MCO 回 $48,802','quote','一本票行李直掛且享誤機保護。去程可選 1/7 或 1/8 出發（皆於當地 23:59 抵 MCO）。回程 1/21 07:57 MIA→JFK（轉 90 分同 T8）→HND（轉 70 分同 T3）→TSA。',['jal','jalBag']],
-  ['MIA 出 vs. MCO 出（全團總差價）','機票僅多 NT$1,646（三人合計）','quote','2×($16,246−$15,923)＋$1,000＝NT$1,646。免去 1/20 開 378 公里（3.5–4 小時）回奧蘭多之油資與過路費（約 US$45–55，已幾乎打平價差），強烈建議 MIA 異地還車。',['delta','jal']],
-  ['Alamo 台灣版 SUV（MCO 取／MIA 還）','標準 NT$28,377／中型 NT$23,440','quote','已含 CDW 全險＋SLP 第三人責任險＋稅費（遠勝美國官網 Enterprise $1,154 且不含 SLP）。建議升標準 SUV 裝 3 件大行李；還車時間記得改設 04:00 或 05:15。',['alamoTwReserve','alamoSkip']],
-  ['未滿 25 歲駕駛處理（省 NT$16,600）','25 歲單人駕駛最划算','updated','Alamo 對 21–24 歲額外駕駛仍收每日約 US$25＋稅年輕費，加購「+1 駕駛套餐（+NT$4,648）」無法抵免年輕費，且嚴禁私下換手（保險全數失效）。行程單日最長僅 4 小時，由 25 歲單人全程駕駛可現省約 NT$16,600。',['alamoTwAge','alamoTwReserve']],
-  ['佛州電子過路費（3 種方案規則）','Alamo TollPass 上限 US$34.65','verified','1. 最省事：直接用 Alamo TollPass（有走收費道才收 $4.95/日，整趟管理費上限 $34.65，三人平分每人僅 $11.5，實費另計）。2. 自購 SunPass Mini（$4.99 貼死）或 PRO（$14.95 可拆移，預儲 $10）。3. 免費 Visitor Toll Pass 僅限 MCO 同點還車，MIA 還車不可用。',['toll','sun','visitor']],
-  ['MIA 租車中心還車與 MIA Mover','24 小時開放 · 電車免費','verified','Alamo 於 MIA Rental Car Center（3900 NW 25th St）為 24 小時營運。還車後搭免費 MIA Mover 電車數分鐘直達主航廈第 3 層。搭 05:40 班機建議 03:45 還車；搭 07:15 建議 05:15 還車。',['mia','alamoMia','mover']]
-];
-
-const sop = [
-  ['1/7 西雅圖（SEA）機場過夜評估','達美美國國內線最早僅於起飛前 6 小時收託運行李，1/7 18:10 落地後無法提前掛隔日 08:25 行李，須推大行李留在非管制區（Landside）且寒冬無淋浴與安全睡處。長途飛行後為確保 1/8 傍晚取車自駕安全，強烈建議入住機場周邊含接駁車飯店一晚。',['deltaCheck']],
-  ['達美聯票在 LAX 或 ATL 失接','MIA–LAX/ATL–SEA 為達美單一聯票，失接免重買票，立即於 Fly Delta App 免費改簽下一班（LAX–SEA 每日 5–7 班備援充足）並用 Track My Bag 確認行李轉載。',['delta']],
-  ['跨票失接危及 00:10 華航（CI021）','分開開票無保護。若在轉機點發現改簽後預計晚於 21:45 抵 SEA，應評估直接自費改買他航（如阿拉斯加航空）飛西雅圖止損；若確定趕不上，務必在 23:10 關櫃前致電華航取消或改期，嚴防觸發 No-Show 罰金或機票作廢。',['ciCheck','dot']],
-  ['託運行李滯留轉機點','抵達 SEA 未見行李時立即向達美開立延誤證明（PIR）並查詢下一班運抵時間：若 22:00 前到則原地等領再掛華航；若晚於 23:10 則留台灣地址轉寄。護照、筆電、簡報、藥品與 1–2 天衣物務必隨身手提。',['delta','dot']],
-  ['日航同票在 JFK 或羽田 HND 失接','全段同一本票受保護。若前段延誤致趕不上羽田末班 JL099 飛松山，由日航免費改簽隔日早班機並依延誤原因協助安排過夜（台灣護照免簽入境日本）。',['jal']]
-];
-
-const hotels = [
-  ['1/12–16 首選｜Rosen Inn at Pointe Orlando','官網雙床房 US$79.43 起／晚','dynamic','9000 International Drive，可住 3–4 位成人、免度假村費、停車僅 US$10／晚含稅。歷史紀錄四晚含停車約 US$390（三人分攤約 NT$1,075／人晚），完全符合預算且近會場。',['rosenPointe','rosenPointeTerms']],
-  ['1/12–16 備案｜Rosen Inn International','歷史四晚紀錄 US$342.06（2人）','dynamic','7600 International Drive，無度假村費、停車 US$10／晚含稅。門前即為 I-RIDE Trolley 第 10 站，直達 Hyatt 第 21 站（$2/趟）。',['rosenIntl','rosenIntlFees','trolley']],
-  ['1/12–16 備案｜Days Inn Convention Center','三人四晚待報價（免費停車）','pending','9990 International Drive，主打免費停車，訂房前須核對總稅費與取消條款。',['daysInn']],
-  ['其他各站住宿狀態（1/7–1/11、1/16–1/20）','全部未定 TBD（目標 NT$1,200–1,800／人晚）','pending','西雅圖（1/7）、MCO（1/8）、太空海岸（1/9）、聖奧古斯丁（1/10）、邁阿密（1/16–17、1/20）皆以含稅與停車後每人 NT$1,800 內為目標。1/18–19 基韋斯特旺季房價極高（常破 US$280+/晚），若超預算可改住 Marathon 或 Homestead。',['gsaFL','gsaSEA']],
-  ['美國住宿通用規定（訂房必查）','主入住人年齡／押金／無隱形費','pending','1. 確認主入住人須滿 21 歲且持本人實體信用卡刷押金（約 $50–100/晚，退房 3–7 工作天解凍）。2. 比價務必算入 Tax（佛州約 12.5–13.5%）、Resort Fee 與停車費；Airbnb 須注意高額清潔費，3 人住 1–2 晚通常不如商務旅館划算。',['rosenPointeTerms']]
-];
-
-const admin = [
-  ['ESTA 電子旅行授權','核准 US$40.62／人','updated','2026/10/16 起調漲為 US$40.62。出發前務必列印紙本核准頁隨身攜帶。',['esta','estaFee']],
-  ['役男短期出境核准通知單','免費線上申請','verified','具役男身分者須於出境前線上申請並「列印紙本」隨身帶至機場查驗。',['military']],
-  ['台灣駕照正本 ＋ 國際駕照（IDP）','國際駕照規費 NT$250','verified','美國取車須同時出示兩者正本與主駕駛名下實體信用卡，單獨帶國際駕照會被拒租。',['idp']],
-  ['AIAA 註冊證明 ／ 論文接受證明','紙本列印隨身攜帶','verified','供美國海關（CBP）入境查驗參會目的使用，並附回程機票與首晚飯店訂單。',['reg']]
-];
-
-const audit = [
-  ['學生票與 ISIC 國際學生證查核（2026/12/10 新增）','無須申辦 ISIC（會虧本）','updated','經即時核對：Wynwood Walls 官網僅有 18+ 成人票（$12）與 13–17 歲青少年票（$5），無大學生票；Morse Museum 學生價差僅 $5（約 NT$165），遠低於台灣申辦 ISIC 費用（NT$400 臨櫃／NT$480 郵寄）。直接帶台灣大學英文學生證即可。',['wyn','morse','isic']],
-  ['住宿排除 Hyatt Regency Orlando','節省逾 NT$6,000–10,000／人','updated','Hyatt 一般房價高達 US$705+/晚且 2027 起度假村費 $50/晚、停車 $45/晚；改選國際大道 Rosen Inn 系列（免度假村費、停車 $10/晚）可穩定控制在每人每晚 NT$1,200–1,800 內，亦不須為了省 Hyatt 高額停車費而折騰分段租車。',['rosenPointe','rosenIntl']],
-  ['乾龜島與 Merritt Island 票價修正','渡輪 1/19 停航且漲至 $260；Black Point $10','updated','原稿乾龜島 $220 已更新為 $260 且 2027/1/19 維護停航；Merritt Island Black Point 車道由免費修正為 $10/車（國家公園年票可抵）。',['dry','dryClosed','merritt']],
-  ['ESTA 規費與 AIAA 活動日修正','ESTA $40.62；Night CAP 改 1/11','updated','ESTA 自 2026/10/16 起採 $40.62 新制；AIAA CAP 與 Night CAP 查證皆排於 1/11（一），1/12 傍晚則為全體歡迎酒會。',['estaFee','cap','expo']]
-];
-
-const tasks = [
-  ['c_aiaa_done','完成 AIAA SciTech 2027 學生早鳥票註冊（US$249）'],
-  ['c_aiaa_print','列印紙本：AIAA 註冊確認信、論文接受證明與回程機票'],
-  ['c_slides','確認 AIAA 簡報檔案上傳／Speaker Ready Room 規範，備妥 USB 與雲端雙份簡報（1/13 16:10、1/14 16:10、1/15 14:00）'],
-  ['c_esta','申請 ESTA（US$40.62）並列印紙本核准頁'],
-  ['c_military','（如適用）申請役男短期出境核准通知單並列印紙本'],
-  ['c_bluespring','【急迫】上佛州州立公園官網搶訂 1/11 藍泉州立公園車輛名額'],
-  ['c_flights','開立華航組（確認選 05:40 ATL 或 07:15 LAX，勿選 18:09）與日航組機票'],
-  ['c_alamo','預訂 Alamo 台灣版 Standard SUV（MCO 1/8 18:00 取 → MIA 1/21 04:00/05:15 還）'],
-  ['c_hotels_conf','預訂 1/12–16 國際大道平價雙床旅館（如 Rosen Inn，上限 NT$1,800／人晚）'],
-  ['c_hotels_rest','預訂 1/7 西雅圖、1/8–11 佛州北段與 1/16–20 邁阿密／基韋斯特住宿'],
-  ['c_idp','申辦國際駕照（NT$250），並備妥台灣駕照正本、護照、主駕實體信用卡'],
-  ['c_student_id','攜帶台灣大學英文學生證（或手機存英文在學證明 PDF，供 Morse 試購，免辦 ISIC）'],
-  ['c_ksc','預訂 1/9 甘迺迪太空中心（KSC）1 日門票並查詢當週火箭發射時刻表'],
-  ['c_nps','規劃 1/10 聖馬可堡現場（或行前線上數位版）購買 US$250 非居民國家公園年票'],
-  ['c_ins','投保海外旅平險＋不便險（特別核對跨票失接與美國高額醫療條款）']
-];
-
-const ticketItems = [
-  {id:'t_ksc', name:'甘迺迪太空中心 KSC', usd:77, on:true},
-  {id:'t_valiant', name:'Valiant 航空館（線上）', usd:23, on:true},
-  {id:'t_daytona', name:'戴通納賽道導覽', usd:31, on:true},
-  {id:'t_boat', name:'Winter Park 遊船', usd:20, on:true},
-  {id:'t_morse', name:'Morse 美術館（成人）', usd:8, on:true},
-  {id:'t_bok', name:'Bok Tower（線上）', usd:22, on:true},
-  {id:'t_viz', name:'維斯蓋亞莊園', usd:25, on:true},
-  {id:'t_wyn', name:'Wynwood Walls（18+）', usd:12, on:true},
-  {id:'t_heming', name:'海明威故居（現金）', usd:19, on:true},
-  {id:'t_airboat', name:'大沼澤地汽船（選配）', usd:39, on:false},
-  {id:'t_tram', name:'Shark Valley 導覽車（選配）', usd:36, on:false},
-  {id:'t_eye', name:'ICON Park 摩天輪（選配）', usd:30, on:false}
-];
-
-const byId = id => document.getElementById(id);
-const statusLabels = {verified:'官方費率', done:'已完成', updated:'已修正／補充', dynamic:'依日期浮動', quote:'報價／試算', pending:'待確認'};
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function links(keys = []) {
-  if (!keys.length) return '';
-  return `<div class="source-links">${keys.map(k => {
-    const item = sources[k];
-    if (!item) return '';
-    return `<a href="${esc(item[1])}" target="_blank" rel="noopener">${esc(item[0])}</a>`;
-  }).join('')}</div>`;
-}
-
-function renderRows(target, rows) {
-  byId(target).innerHTML = `<div class="rows"><div class="row heading" aria-hidden="true"><span>項目</span><span>價格／狀態</span><span>查核細節與來源</span></div>${rows.map(([t,a,s,n,k,c]) => `<article class="row" data-category="${esc(c)}" data-status="${s}"><div><h3>${esc(t)}</h3>${c ? `<small>${esc(c)}</small>` : ''}</div><div><span class="amount">${esc(a)}</span><span class="tag ${s}">${statusLabels[s]}</span></div><div class="row-notes"><p>${esc(n)}</p>${links(k)}</div></article>`).join('')}</div>`;
-}
-
-function renderDays() {
-  byId('days').innerHTML = itinerary.map(([d,w,p,t,n,s,k]) => `<li data-type="${p}"><div><time datetime="2027-01-${String(d).padStart(2,'0')}">1/${d}（${w}）</time><small class="subtle">${p}</small></div><div><h3>${esc(t)}</h3><p>${esc(n)}</p>${links(k)}</div><div class="stay"><b>預計住宿</b>${esc(s)}</div></li>`).join('');
-}
-
-function filterDays() {
-  const phase = byId('phase').value;
-  const days = [...byId('days').children];
-  days.forEach(d => { d.hidden = phase !== 'all' && d.dataset.type !== phase; });
-  byId('day-count').textContent = `顯示 ${days.filter(d => !d.hidden).length} / ${days.length} 天`;
-}
-
-function filterPrices() {
-  const words = byId('price-search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const cat = byId('price-cat').value;
-  const st = byId('price-status').value;
-  const rows = [...byId('price-data').querySelectorAll('article')];
-  rows.forEach(r => {
-    const txt = r.textContent.toLowerCase();
-    r.hidden = (cat !== 'all' && r.dataset.category !== cat) || (st !== 'all' && r.dataset.status !== st) || !words.every(w => txt.includes(w));
-  });
-  const count = rows.filter(r => !r.hidden).length;
-  byId('price-count').textContent = `顯示 ${count} / ${rows.length} 項`;
-  byId('price-empty').hidden = count !== 0;
-  byId('price-data').hidden = count === 0;
-}
-
-function calcPass() {
-  const n = Math.max(1, Math.min(15, parseInt(byId('adults').value || 3, 10)));
-  const fee = Number(byId('pass-fee').value || 0);
-  const direct = 35 + 115 * n;
-  const annual = 250 + fee + 15 * Math.max(0, n - 4);
-  const diff = direct - annual;
-  byId('park-total').textContent = `單買總計 US$${direct} ／ 年票方案 US$${annual} → ${diff >= 0 ? `買年票省 US$${diff}` : `單買省 US$${-diff}`}`;
-}
-
-function calcHotelBudget() {
-  const pp = Number(byId('h-per-person').value || 1800);
-  const ppl = Math.max(1, Number(byId('h-people').value || 3));
-  const nights = Math.max(1, Number(byId('h-nights').value || 4));
-  const fx = Number(byId('c-fx').value || 33.09);
-  const roomTwd = pp * ppl;
-  const roomUsd = roomTwd / fx;
-  const confTwd = roomTwd * nights;
-  const confUsd = confTwd / fx;
-  byId('hotel-budget-out').textContent = `${ppl} 人同房每晚總上限：NT$${roomTwd.toLocaleString()}（約 US$${roomUsd.toFixed(0)}） · 會議 ${nights} 晚合計上限：NT$${confTwd.toLocaleString()}（約 US$${confUsd.toFixed(0)}）`;
-}
-
-// Total Cost Estimator
-const costKey = 'florida_aiaa_2027_cost_v5';
-const costDefaults = {
-  excludeAiaa: true, fx: 33.09, ciIntl: 27064, ciDom: 16246, jlAll: 49802,
-  carTotal: 28377, fuelToll: 190, parking: 120, hotelNight: 1500, nights: 14,
-  foodDay: 45, esta: 40.62, ins: 2500, npsPass: 250,
-  tickets: Object.fromEntries(ticketItems.map(t => [t.id, t.on]))
-};
-
-function renderTicketChecks(state) {
-  byId('c-tickets').innerHTML = ticketItems.map(t => `<label><input type="checkbox" data-tid="${t.id}" ${state.tickets[t.id] ? 'checked' : ''}><span>${esc(t.name)} ($${t.usd})</span></label>`).join('');
-}
-
-function getCostState() {
-  const tickets = {};
-  byId('c-tickets').querySelectorAll('input[data-tid]').forEach(el => { tickets[el.dataset.tid] = el.checked; });
-  return {
-    excludeAiaa: byId('c-exclude-aiaa').checked,
-    fx: Number(byId('c-fx').value || 33.09),
-    ciIntl: Number(byId('c-ci-intl').value || 0),
-    ciDom: Number(byId('c-ci-dom').value || 0),
-    jlAll: Number(byId('c-jl-all').value || 0),
-    carTotal: Number(byId('c-car-total').value || 0),
-    fuelToll: Number(byId('c-fuel-toll').value || 0),
-    parking: Number(byId('c-parking').value || 0),
-    hotelNight: Number(byId('c-hotel-night').value || 0),
-    nights: Number(byId('c-nights').value || 14),
-    foodDay: Number(byId('c-food-day').value || 0),
-    esta: Number(byId('c-esta').value || 0),
-    ins: Number(byId('c-ins').value || 0),
-    npsPass: Number(byId('c-nps-pass').value || 0),
-    tickets
-  };
-}
-
-function applyCostState(s) {
-  byId('c-exclude-aiaa').checked = s.excludeAiaa;
-  byId('c-fx').value = s.fx;
-  byId('c-ci-intl').value = s.ciIntl;
-  byId('c-ci-dom').value = s.ciDom;
-  byId('c-jl-all').value = s.jlAll;
-  byId('c-car-total').value = String(s.carTotal);
-  byId('c-fuel-toll').value = s.fuelToll;
-  byId('c-parking').value = s.parking;
-  byId('c-hotel-night').value = s.hotelNight;
-  byId('c-nights').value = s.nights;
-  byId('c-food-day').value = s.foodDay;
-  byId('c-esta').value = s.esta;
-  byId('c-ins').value = s.ins;
-  byId('c-nps-pass').value = s.npsPass;
-  renderTicketChecks(s);
-}
-
-const fmtTwd = n => `NT$${Math.round(n).toLocaleString('en-US')}`;
-
-function updateTotalCost(save = true) {
-  const s = getCostState();
-  if (save) { try { localStorage.setItem(costKey, JSON.stringify(s)); } catch {} }
-  const fx = s.fx;
-  const ciFlight = s.ciIntl + s.ciDom;
-  const jlFlight = s.jlAll;
-  const sharedCarTwd = (s.carTotal + (s.fuelToll + s.parking) * fx) / 3;
-  const hotelTwd = s.hotelNight * s.nights;
-  const foodTwd = s.foodDay * s.nights * fx;
-  const npsPerPersonTwd = (s.npsPass * fx) / 3;
-  const ticketUsd = ticketItems.reduce((sum, t) => sum + (s.tickets[t.id] ? t.usd : 0), 0);
-  const ticketsTwd = ticketUsd * fx + npsPerPersonTwd;
-  const adminTwd = s.esta * fx + s.ins + (s.excludeAiaa ? 0 : 249 * fx);
-
-  const ciTotal = ciFlight + sharedCarTwd + hotelTwd + foodTwd + ticketsTwd + adminTwd;
-  const jlTotal = jlFlight + sharedCarTwd + hotelTwd + foodTwd + ticketsTwd + adminTwd;
-  const teamTotal = ciTotal * 2 + jlTotal;
-
-  byId('out-ci-twd').textContent = fmtTwd(ciTotal);
-  byId('out-ci-usd').textContent = `約 US$${Math.round(ciTotal / fx).toLocaleString()}（${s.excludeAiaa ? '已扣 AIAA $249' : '含 AIAA $249'}）`;
-  byId('out-jl-twd').textContent = fmtTwd(jlTotal);
-  byId('out-jl-usd').textContent = `約 US$${Math.round(jlTotal / fx).toLocaleString()}（比華航組高 ${fmtTwd(jlTotal - ciTotal)}）`;
-  byId('out-team-twd').textContent = fmtTwd(teamTotal);
-  byId('out-team-shared').textContent = `共同分攤（車＋油路＋停車＋年票）每人：${fmtTwd(sharedCarTwd + npsPerPersonTwd)}`;
-
-  byId('kpi-cost').textContent = `${fmtTwd(ciTotal)}`;
-  byId('kpi-cost-sub').textContent = `華航組 ${fmtTwd(ciTotal)} ／ 日航組 ${fmtTwd(jlTotal)}`;
-
-  const segs = [
-    {label:'機票', val:ciFlight, color:'#0284c7'},
-    {label:'住宿', val:hotelTwd, color:'#d97706'},
-    {label:'餐飲', val:foodTwd, color:'#10b981'},
-    {label:'租車油路停', val:sharedCarTwd, color:'#6366f1'},
-    {label:'門票與年票', val:ticketsTwd, color:'#ec4899'},
-    {label:'規費保險', val:adminTwd, color:'#64748b'}
-  ];
-  byId('cost-bar').innerHTML = segs.map(g => `<div class="bar-seg" style="width:${(g.val / ciTotal * 100).toFixed(1)}%;background:${g.color}" title="${g.label}: ${fmtTwd(g.val)}"></div>`).join('');
-  byId('cost-legend').innerHTML = segs.map(g => `<span><i class="bar-dot" style="background:${g.color}"></i>${g.label} ${(g.val / ciTotal * 100).toFixed(0)}%</span>`).join('');
-
-  const rows = [
-    ['機票（國際＋國內）', ciFlight, jlFlight, '華航組含達美 1×23kg；日航組聯票含 2×23kg'],
-    ['租車、油資、過路費與停車（÷3）', sharedCarTwd, sharedCarTwd, `車 NT$${s.carTotal.toLocaleString()} ＋ 油路 $${s.fuelToll} ＋ 停車 $${s.parking}`],
-    ['住宿預算', hotelTwd, hotelTwd, `NT$${s.hotelNight.toLocaleString()} × ${s.nights} 晚（已排除 Hyatt）`],
-    ['餐飲與日常雜費', foodTwd, foodTwd, `US$${s.foodDay} × ${s.nights} 天`],
-    ['景點門票 ＋ 國家公園年票（÷3）', ticketsTwd, ticketsTwd, `勾選門票 US$${ticketUsd} ＋ 年票 $${s.npsPass}÷3`],
-    ['ESTA、保險與會議費', adminTwd, adminTwd, `ESTA $${s.esta} ＋ 保險 NT$${s.ins.toLocaleString()}${s.excludeAiaa ? '（已扣 AIAA）' : ' ＋ AIAA $249'}`]
-  ];
-  byId('cost-tbody').innerHTML = rows.map(([l,a,b,d]) => `<tr><td>${l}</td><td class="num">${fmtTwd(a)}</td><td class="num">${fmtTwd(b)}</td><td style="color:var(--muted);font-size:.82rem">${d}</td></tr>`).join('')
-    + `<tr class="total-row"><td>單人預估總計</td><td class="num">${fmtTwd(ciTotal)}</td><td class="num">${fmtTwd(jlTotal)}</td><td>三人合計 ${fmtTwd(teamTotal)}</td></tr>`;
-
-  calcHotelBudget();
-}
-
-// Tasks
-const taskKey = 'florida_aiaa_2027_tasks_v5';
-const taskDefaults = {c_aiaa_done: true};
-let taskState = {...taskDefaults};
-function loadTasks() {
-  try { const s = JSON.parse(localStorage.getItem(taskKey)); if (s && typeof s === 'object') taskState = {...taskDefaults, ...s}; } catch {}
-}
-function saveTasks() { try { localStorage.setItem(taskKey, JSON.stringify(taskState)); } catch {} }
-function updateTasks() {
-  const done = tasks.filter(([k]) => taskState[k]).length;
-  byId('progress').max = tasks.length;
-  byId('progress').value = done;
-  byId('progress-label').textContent = `${done} / ${tasks.length} 項完成`;
-}
-function renderTasks() {
-  byId('task-data').innerHTML = tasks.map(([k,t]) => `<label class="task"><input type="checkbox" value="${k}" ${taskState[k] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
-  updateTasks();
-}
-
-// Init
-[['conference-data',conference],['price-data',prices],['transport-data',transport],['hotel-data',hotels],['admin-data',admin],['audit-data',audit]].forEach(([id,r]) => renderRows(id, r));
-byId('sop-data').innerHTML = sop.map(([t,n,k]) => `<details><summary>${esc(t)}</summary><p>${esc(n)}</p>${links(k)}</details>`).join('');
-renderDays(); filterDays(); filterPrices(); calcPass();
-
-let savedCost = {...costDefaults, tickets: {...costDefaults.tickets}};
-try {
-  const raw = JSON.parse(localStorage.getItem(costKey));
-  if (raw && typeof raw === 'object') savedCost = {...savedCost, ...raw, tickets: {...costDefaults.tickets, ...(raw.tickets || {})}};
-} catch {}
-applyCostState(savedCost);
-updateTotalCost(false);
-
-loadTasks(); renderTasks();
-
-// Events
-byId('phase').addEventListener('change', filterDays);
-byId('price-search').addEventListener('input', filterPrices);
-byId('price-cat').addEventListener('change', filterPrices);
-byId('price-status').addEventListener('change', filterPrices);
-byId('adults').addEventListener('input', calcPass);
-byId('pass-fee').addEventListener('change', calcPass);
-byId('h-per-person').addEventListener('input', calcHotelBudget);
-byId('h-people').addEventListener('input', calcHotelBudget);
-byId('h-nights').addEventListener('input', calcHotelBudget);
-
-byId('budget-calc').addEventListener('input', e => { if (e.target.matches('input,select')) updateTotalCost(true); });
-byId('budget-calc').addEventListener('change', e => { if (e.target.matches('input,select')) updateTotalCost(true); });
-byId('c-reset').addEventListener('click', () => {
-  applyCostState({...costDefaults, tickets: {...costDefaults.tickets}});
-  updateTotalCost(true);
-});
-
-byId('task-data').addEventListener('change', e => {
-  if (e.target.matches('input[type="checkbox"]')) {
-    taskState[e.target.value] = e.target.checked;
-    saveTasks(); updateTasks();
-  }
-});
-
-let resetArmed = false, resetTimer;
-byId('reset').addEventListener('click', () => {
-  const btn = byId('reset');
-  if (!resetArmed) {
-    resetArmed = true;
-    btn.textContent = '再點一次確認重設';
-    btn.classList.add('danger');
-    resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = '重設進度（按兩下確認）'; btn.classList.remove('danger'); }, 3500);
-    return;
-  }
-  clearTimeout(resetTimer); resetArmed = false;
-  btn.textContent = '重設進度（按兩下確認）'; btn.classList.remove('danger');
-  taskState = {...taskDefaults}; saveTasks(); renderTasks();
-});
-
-byId('print').addEventListener('click', () => {
-  document.querySelectorAll('details').forEach(d => d.open = true);
-  window.print();
-});
-
-// Scroll-spy
-const navLinks = [...byId('nav-links').querySelectorAll('a[href^="#"]')];
-const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIAA SciTech 2027｜佛州＋西雅圖／溫哥華行前企劃與查核指南</title>
+  <style>
+    /* =========================================================
+       Design Tokens & Base Reset (100% Offline, Zero CDN)
+       ========================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-muted: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      --navy-950: #0f172a;
+      --navy-900: #1e3a8a;
+      --sky-600: #0284c7;
+      --sky-500: #0ea5e9;
+      --sky-100: #e0f2fe;
+      --sky-50: #f0f9ff;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --amber-800: #92400e;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+
+      --purple-700: #6d28d9;
+      --purple-100: #ede9fe;
+      --purple-50: #f5f3ff;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-  });
-}, {rootMargin: '-20% 0px -70% 0px'});
-sections.forEach(s => obs.observe(s));
-</script>
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       Role-Based View Visibility Rules
+       ========================================================= */
+    body[data-view="kevin"] [data-group="ci"] { display: none !important; }
+    body[data-view="ci"] [data-group="kevin"] { display: none !important; }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-size: 0.88em; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+    /* =========================================================
+       Hero & Role Switcher
+       ========================================================= */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+      color: #ffffff;
+      padding: 24px 0 46px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.22), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .hero-badge.stamp {
+      background: rgba(2, 132, 199, 0.35);
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #e0f2fe;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.38rem, 2.6vw, 2.02rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub { margin: 0; color: #cbd5e1; font-size: 0.9rem; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Role Switcher Bar */
+    .role-switcher-bar {
+      margin-top: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .role-segments { display: flex; flex-wrap: wrap; gap: 6px; }
+    .role-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .role-btn:hover { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+    .role-btn.active {
+      background: #ffffff;
+      color: var(--navy-950);
+      border-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .role-share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--sky-600); color: #ffffff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-emerald { background: var(--emerald-600); color: #ffffff; }
+    .btn-emerald:hover { background: var(--emerald-700); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-danger-outline { background: #ffffff; color: var(--red-700); border-color: #fca5a5; }
+    .btn-danger-outline:hover { background: var(--red-50); }
+    .btn-danger-confirm { background: var(--red-600); color: #ffffff; border-color: var(--red-700); }
+    .preset-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy-950);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset-btn:hover { background: var(--sky-50); border-color: var(--sky-600); color: var(--sky-600); }
+
+    /* =========================================================
+       4 Dynamic KPI Cards
+       ========================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: -26px;
+      position: relative;
+      z-index: 2;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--sky-600);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-card.emerald { border-top-color: var(--emerald-600); }
+    .kpi-card.amber { border-top-color: var(--amber-600); }
+    .kpi-card.sky { border-top-color: var(--sky-600); }
+    .kpi-card.purple { border-top-color: var(--purple-700); }
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-value { font-size: 1.15rem; font-weight: 800; color: var(--text-main); line-height: 1.3; }
+    .kpi-card.emerald .kpi-value { color: var(--emerald-700); }
+    .kpi-card.amber .kpi-value { color: var(--amber-800); }
+    .kpi-card.sky .kpi-value { color: var(--sky-600); }
+    .kpi-card.purple .kpi-value { color: var(--purple-700); }
+    .kpi-sub { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+
+    /* =========================================================
+       Sticky Scroll-Spy Navbar
+       ========================================================= */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      margin-top: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .nav-bar-wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .nav-inner { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link {
+      white-space: nowrap;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover { background: var(--bg-subtle); color: var(--sky-600); }
+    .nav-link.active { background: var(--navy-950); color: #ffffff; }
+
+    /* =========================================================
+       Major Group Banners & Sections
+       ========================================================= */
+    main { padding: 20px 0 60px; }
+    .major-group { margin-bottom: 34px; scroll-margin-top: 64px; }
+    .group-banner {
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .group-banner.shared { background: linear-gradient(135deg, #0f172a, #1e3a8a); }
+    .group-banner.kevin { background: linear-gradient(135deg, #065f46, #059669); }
+    .group-banner.ci { background: linear-gradient(135deg, #4c1d95, #0284c7); }
+    .group-banner h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .group-banner p { margin: 4px 0 0; font-size: 0.86rem; opacity: 0.9; }
+
+    .section {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      scroll-margin-top: 66px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--bg-subtle);
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-sky { background: var(--sky-100); color: var(--sky-600); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-800); }
+    .badge-red { background: var(--red-100); color: var(--red-700); }
+    .badge-purple { background: var(--purple-100); color: var(--purple-700); }
+    .badge-gray { background: var(--bg-muted); color: var(--text-secondary); }
+
+    /* Callouts */
+    .callout { padding: 12px 15px; border-radius: var(--radius-md); font-size: 0.86rem; margin: 12px 0; }
+    .callout-info { background: var(--sky-50); border-left: 4px solid var(--sky-600); color: #0c4a6e; }
+    .callout-warn { background: var(--amber-50); border-left: 4px solid var(--amber-600); color: #78350f; }
+    .callout-danger { background: var(--red-50); border-left: 4px solid var(--red-600); color: #7f1d1d; }
+    .callout-success { background: var(--emerald-50); border-left: 4px solid var(--emerald-600); color: #064e3b; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    thead th { background: var(--bg-subtle); color: var(--navy-950); font-weight: 700; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    tr.row-highlight { background: #f0f9ff; }
+    tr.row-paper { background: #fef2f2; }
+    .text-right { text-align: right; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .info-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background: var(--bg-subtle);
+    }
+    .info-card h4 { margin: 0 0 8px; font-size: 0.94rem; color: var(--navy-950); }
+    .paper-card {
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red-600);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .paper-time { font-size: 0.82rem; font-weight: 800; color: var(--red-700); }
+    .paper-author { font-size: 1.04rem; font-weight: 800; color: var(--navy-950); }
+    .paper-id {
+      display: inline-block;
+      background: var(--navy-950);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .paper-title { font-size: 0.84rem; color: var(--text-secondary); }
+
+    /* Tabs & Filters */
+    .tab-bar, .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .tab-btn, .filter-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active, .filter-btn.active { background: var(--navy-950); color: #ffffff; border-color: var(--navy-950); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Calculators & Bar Charts */
+    .calc-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.79rem; font-weight: 700; color: var(--text-secondary); }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+    .field small { font-size: 0.73rem; color: var(--text-muted); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+
+    .bar-chart-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .bar-stack { display: flex; height: 20px; border-radius: 999px; overflow: hidden; background: var(--bg-muted); margin: 8px 0; }
+    .bar-seg { height: 100%; transition: width 0.25s ease; }
+    .bar-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--text-secondary); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #f0f9ff, #ffffff);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .summary-strip.emerald { background: linear-gradient(135deg, #ecfdf5, #ffffff); border-color: #a7f3d0; }
+    .summary-big { font-size: 1.55rem; font-weight: 800; color: var(--navy-950); }
+    .summary-strip.emerald .summary-big { color: var(--emerald-700); }
+    .summary-strip.purple { background: linear-gradient(135deg, #f5f3ff, #ffffff); border-color: #ddd6fe; }
+    .summary-strip.purple .summary-big { color: var(--purple-700); }
+
+    /* Tasks & Accordions */
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .task-item.done { background: var(--emerald-50); border-color: #a7f3d0; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
+    .task-item input { margin-top: 4px; cursor: pointer; }
+    .task-text { font-size: 0.85rem; flex: 1; }
+
+    details.sop-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    details.sop-item summary {
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: var(--bg-subtle);
+      color: var(--navy-950);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.sop-item summary::after { content: "＋"; font-weight: 800; color: var(--sky-600); }
+    details.sop-item[open] summary::after { content: "－"; }
+    .sop-body { padding: 13px 16px; font-size: 0.85rem; color: var(--text-secondary); border-top: 1px solid var(--border-light); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy-950);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .form-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .form-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .section { padding: 16px; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; font-size: 9.5pt; }
+      .sticky-nav, .hero-actions, .role-switcher-bar, .no-print, .calc-panel, .tab-bar, .filter-bar, .toast { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 14px; }
+      .hero, .group-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .kpi-grid { margin-top: 12px; }
+      .section { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid-page; padding: 14px; }
+      details.sop-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-view="all">
+
+  <!-- =========================================================
+       TOP HERO & ROLE SWITCHER
+       ========================================================= -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badges">
+            <span class="hero-badge stamp">🕒 最後更新與事實查核：2026/12/11 20:03 CST</span>
+            <span class="hero-badge">🎓 NCKU 3 人團隊（25 歲 1 人、24 歲 2 人）</span>
+          </div>
+          <h1>AIAA SciTech 2027｜佛州＋西雅圖／溫哥華行前企劃與查核指南</h1>
+          <p class="hero-sub">排版順序：第一大區（三人共同佛州 1/8–1/19）➜ 第二大區（Kevin 聯航組）➜ 第三大區（華航組 ID00/ZED）</p>
+        </div>
+        <div class="hero-actions no-print">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 一鍵列印 / 存 PDF</button>
+        </div>
+      </div>
+
+      <!-- View Switcher Bar -->
+      <div class="role-switcher-bar no-print">
+        <div class="role-segments" id="role-switcher">
+          <button type="button" class="role-btn active" data-set-view="all">👥 全團總覽（三人共同 → Kevin → 華航組）</button>
+          <button type="button" class="role-btn" data-set-view="kevin">🧭 Kevin 專屬視角（隱藏華航組）</button>
+          <button type="button" class="role-btn" data-set-view="ci">✈️ 華航組視角（隱藏 Kevin）</button>
+        </div>
+        <div class="role-share-actions">
+          <button type="button" class="btn btn-emerald" id="btn-copy-kevin">🔗 複製 Kevin 專屬連結</button>
+          <button type="button" class="btn btn-ghost-light" id="btn-copy-ci">🔗 複製華航組連結</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       4 DYNAMIC KPI CARDS
+       ========================================================= -->
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card sky" data-group="shared">
+        <div class="kpi-label"><span>共同行程</span><span class="date-pill">2026/12/11</span></div>
+        <div class="kpi-value">1/8–1/19 佛州 12 天</div>
+        <div class="kpi-sub">3 人論文發表｜已取消基韋斯特，省 6+ 小時拉車</div>
+      </div>
+
+      <div class="kpi-card amber" data-group="shared">
+        <div class="kpi-label"><span>共同租車預估／人（連動）</span><span class="date-pill">報價 2026/12/11</span></div>
+        <div class="kpi-value num" id="kpi-car-val">NT$7,955</div>
+        <div class="kpi-sub num" id="kpi-car-sub">Alamo 11 天 MVAR 7 人座＋油費（25 歲單駕）</div>
+      </div>
+
+      <div class="kpi-card emerald" data-group="kevin">
+        <div class="kpi-label"><span>Kevin 總預算預估／人</span><span class="date-pill">2026/12/11</span></div>
+        <div class="kpi-value num" id="kpi-kevin-val">計算中...</div>
+        <div class="kpi-sub num" id="kpi-kevin-sub">聯航一本票＋佛州 11 晚純佛州行</div>
+      </div>
+
+      <div class="kpi-card purple" data-group="ci">
+        <div class="kpi-label"><span>華航組總預算預估／人</span><span class="date-pill">2026/12/11</span></div>
+        <div class="kpi-value num" id="kpi-ci-val">計算中...</div>
+        <div class="kpi-sub num" id="kpi-ci-sub">預設 ID00 純稅金 NT$1,400（免 YQ）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY SCROLL-SPY NAVBAR
+       ========================================================= -->
+  <nav class="sticky-nav no-print" aria-label="章節導覽">
+    <div class="container nav-bar-wrap">
+      <div class="nav-inner" id="scroll-spy-nav">
+        <a class="nav-link active" href="#group-shared" data-group="shared">【一】三人共同佛州</a>
+        <a class="nav-link" href="#sec-papers" data-group="shared">論文發表</a>
+        <a class="nav-link" href="#sec-itinerary" data-group="shared">12日行程</a>
+        <a class="nav-link" href="#sec-car" data-group="shared">租車決策</a>
+        <a class="nav-link" href="#sec-tickets" data-group="shared">門票與住宿</a>
+        <a class="nav-link" href="#group-kevin" data-group="kevin">【二】Kevin 專屬</a>
+        <a class="nav-link" href="#group-ci" data-group="ci">【三】華航組專屬</a>
+      </div>
+      <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.8rem;" onclick="window.print()">🖨️ PDF</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- =========================================================
+         FIRST MAJOR GROUP: SHARED (1/8–1/19 FLORIDA) — ALWAYS TOP
+         ========================================================= -->
+    <div id="group-shared" class="major-group" data-group="shared">
+      <div class="group-banner shared">
+        <div>
+          <h2>【第一大區】三人共同行程與核心決策（1/8–1/19 佛羅里達）</h2>
+          <p>全團 3 人（Kevin ＋ 華航組 2 人）共同適用之發表時程、12 日佛州路線、Alamo 租車分析與門票住宿檢核</p>
+        </div>
+        <span class="hero-badge">查核日：2026/12/11</span>
+      </div>
+
+      <!-- A. AIAA Presentations -->
+      <section id="sec-papers" class="section">
+        <div class="section-header">
+          <h3 class="section-title">A. AIAA SciTech 2027 三人論文發表時刻表（Hyatt Regency Orlando）</h3>
+          <div class="header-pills">
+            <span class="date-pill">查核日：2026/12/11</span>
+            <span class="badge badge-emerald">學生早鳥票 US$249</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="paper-card">
+            <div class="paper-time">📅 1/13（三）16:10–16:30 EST ｜ Celebration 7 廳</div>
+            <div class="paper-author">Chen Yan Yang</div>
+            <span class="paper-id mono">AIAA-2027-1880</span>
+            <div class="paper-title">Swirling Effect among Liquid Cyclonic Injection Elements</div>
+          </div>
+          <div class="paper-card">
+            <div class="paper-time">📅 1/14（四）16:10–16:30 EST ｜ Celebration 4 廳</div>
+            <div class="paper-author">Chen An Wang</div>
+            <span class="paper-id mono">AIAA-2027-2598</span>
+            <div class="paper-title">Liquid Prefilming Atomization by Double-layer Air Blast</div>
+          </div>
+          <div class="paper-card">
+            <div class="paper-time">📅 1/15（五）14:00–14:20 EST ｜ Celebration 9 廳</div>
+            <div class="paper-author">Ming Han Jiang</div>
+            <span class="paper-id mono">AIAA-2027-3037</span>
+            <div class="paper-title">50-lbf H₂O₂/W2JP Hypergolic Liquid Rocket Engine</div>
+          </div>
+        </div>
+        <div class="callout callout-info" style="margin-bottom:0;">
+          <strong>會場備註：</strong>1/12 下午領證並先勘察 <strong>Celebration 4 / 7 / 9 廳</strong>，參加 17:30–19:00 歡迎酒會；Expo 展場時間：1/13 08:45–16:00、<strong>1/14 08:45–14:00（末日）</strong>。
+        </div>
+      </section>
+
+      <!-- B. Shared 12-Day Itinerary -->
+      <section id="sec-itinerary" class="section">
+        <div class="section-header">
+          <h3 class="section-title">B. 三人共同 12 日行程表（2027/1/8–1/19）</h3>
+          <div class="header-pills">
+            <span class="date-pill">更新日：2026/12/11</span>
+            <span class="badge badge-emerald">已取消基韋斯特</span>
+          </div>
+        </div>
+
+        <div class="filter-bar no-print" id="shared-itin-filters">
+          <button type="button" class="filter-btn active" data-phase="all">全部 12 天</button>
+          <button type="button" class="filter-btn" data-phase="pre">會前航太歷史（1/8–1/11）</button>
+          <button type="button" class="filter-btn" data-phase="conf">AIAA 研討會（1/12–1/15）</button>
+          <button type="button" class="filter-btn" data-phase="post">會後邁阿密濕地（1/16–1/19）</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:105px;">日期</th>
+                <th style="width:100px;">階段</th>
+                <th>行程內容、交通與重點提醒</th>
+                <th style="width:155px;">住宿區</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="shared-itin-row" data-phase="pre">
+                <td class="num"><strong>1/8（五）</strong></td>
+                <td><span class="badge badge-sky">會前航太</span></td>
+                <td><strong>奧蘭多會合</strong>：華航組 17:00 抵 MCO → <strong>18:00 於 MCO 取 Alamo 11 天租車</strong> → 接 18:47 抵 MCO 之 Kevin 會合、採買飲水補給。</td>
+                <td>MCO 周邊</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="pre">
+                <td class="num"><strong>1/9（六）</strong></td>
+                <td><span class="badge badge-sky">會前航太</span></td>
+                <td><strong>甘迺迪太空中心（KSC）全日</strong>（09:00 開園，Atlantis 太空梭＋農神 5 號中心，停車 $15）→ 傍晚 Space View Park 或可可海灘。</td>
+                <td>泰特斯維爾／可可海灘</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="pre">
+                <td class="num"><strong>1/10（日）</strong></td>
+                <td><span class="badge badge-sky">會前航太</span></td>
+                <td>上午 <strong>Valiant 航空館</strong> → 午後北上聖奧古斯丁（車程 1.5–2h），於<strong>聖馬可堡啟用 US$250 非居民國家公園年票</strong>（全車 3 人共用）。</td>
+                <td>聖奧古斯丁／戴通納</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="pre">
+                <td class="num"><strong>1/11（一）</strong></td>
+                <td><span class="badge badge-sky">會前航太</span></td>
+                <td>上午<strong>戴通納賽道導覽</strong>＋賽車名人堂 → 午後<strong>藍泉州立公園賞野生海牛</strong>（<span class="badge badge-red">須提前預約車位</span>）→ 返回奧蘭多（若參加 AIAA CAP/Night CAP 則提早返回）。</td>
+                <td>奧蘭多平價旅館</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="conf">
+                <td class="num"><strong>1/12（二）</strong></td>
+                <td><span class="badge badge-emerald">研討會</span></td>
+                <td>上午 <strong>Winter Park</strong>（Scenic Boat Tour 遊船＋Morse Museum，帶台灣英文學生證試購 $3 票，免辦 ISIC）→ 下午進駐國際大道平價旅館（如 Rosen Inn，停車 $10/晚 × 4 晚）、Hyatt 領證勘場＋歡迎酒會。</td>
+                <td>奧蘭多國際大道</td>
+              </tr>
+              <tr class="shared-itin-row row-paper" data-phase="conf">
+                <td class="num"><strong>1/13（三）</strong></td>
+                <td><span class="badge badge-red">論文發表</span></td>
+                <td>AIAA SciTech 議程｜<strong>🎤 16:10 Chen Yan Yang 發表（Celebration 7）</strong>｜晚間 ICON Park 或 Disney Springs。</td>
+                <td>奧蘭多國際大道</td>
+              </tr>
+              <tr class="shared-itin-row row-paper" data-phase="conf">
+                <td class="num"><strong>1/14（四）</strong></td>
+                <td><span class="badge badge-red">論文發表</span></td>
+                <td>AIAA SciTech 議程（展場末日至 14:00）｜<strong>🎤 16:10 Chen An Wang 發表（Celebration 4）</strong>。</td>
+                <td>奧蘭多國際大道</td>
+              </tr>
+              <tr class="shared-itin-row row-paper" data-phase="conf">
+                <td class="num"><strong>1/15（五）</strong></td>
+                <td><span class="badge badge-red">論文發表</span></td>
+                <td>AIAA SciTech 最終日｜<strong>🎤 14:00 Ming Han Jiang 發表（Celebration 9）</strong>｜傍晚逛 Orlando Premium Outlets 或 Mall at Millenia。</td>
+                <td>奧蘭多國際大道</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="post">
+                <td class="num"><strong>1/16（六）</strong></td>
+                <td><span class="badge badge-amber">邁阿密濕地</span></td>
+                <td>奧蘭多南下停留 <strong>Bok Tower Gardens</strong>（13:00 編鐘演奏）→ 續行抵邁阿密（總車程約 4h）。</td>
+                <td>邁阿密平價旅館</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="post">
+                <td class="num"><strong>1/17（日）</strong></td>
+                <td><span class="badge badge-amber">邁阿密濕地</span></td>
+                <td>上午<strong>維斯蓋亞莊園</strong> → 下午 <strong>Wynwood Walls</strong>（18+ $12，戶外街區免費）、南海灘 Art Deco、小哈瓦那。</td>
+                <td>邁阿密</td>
+              </tr>
+              <tr class="shared-itin-row" data-phase="post">
+                <td class="num"><strong>1/18（一）</strong></td>
+                <td><span class="badge badge-amber">MLK 假日</span></td>
+                <td><strong>大沼澤地國家公園全日</strong>（用年票入場免另付 $335；Shark Valley 或 Anhinga Trail ＋ 沼澤汽船）→ 返回邁阿密（已刪除基韋斯特省下 6+ 小時拉車與高價住宿）。</td>
+                <td>邁阿密</td>
+              </tr>
+              <tr class="shared-itin-row row-highlight" data-phase="post">
+                <td class="num"><strong>1/19（二）</strong></td>
+                <td><span class="badge badge-emerald">還車分頭</span></td>
+                <td>上午邁阿密市區收尾（Bayside 或 Brickell）→ <strong>15:00 至 MIA 租車中心還車</strong> → 搭免費 MIA Mover 進航廈分頭離境（Kevin 17:47 聯航返台；華航組 18:09 達美飛美西）。</td>
+                <td>離境返程</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- C. Shared Car Rental Decision Center -->
+      <section id="sec-car" class="section">
+        <div class="section-header">
+          <h3 class="section-title">C. 三人共同租車決策分析中心（Alamo 11 天｜1/8 18:00 MCO → 1/19 15:00 MIA）</h3>
+          <div class="header-pills">
+            <span class="date-pill">報價日：2026/12/11</span>
+            <span class="badge badge-amber">25 歲單駕・MVAR 首選</span>
+          </div>
+        </div>
+
+        <!-- Synced Shared Car Selector -->
+        <div class="calc-panel no-print" style="margin-bottom:16px;">
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <label style="font-size:0.84rem;font-weight:800;color:var(--navy-950);">🚘 全團選定車型（即時同步頂部 KPI 與雙組試算器）：
+                <select id="shared-car-select" style="margin-left:6px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-weight:700;">
+                  <option value="mvar" selected>MVAR 7 人座（NT$19,824＋油 NT$4,040｜每人 NT$7,955｜首選）</option>
+                  <option value="ifar">IFAR 中型 SUV（NT$20,403＋油 NT$2,780｜每人 NT$7,728｜次選）</option>
+                  <option value="svar">SVAR 8 人座 Odyssey（NT$21,806＋油 NT$4,040｜每人 NT$8,615）</option>
+                  <option value="sfar">SFAR 標準 SUV（NT$22,587＋油 NT$3,100｜每人 NT$8,562）</option>
+                </select>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="shared-rsp-check" />
+                加購 RSP 道路救援 PLUS（含 17.15% 稅 +NT$2,822 / 每人 +NT$941）
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-bar no-print" id="car-tabs">
+          <button type="button" class="tab-btn active" data-tab="car-t1">1. 車型＆年齡比較</button>
+          <button type="button" class="tab-btn" data-tab="car-t2">2. 租車 vs. Uber 精算</button>
+          <button type="button" class="tab-btn" data-tab="car-t3">3. 保險 PEC 與 RSP 拆解</button>
+        </div>
+
+        <!-- Tab 1 -->
+        <div id="car-t1" class="tab-panel active">
+          <div class="callout callout-danger">
+            <strong>25 歲單人駕駛鎖定：</strong>24 歲年輕駕駛費＋10% 機場費＋6.5% 稅 ＝ 額外 <strong>+NT$10,644.17（US$322.16）</strong>。全包 CDW Full＋SLP（US$300,000）＋稅費＋無限里程；嚴禁未登記隊友私下換手。
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>車型（代表車）</th>
+                  <th class="text-right">25 歲租金</th>
+                  <th class="text-right">24 歲租金</th>
+                  <th class="text-right">800mi 油費</th>
+                  <th class="text-right">含油每人</th>
+                  <th>空間與選車評比（3 大箱＋3–6 包）</th>
+                </tr>
+              </thead>
+              <tbody class="num">
+                <tr class="row-highlight">
+                  <td><strong>MVAR 7 人座</strong>（Pacifica）</td>
+                  <td class="text-right"><strong>NT$19,824</strong><br><small>US$600.00</small></td>
+                  <td class="text-right">NT$30,468</td>
+                  <td class="text-right">NT$4,040<br><small>22 MPG</small></td>
+                  <td class="text-right"><strong>NT$7,955</strong></td>
+                  <td><span class="badge badge-emerald">首選推薦</span> 全場最低價；第 3 排收折 87.5 cu ft 逾中型 SUV 2.3 倍，Stow 'n Go 地板隱藏槽防破窗竊盜。</td>
+                </tr>
+                <tr>
+                  <td><strong>IFAR 中型 SUV</strong>（Rogue）</td>
+                  <td class="text-right">NT$20,403<br><small>US$617.52</small></td>
+                  <td class="text-right">NT$31,047</td>
+                  <td class="text-right">NT$2,780<br><small>32 MPG</small></td>
+                  <td class="text-right">NT$7,728</td>
+                  <td><span class="badge badge-sky">次選</span> 3 大箱觸及 36.5 cu ft 極限，背包須放後座有曝光風險；現場挑 RAV4/Rogue，避開 Compass/CX-5。</td>
+                </tr>
+                <tr>
+                  <td><strong>IFDR 中型 AWD</strong>（Rogue AWD）</td>
+                  <td class="text-right">NT$20,811<br><small>US$629.86</small></td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">NT$2,900</td>
+                  <td class="text-right">NT$7,904</td>
+                  <td><span class="badge badge-gray">淘汰</span> 佛州全平無雪，AWD 無效益。</td>
+                </tr>
+                <tr>
+                  <td><strong>SVAR 8 人座</strong>（Odyssey）</td>
+                  <td class="text-right">NT$21,806<br><small>US$660.00</small></td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">NT$4,040</td>
+                  <td class="text-right">NT$8,615</td>
+                  <td><span class="badge badge-gray">備案</span> 空間大但比 MVAR 貴 NT$1,982。</td>
+                </tr>
+                <tr>
+                  <td><strong>SFAR 標準 SUV</strong>（Equinox）</td>
+                  <td class="text-right">NT$22,587<br><small>US$683.63</small></td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">NT$3,100</td>
+                  <td class="text-right">NT$8,562</td>
+                  <td><span class="badge badge-red">淘汰陷阱</span> 貴且 Equinox 後車廂僅 29.8 cu ft 反比 Rogue 小！</td>
+                </tr>
+                <tr>
+                  <td><strong>FFAR 大型 SUV</strong>（Tahoe）</td>
+                  <td class="text-right">NT$34,006<br><small>US$1,029.25</small></td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">NT$5,200</td>
+                  <td class="text-right">NT$13,069</td>
+                  <td><span class="badge badge-red">淘汰</span> 溢價過高。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div id="car-t2" class="tab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>交通方案（前 8 天 1/8–1/15，全團 3 人）</th>
+                  <th>預估成本（全團）</th>
+                  <th>行李與實務風險</th>
+                  <th>結論</th>
+                </tr>
+              </thead>
+              <tbody class="num">
+                <tr class="row-highlight">
+                  <td><strong>11 天全程自駕（MVAR）</strong></td>
+                  <td>邊際成本約 <strong>US$450–550</strong><br>（NT$14,900–18,200，含前段租金差＋油路＋停車 $55）</td>
+                  <td>後車廂即行動行李櫃，跨城自由度最高。</td>
+                  <td><span class="badge badge-emerald">3 人大勝</span></td>
+                </tr>
+                <tr>
+                  <td><strong>維持跨城改搭 UberXL</strong></td>
+                  <td>預估 <strong>US$890–1,170+</strong><br>（反貴 NT$14,000–20,000+）</td>
+                  <td>3 人＋3 大箱須叫 UberXL（$1.85–2.85/mi）；1/10–11 移動日無置物櫃，KSC 與 117mi 往聖奧古斯丁有叫不到車風險。</td>
+                  <td><span class="badge badge-red">更貴且不可行</span></td>
+                </tr>
+                <tr>
+                  <td><strong>砍北段定點奧蘭多＋KSC 接駁團</strong></td>
+                  <td>約 US$365–615<br>（KSC 團 $89×3=$267＋市區 Uber）</td>
+                  <td>幾乎無省錢效益且犧牲所有北段景點與自由度。</td>
+                  <td><span class="badge badge-amber">不划算</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3 -->
+        <div id="car-t3" class="tab-panel">
+          <div class="callout callout-warn">
+            <strong>Alamo 註腳 2 隱形稅提醒：</strong>櫃檯或官網加購項目會另收 <strong>MCO 機場費 10% ＋ 佛州稅 6.5%（複利約 17.15%）</strong>。
+          </div>
+          <div class="grid-3">
+            <div class="info-card">
+              <h4>✅ 套餐：維持 STANDARD</h4>
+              <p style="font-size:0.83rem;margin:0;color:var(--text-secondary);">已含 CDW Full＋SLP。<strong>淘汰 STANDARDFAD</strong>（+NT$3,989，手機 CarPlay 即可，且 24 歲隊友無法免費當額外駕駛）。兒童座椅／耳機／SiriusXM／碳抵換全部不勾選。</p>
+            </div>
+            <div class="info-card">
+              <h4>❌ PEC 個人財物險（不買）</h4>
+              <p style="font-size:0.83rem;margin:0;color:var(--text-secondary);">牌價 NT$3,016 → 含稅約 <strong>NT$3,534（NT$1,178/人）</strong>。排除現金／卡片／文件／商務設備，與台灣旅平險重疊且美國理賠繁瑣。</p>
+            </div>
+            <div class="info-card">
+              <h4>⚖️ RSP 道路救援 PLUS（選配）</h4>
+              <p style="font-size:0.83rem;margin:0;color:var(--text-secondary);">牌價 NT$2,409 → 含稅約 <strong>NT$2,822（NT$941/人）</strong>。補齊 CDW 不保之遺失鑰匙、反鎖、接電、送油 3 加侖、爆胎換胎／拖吊（不含新胎料費；非授權駕駛失效）。沒買一樣可打 1-800-803-4444 但自費（鑰匙 $250–500+、拖吊 $150–300）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Shared Tickets, NP Pass & Lodging -->
+      <section id="sec-tickets" class="section">
+        <div class="section-header">
+          <h3 class="section-title">D. 共同景點門票、國家公園年票試算與住宿預算速算</h3>
+          <div class="header-pills">
+            <span class="date-pill">查核日：2026/12/11</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="calc-panel" style="margin-bottom:0;">
+            <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;">🏞️ 國家公園非居民年票（US$250）試算器</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.83rem;align-items:center;">
+              <label>人數：<input type="number" id="np-ppl" value="3" min="1" max="6" style="width:55px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;" /></label>
+              <label><input type="checkbox" id="np-sm" checked /> 聖馬可堡（非居民 $15+$100）</label>
+              <label><input type="checkbox" id="np-ev" checked /> 大沼澤地（車 $35+$100/人）</label>
+            </div>
+            <div id="np-out" class="callout callout-success num" style="margin:10px 0 0;font-size:0.83rem;"></div>
+          </div>
+
+          <div class="calc-panel" style="margin-bottom:0;">
+            <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;">🏨 住宿預算檢核器（目標 NT$1,200–1,800／人晚）</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.83rem;align-items:center;">
+              <label>每人每晚：<input type="number" id="ldg-rate" value="1500" step="100" style="width:76px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;" /></label>
+              <label>人數：<input type="number" id="ldg-ppl" value="3" min="1" max="4" style="width:50px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;" /></label>
+              <label>晚數：<input type="number" id="ldg-nights" value="11" min="1" max="20" style="width:55px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;" /></label>
+            </div>
+            <div id="ldg-out" class="callout callout-info num" style="margin:10px 0 0;font-size:0.83rem;"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>佛州核心景點</th>
+                <th>票價／停車（USD）</th>
+                <th>備註（查核日：2026/12/11）</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              <tr><td><strong>甘迺迪太空中心 KSC</strong></td><td>$77＋稅｜停車 $15</td><td>09:00 開園，建議全日。</td></tr>
+              <tr><td><strong>Valiant 航空館</strong></td><td>$23｜免費停車</td><td>週日開放。</td></tr>
+              <tr><td><strong>戴通納賽道導覽</strong></td><td>$31</td><td>All Access Tour（無現金支付）。</td></tr>
+              <tr><td><strong>藍泉州立公園 Blue Spring</strong></td><td>$6／車</td><td><span class="badge badge-red">須提前預約車位</span> 冬季賞海牛極易客滿。</td></tr>
+              <tr><td><strong>Winter Park 遊船 ／ Morse Museum</strong></td><td>遊船 $20｜美術館 $8（學生 $3）</td><td>帶台灣英文學生證試購 $3 票，免辦 ISIC。</td></tr>
+              <tr><td><strong>Bok Tower Gardens</strong></td><td>線上 $22</td><td>13:00 編鐘演奏。</td></tr>
+              <tr><td><strong>維斯蓋亞莊園 ／ Wynwood Walls</strong></td><td>莊園 $25｜Wynwood 18+ $12</td><td>Wynwood 戶外街區壁畫免費。</td></tr>
+              <tr><td><strong>大沼澤地國家公園 ／ 沼澤汽船</strong></td><td>年票入場（原 $335）｜汽船 ~$39</td><td>1/18 全日，使用年票免另付門票。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         SECOND MAJOR GROUP: KEVIN EXCLUSIVE (UNITED 1/8–1/19)
+         ========================================================= -->
+    <div id="group-kevin" class="major-group" data-group="kevin">
+      <div class="group-banner kevin">
+        <div>
+          <h2>【第二大區】Kevin 專屬模組（聯航組 1/8–1/19 純佛州行）</h2>
+          <p>聯合航空一本票比價、Kevin 專屬總花費即時試算器與行前待辦清單</p>
+        </div>
+        <span class="hero-badge">報價日：2026/12/11</span>
+      </div>
+
+      <!-- A. Kevin United Flights -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">A. Kevin 聯合航空多點進出方案比較（TPE→MCO / MIA→TPE）</h3>
+          <div class="header-pills"><span class="date-pill">報價日：2026/12/11</span></div>
+        </div>
+        <div class="callout callout-info">
+          <strong>去程（1/8 週五）：</strong>聯合航空 <strong>11:10 TPE → 18:47 MCO</strong>（SFO 1 轉，20h37m）— 比華航組晚 1h47m 落地，正好由 18:00 取完車的華航組接機會合。開票前請展開明細確認 <strong>SFO 入境轉機緩衝 ≥ 2.5 小時</strong>。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>1/19 回程選項（MIA → TPE）</th>
+                <th>航程與時間</th>
+                <th class="text-right">來回參考價</th>
+                <th>評估與同步性</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              <tr class="row-highlight">
+                <td><strong>首選：聯航 17:47 MIA → 05:45+2 TPE</strong></td>
+                <td>SFO 1 轉｜22h58m</td>
+                <td class="text-right"><strong>NT$51,182</strong></td>
+                <td><span class="badge badge-emerald">最推薦</span> 與華航組（18:09）僅差 22 分鐘，<strong>15:00 同車還車</strong>、共搭免費 MIA Mover 進航廈免另花計程車費；缺點清晨抵桃機。</td>
+              </tr>
+              <tr>
+                <td><strong>次選：聯航 09:05 MIA → 19:50+1 TPE</strong></td>
+                <td>SFO 1 轉｜21h45m</td>
+                <td class="text-right">NT$51,182</td>
+                <td><span class="badge badge-amber">獨立赴機場</span> 晚間抵台轉高鐵南下輕鬆；缺點 1/19 清晨 06:30 須獨自搭車赴 MIA。</td>
+              </tr>
+              <tr>
+                <td><strong>淘汰參考：達美 08:05 ／ 阿拉斯加+華航</strong></td>
+                <td>2 轉分段 ／ 高價</td>
+                <td class="text-right">NT$60,162 ／ NT$140,969</td>
+                <td><span class="badge badge-red">淘汰</span> 分段無保障或價格過高。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-warn" style="margin-bottom:0;">
+          <strong>聯航託運行李提醒：</strong>結帳頁核對是否已含 <strong>1 件 23kg 免費託運</strong>（若為不含託運票種，2026/4/3 起預付 $45／現場 $50），並比對升級一般經濟艙換取選位與改票彈性之價差。
+        </div>
+      </section>
+
+      <!-- B. Kevin Calculator -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">B. Kevin 專屬總花費即時試算器（1/8–1/19，11 晚）</h3>
+          <div class="header-pills">
+            <span class="date-pill">匯率基準：2026/12/11</span>
+            <button type="button" class="btn btn-danger-outline no-print" id="btn-reset-kevin">↺ 重設 Kevin 試算</button>
+          </div>
+        </div>
+
+        <div class="summary-strip emerald">
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--emerald-700);">Kevin 單人預估總旅費（即時連動第一大區租車選擇）</div>
+            <div class="summary-big num" id="kev-total-twd">NT$0</div>
+          </div>
+          <div class="num" style="font-size:0.86rem;color:var(--text-secondary);text-align:right;">
+            <div id="kev-total-usd">約 US$0</div>
+            <div id="kev-car-note">共同車資＋RSP 分攤：NT$0</div>
+          </div>
+        </div>
+
+        <div class="bar-chart-wrap">
+          <div style="font-size:0.82rem;font-weight:800;">📊 Kevin 費用佔比</div>
+          <div class="bar-stack" id="kev-bar-stack"></div>
+          <div class="bar-legend num" id="kev-bar-legend"></div>
+        </div>
+
+        <div class="calc-panel no-print">
+          <div class="form-grid">
+            <div class="field">
+              <label for="kev-fx">美元匯率（TWD/USD）</label>
+              <input type="number" id="kev-fx" step="0.01" value="33.09" />
+            </div>
+            <div class="field">
+              <label for="kev-flight">聯航來回一本票（TWD）</label>
+              <input type="number" id="kev-flight" value="51182" />
+            </div>
+            <div class="field">
+              <label for="kev-ldg">佛州住宿每晚（TWD × 11 晚）</label>
+              <input type="number" id="kev-ldg" value="1500" step="100" />
+            </div>
+            <div class="field">
+              <label for="kev-road-park">佛州油路＋停車全車合計（USD，÷3）</label>
+              <input type="number" id="kev-road-park" value="240" />
+              <small>含油費、過路、停車，自動 ÷3</small>
+            </div>
+            <div class="field">
+              <label for="kev-tix">佛州門票總計（USD／人）</label>
+              <input type="number" id="kev-tix" value="257" />
+              <small>含 KSC/Valiant/Daytona/WP/Morse/Bok/Vizcaya/Wynwood/汽船</small>
+            </div>
+            <div class="field">
+              <label for="kev-food">餐飲雜費（USD／天 × 12 天）</label>
+              <input type="number" id="kev-food" value="45" />
+            </div>
+            <div class="field">
+              <label for="kev-ins">旅平險＋ESTA＋雜支（TWD）</label>
+              <input type="number" id="kev-ins" value="3850" />
+              <small>含 ESTA $40.62（~NT$1,350）＋15 天旅平險</small>
+            </div>
+            <div class="field" style="justify-content:center;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:16px;">
+                <input type="checkbox" id="kev-deduct-aiaa" checked />
+                扣除已繳／補助之 AIAA 註冊費（US$249）
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kevin 支出項目</th><th>計算明細</th><th class="text-right">金額（TWD）</th></tr>
+            </thead>
+            <tbody id="kev-table-body" class="num"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- C. Kevin Checklist -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">C. Kevin 專屬行前待辦清單</h3>
+          <span class="badge badge-emerald" id="kev-task-prog">0 / 5</span>
+        </div>
+        <div class="task-list" id="kev-task-list"></div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         THIRD MAJOR GROUP: CI GROUP EXCLUSIVE (ID00/ZED 1/7–1/21+)
+         ========================================================= -->
+    <div id="group-ci" class="major-group" data-group="ci">
+      <div class="group-banner ci">
+        <div>
+          <h2>【第三大區】華航組專屬模組（ID00/ZED 候補 1/7–1/21+ 美西延伸）</h2>
+          <p>ID00 純稅金 NT$1,400 法源查核、全艙載客率與升等鐵律、達美含行李精算、美西三方案切換與 SOP</p>
+        </div>
+        <span class="hero-badge">查核日：2026/12/11</span>
+      </div>
+
+      <!-- A. ID00 Tax Verification -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">A. 華航員工票 ID00（約 NT$1,400）稅費精算與法源查核</h3>
+          <div class="header-pills">
+            <span class="date-pill">查核日：2026/12/11</span>
+            <span class="badge badge-emerald">員工票免 YQ 燃油附加費</span>
+          </div>
+        </div>
+        <div class="callout callout-success">
+          <strong>核心結論：</strong>員工優待票<strong>免收航空公司燃油附加費（YQ = NT$0）</strong>；美國國際出入境稅（US）不須於機場另付，符合課徵條件時由開票系統結帳代收。華航長程線提供 <strong>2 件 × 23kg 免費託運</strong>（銜接達美仍須另付國內段託運費）。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>法定稅費項目（代碼）</th>
+                <th>費率與台幣估算（33.09）</th>
+                <th class="text-right">ID00 免費票</th>
+                <th class="text-right">付費折扣／ZED</th>
+                <th>法源與備註</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              <tr><td>台灣出境機場服務費（TW）</td><td>NT$750（2026/09/01 起調漲）</td><td class="text-right">必繳</td><td class="text-right">必繳</td><td>桃園機場法定規費</td></tr>
+              <tr><td>美國海關使用費（YC）</td><td>US$7.61（≈NT$252）</td><td class="text-right">必繳</td><td class="text-right">必繳</td><td>2026/10/01 FY27 費率</td></tr>
+              <tr><td>美國移民局使用費（XY）</td><td>US$7.00（≈NT$232）</td><td class="text-right">必繳</td><td class="text-right">必繳</td><td>CBP 規定非營收票亦繳</td></tr>
+              <tr><td>美國農業檢疫費（XA）</td><td>US$3.98（≈NT$132）</td><td class="text-right">必繳</td><td class="text-right">必繳</td><td>2026/10/01 調升</td></tr>
+              <tr><td>美國國際出入境稅（US）</td><td>2026 $46.80 / 2027 $48.20（≈NT$1,549–1,595）</td><td class="text-right"><strong>免徵</strong></td><td class="text-right">必繳</td><td>26 U.S.C. § 4261(c) &amp; IRS</td></tr>
+              <tr><td>美國 9/11 保安費（AY）</td><td>US$5.60（≈NT$185）</td><td class="text-right">原則免徵*</td><td class="text-right">必繳</td><td>49 CFR § 1510.5（*視系統代碼）</td></tr>
+              <tr><td>美國機場設施費 PFC（XF）</td><td>US$4.50（≈NT$149）</td><td class="text-right"><strong>免徵</strong></td><td class="text-right">必繳</td><td>14 CFR § 158.9(a)(3)</td></tr>
+              <tr><td>燃油附加費（YQ）</td><td>免收</td><td class="text-right"><strong>NT$0</strong></td><td class="text-right"><strong>NT$0</strong></td><td>員工優待票免徵</td></tr>
+              <tr class="row-highlight">
+                <td colspan="2"><strong>政府稅費合計（開票系統一次代收）</strong></td>
+                <td class="text-right"><strong>NT$1,365<br><small>（約 $1,400；含 AY ~$1,550）</small></strong></td>
+                <td class="text-right"><strong>NT$3,248–3,294<br><small>（另加折扣票面）</small></strong></td>
+                <td>無須於機場另繳</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- B. CI Load Factor & Upgrade Rule -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">B. 華航全艙載客率監控＆升等規則查核</h3>
+          <div class="header-pills"><span class="date-pill">查詢快照日：2026/12/11</span></div>
+        </div>
+        <div class="callout callout-danger">
+          <strong>⚠️ 升等規則限制：須待經濟艙（Y）客滿，才會觸發向上升等商務艙（C）／豪經艙（W）！</strong>全艙總空位決定「能否順利上機」，Y 艙空位決定「直接補經濟艙還是觸發升等」。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>航段與日期（當地時間）</th>
+                <th>機型配置（C/W/Y）</th>
+                <th>空位（C/W/Y）</th>
+                <th class="text-right">全艙總空位</th>
+                <th class="text-right">全艙訂位率</th>
+                <th>安全與備援判定</th>
+              </tr>
+            </thead>
+            <tbody class="num">
+              <tr class="row-paper">
+                <td><strong>去程 1/7（四）CI022</strong><br>23:35 TPE → 18:10 SEA</td>
+                <td>A359（29/31/243）</td>
+                <td>14 / 5 / <strong>40</strong></td>
+                <td class="text-right"><strong>59</strong></td>
+                <td class="text-right"><strong>80.5%</strong><br><small>Y 艙 83.5%</small></td>
+                <td><span class="badge badge-red">中高風險警戒</span> 同步追蹤 1/5–1/6 提早飛或他航 ZED。</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>回程主案 1/22（五）CI021</strong><br>00:10 SEA → 05:20+1 TPE</td>
+                <td>A359（32/31/243）</td>
+                <td>18 / 14 / <strong>74</strong></td>
+                <td class="text-right"><strong>106</strong></td>
+                <td class="text-right">65.4%</td>
+                <td><span class="badge badge-sky">高安全</span> 注意 <strong>1/23（六）無航班</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>回程備援 1/24（日）CI021</strong><br>00:10 SEA → TPE</td>
+                <td>A359（32/31/243）</td>
+                <td>23 / 13 / 49</td>
+                <td class="text-right">85</td>
+                <td class="text-right">72.2%</td>
+                <td><span class="badge badge-sky">安全備援</span></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>備案首選 1/22（五）CI031</strong><br>01:35 YVR → 05:40+1 TPE</td>
+                <td>B77W（40/62/256）</td>
+                <td>26 / 41 / <strong>139</strong></td>
+                <td class="text-right"><strong>206</strong></td>
+                <td class="text-right"><strong>42.5%</strong></td>
+                <td><span class="badge badge-emerald">極高安全</span> 每日飛航。</td>
+              </tr>
+              <tr>
+                <td><strong>填補斷層 1/23（六）CI031</strong><br>01:35 YVR → TPE</td>
+                <td>B77W（40/62/256）</td>
+                <td>19 / 17 / 68</td>
+                <td class="text-right">104</td>
+                <td class="text-right">70.9%</td>
+                <td><span class="badge badge-emerald">完美填補 SEA 週六斷層</span></td>
+              </tr>
+              <tr>
+                <td><strong>延長回程 1/24（日）CI031</strong><br>01:35 YVR → TPE</td>
+                <td>B77W（40/62/256）</td>
+                <td>23 / 33 / 145</td>
+                <td class="text-right"><strong>201</strong></td>
+                <td class="text-right">43.9%</td>
+                <td><span class="badge badge-emerald">極高安全</span>（Y 候補 1）</td>
+              </tr>
+              <tr>
+                <td><strong>輔助參考 1/21 CI003 (SFO) / CI007 (LAX)</strong></td>
+                <td>77W / 359</td>
+                <td>26/34/130｜14/4/148</td>
+                <td class="text-right">190 / 166</td>
+                <td class="text-right">46.9% / 45.8%</td>
+                <td><span class="badge badge-gray">每日飛輔助參考</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- C. Delta Domestic Flights -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">C. 達美國內段含行李精算與票種陷阱</h3>
+          <div class="header-pills"><span class="date-pill">報價日：2026/12/11</span></div>
+        </div>
+        <div class="grid-2">
+          <div class="info-card" style="border-left:4px solid var(--emerald-600);">
+            <h4>✅ 方案 A（推薦｜SEA 進出）：US$541.80（約 NT$17,928）</h4>
+            <p style="font-size:0.84rem;margin:0;color:var(--text-secondary);">
+              • DL328（1/8 08:25 SEA→17:00 MCO 直達）＋ DL506（1/19 18:09 MIA→22:05 SEA 直達）。<br />
+              • 截圖基本版 US$451.80 ＋ 2 段首件 23kg 託運 US$90（2026/4/8 起 $45/段，第 2 件 $55/段）。<br />
+              • 與 Kevin 15:00 同車還車最順暢。
+            </p>
+          </div>
+          <div class="info-card" style="border-left:4px solid var(--amber-600);">
+            <h4>⚠️ 方案 B（SEA 進 / SFO 出）：US$607.10（約 NT$20,089）</h4>
+            <p style="font-size:0.84rem;margin:0;color:var(--text-secondary);">
+              • DL328 ＋ DL1579/DL681（1/19 14:58 MIA→20:44 SFO，1 轉 8h46m）。<br />
+              • 截圖基本版 US$517.10 ＋ 行李 US$90，<strong>貴 NT$2,161／人</strong>，且 1/19 須中午 12:30 提早還車。
+            </p>
+          </div>
+        </div>
+        <div class="callout callout-danger" style="margin-bottom:0;">
+          <strong>⚠️ Main Basic（經濟艙-基本版）警訊：</strong>變更或取消扣 <strong>US$99 手續費</strong>且不支援當日確認改簽；結帳前請比對 <strong>Main Classic</strong> 差額（若 ≤ US$70–80 建議升級當作 ZED 去程保險）。
+        </div>
+      </section>
+
+      <!-- D. West Coast 3 Extension Plans Switcher -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">D. 華航組美西 1/19–1/21（或延長至 1/24）三種延伸方案與跨境交通</h3>
+          <div class="header-pills"><span class="date-pill">查核日：2026/12/11</span></div>
+        </div>
+
+        <div class="tab-bar no-print" id="west-tabs">
+          <button type="button" class="tab-btn active" data-tab="west-p1">方案 1（主推｜15 天純西雅圖）</button>
+          <button type="button" class="tab-btn" data-tab="west-p2">方案 2（15 天｜1/21 北上溫哥華 CI031）</button>
+          <button type="button" class="tab-btn" data-tab="west-p3">方案 3（17 天｜正式加玩溫哥華 2 天）</button>
+        </div>
+
+        <div id="west-p1" class="tab-panel active">
+          <div class="info-card">
+            <h4>方案 1（主推｜15 天純西雅圖，YVR 純緊急備案）</h4>
+            <ul style="margin:0;padding-left:18px;font-size:0.85rem;color:var(--text-secondary);">
+              <li><strong>1/19（二）</strong>：22:05 抵 SEA → 搭 <strong>Link Light Rail（1 Line，單程均一 US$3）</strong>進市區，或選 Alamo SEA 2 天租車（2026/12/11 報價：經濟/緊湊 NT$2,202 / 中型 NT$2,224 / 中型 SUV NT$2,664，兩人平分每人 NT$1,100–1,330）。</li>
+              <li><strong>1/20（三）</strong>：<strong>飛行博物館 The Museum of Flight</strong>（10:00–17:00，US$29；<span class="badge badge-red">波音埃弗雷特工廠產線導覽 2027/1/4–3 月維修停開</span>，僅 Future of Flight 展館開）→ 傍晚派克市場、海濱區、星巴克臻選烘焙工坊。</li>
+              <li><strong>1/21（四）</strong>：退房寄行李 → 太空針塔（$35–55 浮動，起霧不退票，當天看天氣再買）、奇胡利玻璃花園、MoPOP 或華盛頓大學 → 20:00 領行李搭輕軌赴 SEA 報到 <strong>1/22 00:10 CI021</strong>（1/23 05:20 抵台）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="west-p2" class="tab-panel">
+          <div class="info-card">
+            <h4>方案 2（15 天｜1/20 西雅圖 ＋ 1/21 北上溫哥華搭 CI031，不增天數換 206 空位）</h4>
+            <ul style="margin:0;padding-left:18px;font-size:0.85rem;color:var(--text-secondary);">
+              <li><strong>1/20（三）</strong>：西雅圖精華（飛行博物館＋派克市場）。</li>
+              <li><strong>1/21（四）</strong>：搭 <strong>Amtrak Cascades 516</strong>（08:30 King St. → 12:30 Pacific Central，US$34–82，含 2 件大行李，車站室內通關無塞車）或 FlixBus（US$35–45）。</li>
+              <li>抵溫哥華後寄放行李（Pacific Central 周邊 IRL Concierge / Bounce）→ 逛固蘭湖島室內市集／加拿大廣場／煤氣鎮 → 晚間搭 <strong>SkyTrain Canada Line</strong> 赴 YVR（往機場免 $6.50 AddFare，18:30 後 1-Zone 刷卡僅 CAD $3.50）報到 <strong>1/22 01:35 CI031</strong>（1/23 05:40 抵台）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="west-p3" class="tab-panel">
+          <div class="info-card">
+            <h4>方案 3（17 天｜正式加玩 1/22–23 溫哥華兩整天，搭 1/24 01:35 CI031）</h4>
+            <ul style="margin:0;padding-left:18px;font-size:0.85rem;color:var(--text-secondary);">
+              <li><strong>1/21（四）傍晚</strong>：搭 18:00 Amtrak（22:00 抵溫哥華）宿溫哥華 2 晚。</li>
+              <li><strong>1/22–1/23</strong>：免租車玩固蘭湖島公眾市集（雨天首選）、Canada Place（FlyOver Canada）、煤氣鎮（夜間不往東深入）、史丹利公園（挑較乾爽上午）。</li>
+              <li><strong>成本與現實提醒</strong>：邊際增加約 <strong>NT$7,500–10,500／人</strong>；1/25（一）05:40 抵台；注意太平洋西北 1 月連日陰雨（2–7°C、16:45 日落）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-bottom:0;">
+          <strong>美加跨境查核（2026/12/11）：</strong>① 台灣護照（有身分證字號）<strong>陸路入境加拿大免辦 eTA</strong>（僅搭機入境需 CAD $7）；② <strong>Quick Shuttle 1 月週二至週四停駛</strong>（1/21 週四無車）；③ YVR 離境稅 CAD $60.67（AIF $26.25＋ATSC $34.42 ≈ NT$1,425），比 SEA（≈NT$1,080）多約 NT$350–450。
+        </div>
+      </section>
+
+      <!-- E. CI Group Calculator -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">E. 華航組專屬總花費即時試算器（預設 ID00 純稅金 NT$1,400）</h3>
+          <div class="header-pills">
+            <span class="date-pill">匯率基準：2026/12/11</span>
+            <button type="button" class="btn btn-danger-outline no-print" id="btn-reset-ci">↺ 重設華航組試算</button>
+          </div>
+        </div>
+
+        <div class="summary-strip purple">
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--purple-700);" id="ci-sum-label">華航組單人預估總旅費（即時連動第一大區租車選擇）</div>
+            <div class="summary-big num" id="ci-total-twd">NT$0</div>
+          </div>
+          <div class="num" style="font-size:0.86rem;color:var(--text-secondary);text-align:right;">
+            <div id="ci-total-usd">約 US$0</div>
+            <div id="ci-car-note">共同車資＋RSP 分攤：NT$0</div>
+          </div>
+        </div>
+
+        <div class="bar-chart-wrap">
+          <div style="font-size:0.82rem;font-weight:800;">📊 華航組費用佔比</div>
+          <div class="bar-stack" id="ci-bar-stack"></div>
+          <div class="bar-legend num" id="ci-bar-legend"></div>
+        </div>
+
+        <div class="calc-panel no-print">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ci-fx-usd">美元匯率（TWD/USD）</label>
+              <input type="number" id="ci-fx-usd" step="0.01" value="33.09" />
+            </div>
+            <div class="field">
+              <label for="ci-fx-cad">加幣匯率（TWD/CAD）</label>
+              <input type="number" id="ci-fx-cad" step="0.01" value="23.50" />
+            </div>
+            <div class="field">
+              <label for="ci-transpac">華航越洋段（TWD）</label>
+              <input type="number" id="ci-transpac" value="1400" />
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-ci-preset="1400">ID00 純稅 $1,400</button>
+                <button type="button" class="preset-btn" data-ci-preset="1550">ID00 含AY $1,550</button>
+                <button type="button" class="preset-btn" data-ci-preset="12000">ZED/折扣 $12,000</button>
+                <button type="button" class="preset-btn" data-ci-preset="27064">商業票 $27,064</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ci-dl">達美國內段（含 2 段首件託運 $90）</label>
+              <select id="ci-dl">
+                <option value="17928" selected>SEA 進出直飛（NT$17,928 / US$541.80）</option>
+                <option value="20089">SEA 進 / SFO 出（NT$20,089 / US$607.10）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ci-classic-buf">升 Main Classic 緩衝費（USD）</label>
+              <input type="number" id="ci-classic-buf" value="0" />
+              <small>若結帳升 Classic 可填入價差（如 70）</small>
+            </div>
+            <div class="field">
+              <label for="ci-west-plan">美西延伸方案</label>
+              <select id="ci-west-plan">
+                <option value="p1" selected>方案 1：15 天純西雅圖（輕軌 $6）</option>
+                <option value="p1b">方案 1B：15 天 SEA＋租車 2 天（分攤 NT$1,332＋油停 $45）</option>
+                <option value="p2">方案 2：15 天 YVR（火車 $55＋寄包 CA$10＋捷運 CA$3.5＋稅差 $450）</option>
+                <option value="p3">方案 3：17 天 YVR（含 2 晚住宿＋2 日食玩＋跨境交通稅差）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ci-ldg">佛州＋美西住宿每晚（TWD × 14 晚）</label>
+              <input type="number" id="ci-ldg" value="1550" step="50" />
+              <small>方案 3 會自動加計 2 晚溫哥華住宿</small>
+            </div>
+            <div class="field">
+              <label for="ci-food">餐飲雜費（USD／天 × 14 天）</label>
+              <input type="number" id="ci-food" value="45" />
+            </div>
+            <div class="field">
+              <label for="ci-tix">佛州＋美西門票合計（USD／人）</label>
+              <input type="number" id="ci-tix" value="286" />
+              <small>預設含佛州 $257 ＋ 飛行博物館 $29</small>
+            </div>
+            <div class="field" style="justify-content:center;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="ci-bag2" />
+                回程加買第 2 件達美託運行李（+US$55）
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:8px;">
+                <input type="checkbox" id="ci-deduct-aiaa" checked />
+                扣除已繳／補助之 AIAA 註冊費（US$249）
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>華航組支出項目</th><th>計算明細</th><th class="text-right">金額（TWD）</th></tr>
+            </thead>
+            <tbody id="ci-table-body" class="num"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- F. CI Checklist & SOP Accordions -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">F. 華航組行前待辦與 ZED 應變 SOP</h3>
+          <span class="badge badge-purple" id="ci-task-prog">0 / 5</span>
+        </div>
+        <div class="task-list" id="ci-task-list" style="margin-bottom:18px;"></div>
+
+        <details class="sop-item">
+          <summary>SOP 1：去程 1/7 CI022 候補警戒應變（行前 5–7 天低於 25 位啟動）</summary>
+          <div class="sop-body">
+            1/7 CI022 目前訂位率 80.5%（剩 59 位：14/5/40）。行前 5–7 天若總空位跌破 25 位，25 歲主駕與同行者應立即改補 1/5–1/6 提早飛西雅圖或啟動他航 ZED，避免撞毀 1/8 達美班機與 18:00 MCO 取車。
+          </div>
+        </details>
+        <details class="sop-item">
+          <summary>SOP 2：1/22 CI021 滿載時啟動溫哥華 CI031 陸路逃生線</summary>
+          <div class="sop-body">
+            若 1/20 發現 1/22 CI021 突然滿載（且 1/23 SEA 無航班），立即改買 1/21 08:30 Amtrak Cascades 516（或 FlixBus）陸路北上溫哥華（台灣護照免 eTA），寄行李後搭 SkyTrain 赴 YVR 補 1/22 01:35 CI031（206 空位）或 1/23 CI031（104 空位）。
+          </div>
+        </details>
+        <details class="sop-item">
+          <summary>SOP 3：旅遊不便險不賠候補未上機（Offload）提醒</summary>
+          <div class="sop-body">
+            台灣產險之班機延誤／旅程更改險僅承保已確認機位之不可抗力延誤，ZED/ID00 候補未上機衍生之改票與住宿損失不予理賠，所有緩衝須靠「提早出發＋達美 Main Classic」解決。
+          </div>
+        </details>
+        <details class="sop-item">
+          <summary>SOP 4：Alamo 填寫達美航班號與 25 歲主駕規則</summary>
+          <div class="sop-body">
+            預訂 Alamo MVAR 時務必填寫 <strong>DL328</strong> 航班號（保留取車彈性），並確認由 25 歲主駕本人持實體信用卡、台灣駕照正本與國際駕照領車，嚴禁 24 歲隊友私下代駕。
+          </div>
+        </details>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    AIAA SciTech 2027｜佛州＋西雅圖／溫哥華行前企劃與查核指南｜最後更新與事實查核：2026/12/11 20:03 CST
+  </footer>
+
+  <div class="toast" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const KEY_VIEW = "aiaa27_v5_view";
+      const KEY_SHARED = "aiaa27_v5_shared";
+      const KEY_KEVIN = "aiaa27_v5_kevin";
+      const KEY_CI = "aiaa27_v5_ci";
+      const KEY_TASKS = "aiaa27_v5_tasks";
+
+      const CAR_MAP = {
+        mvar: { name: "MVAR 7 人座", rent: 19824, gas: 4040 },
+        ifar: { name: "IFAR 中型 SUV", rent: 20403, gas: 2780 },
+        svar: { name: "SVAR 8 人座", rent: 21806, gas: 4040 },
+        sfar: { name: "SFAR 標準 SUV", rent: 22587, gas: 3100 }
+      };
+
+      const DEF_SHARED = { car: "mvar", rsp: false };
+      const DEF_KEVIN = { fx: 33.09, flight: 51182, ldg: 1500, roadPark: 240, tix: 257, food: 45, ins: 3850, deductAiaa: true };
+      const DEF_CI = { fxUsd: 33.09, fxCad: 23.50, transpac: 1400, dl: 17928, classicBuf: 0, westPlan: "p1", ldg: 1550, food: 45, tix: 286, bag2: false, deductAiaa: true };
+
+      function loadObj(key, def) {
+        try {
+          const r = localStorage.getItem(key);
+          return r ? Object.assign({}, def, JSON.parse(r)) : Object.assign({}, def);
+        } catch (e) { return Object.assign({}, def); }
+      }
+      function saveObj(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      let sharedSt = loadObj(KEY_SHARED, DEF_SHARED);
+      let kevinSt = loadObj(KEY_KEVIN, DEF_KEVIN);
+      let ciSt = loadObj(KEY_CI, DEF_CI);
+
+      function fmtTWD(n) { return "NT$" + Math.round(n).toLocaleString("zh-TW"); }
+      function fmtUSD(n) { return "US$" + Math.round(n).toLocaleString("en-US"); }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast-msg");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function copyFallback(text, msg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(msg);
+        } catch (e) {
+          showToast("請手動複製：" + text);
+        }
+      }
+
+      /* 1. Role View Switcher */
+      let curView = "all";
+      function applyView(v, pushUrl) {
+        curView = v;
+        document.body.setAttribute("data-view", v);
+        try { localStorage.setItem(KEY_VIEW, v); } catch (e) {}
+        if (pushUrl && window.history && window.history.replaceState) {
+          try {
+            const u = new URL(window.location.href);
+            u.searchParams.set("view", v);
+            window.history.replaceState({}, "", u.toString());
+          } catch (e) {}
+        }
+        document.querySelectorAll("#role-switcher .role-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.setView === v);
+        });
+      }
+
+      (function initView() {
+        const p = new URLSearchParams(window.location.search).get("view");
+        if (p === "all" || p === "kevin" || p === "ci") {
+          applyView(p, false);
+        } else {
+          try {
+            const saved = localStorage.getItem(KEY_VIEW);
+            applyView((saved === "all" || saved === "kevin" || saved === "ci") ? saved : "all", false);
+          } catch (e) { applyView("all", false); }
+        }
+      })();
+
+      document.querySelectorAll("#role-switcher .role-btn").forEach(b => {
+        b.addEventListener("click", () => applyView(b.dataset.setView, true));
+      });
+      document.getElementById("btn-copy-kevin").addEventListener("click", () => {
+        const base = window.location.href.split("?")[0].split("#")[0];
+        copyFallback(base + "?view=kevin", "✅ 已複製 Kevin 專屬視角連結（?view=kevin）");
+      });
+      document.getElementById("btn-copy-ci").addEventListener("click", () => {
+        const base = window.location.href.split("?")[0].split("#")[0];
+        copyFallback(base + "?view=ci", "✅ 已複製華航組視角連結（?view=ci）");
+      });
+
+      /* 2. Tabs & Itinerary Filter */
+      function initTabs(barId) {
+        const bar = document.getElementById(barId);
+        const btns = bar.querySelectorAll(".tab-btn");
+        btns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            btns.forEach(b => {
+              b.classList.remove("active");
+              document.getElementById(b.dataset.tab).classList.remove("active");
+            });
+            btn.classList.add("active");
+            document.getElementById(btn.dataset.tab).classList.add("active");
+          });
+        });
+      }
+      initTabs("car-tabs");
+      initTabs("west-tabs");
+
+      document.querySelectorAll("#shared-itin-filters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#shared-itin-filters .filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const ph = btn.dataset.phase;
+          document.querySelectorAll(".shared-itin-row").forEach(r => {
+            r.style.display = (ph === "all" || r.dataset.phase === ph) ? "" : "none";
+          });
+        });
+      });
+
+      /* 3. NP Pass & Lodging Quick Calcs */
+      function recalcNP() {
+        const ppl = Math.max(1, Number(document.getElementById("np-ppl").value) || 3);
+        const sm = document.getElementById("np-sm").checked;
+        const ev = document.getElementById("np-ev").checked;
+        const single = (sm ? ppl * 115 : 0) + (ev ? 35 + ppl * 100 : 0);
+        const diff = single - 250;
+        const out = document.getElementById("np-out");
+        out.innerHTML = diff > 0
+          ? `單買 US$${single} vs 年票 US$250（全車共用）→ <strong>現省 US$${diff}（約 ${fmtTWD(diff * kevinSt.fx)}）！</strong>`
+          : `單買 US$${single}，低於年票 US$250，建議單次購票。`;
+      }
+      ["np-ppl", "np-sm", "np-ev"].forEach(id => {
+        document.getElementById(id).addEventListener("input", recalcNP);
+        document.getElementById(id).addEventListener("change", recalcNP);
+      });
+
+      function recalcLodging() {
+        const r = Math.max(0, Number(document.getElementById("ldg-rate").value) || 0);
+        const p = Math.max(1, Number(document.getElementById("ldg-ppl").value) || 3);
+        const n = Math.max(1, Number(document.getElementById("ldg-nights").value) || 11);
+        document.getElementById("ldg-out").innerHTML =
+          `每晚整房上限：<strong>${fmtTWD(r * p)}</strong>（約 ${fmtUSD((r * p) / kevinSt.fx)}）｜${n} 晚單人：<strong>${fmtTWD(r * n)}</strong>`;
+      }
+      ["ldg-rate", "ldg-ppl", "ldg-nights"].forEach(id => {
+        document.getElementById(id).addEventListener("input", recalcLodging);
+      });
+
+      /* 4. Bar Chart Renderer */
+      function renderBar(stackId, legendId, segs, total) {
+        document.getElementById(stackId).innerHTML = segs.map(s => {
+          const pct = total > 0 ? (s.v / total) * 100 : 0;
+          return `<div class="bar-seg" style="width:${pct.toFixed(2)}%;background:${s.c};" title="${s.l}: ${pct.toFixed(1)}%"></div>`;
+        }).join("");
+        document.getElementById(legendId).innerHTML = segs.map(s => {
+          const pct = total > 0 ? (s.v / total) * 100 : 0;
+          return `<span class="legend-item"><span class="legend-dot" style="background:${s.c};"></span>${s.l} ${pct.toFixed(1)}%</span>`;
+        }).join("");
+      }
+
+      /* 5. Recalculate All (Shared Car -> KPIs -> Kevin -> CI) */
+      function recalcAll() {
+        const carInfo = CAR_MAP[sharedSt.car] || CAR_MAP.mvar;
+        const rspPerPerson = sharedSt.rsp ? (2822 / 3) : 0;
+        const carRentPerPerson = carInfo.rent / 3;
+        const carWithGasPerPerson = (carInfo.rent + carInfo.gas) / 3 + rspPerPerson;
+
+        // KPI 2 (Shared Car)
+        document.getElementById("kpi-car-val").textContent = fmtTWD(carWithGasPerPerson);
+        document.getElementById("kpi-car-sub").textContent =
+          `Alamo 11 天 ${carInfo.name}＋油費${sharedSt.rsp ? "＋RSP" : ""}（25 歲單駕 ÷3）`;
+
+        // --- KEVIN CALC ---
+        const kFx = Math.max(1, Number(kevinSt.fx) || 33.09);
+        const kFlight = Number(kevinSt.flight) || 0;
+        const kCarTotal = carRentPerPerson + rspPerPerson + ((Number(kevinSt.roadPark) || 0) * kFx) / 3 + (250 * kFx) / 3;
+        const kLdg = (Number(kevinSt.ldg) || 0) * 11;
+        const kTix = (Number(kevinSt.tix) || 0) * kFx;
+        const kFood = (Number(kevinSt.food) || 0) * 12 * kFx;
+        const kFees = (Number(kevinSt.ins) || 0) + (kevinSt.deductAiaa ? 0 : 249 * kFx);
+        const kTotal = kFlight + kCarTotal + kLdg + kTix + kFood + kFees;
+
+        document.getElementById("kpi-kevin-val").textContent = fmtTWD(kTotal);
+        document.getElementById("kpi-kevin-sub").textContent = `約 ${fmtUSD(kTotal / kFx)}（聯航＋11 晚純佛州）`;
+        document.getElementById("kev-total-twd").textContent = fmtTWD(kTotal);
+        document.getElementById("kev-total-usd").textContent = `約 ${fmtUSD(kTotal / kFx)}`;
+        document.getElementById("kev-car-note").textContent = `共同車資${sharedSt.rsp ? "+RSP" : ""}＋油停＋年票(÷3)：${fmtTWD(kCarTotal)}`;
+
+        renderBar("kev-bar-stack", "kev-bar-legend", [
+          { l: "聯航機票", v: kFlight, c: "#059669" },
+          { l: "佛州住宿(11晚)", v: kLdg, c: "#0284c7" },
+          { l: "餐飲(12天)", v: kFood, c: "#d97706" },
+          { l: "共同車/油/停/年票", v: kCarTotal, c: "#10b981" },
+          { l: "佛州門票", v: kTix, c: "#6d28d9" },
+          { l: "保險/ESTA/AIAA", v: kFees, c: "#64748b" }
+        ], kTotal);
+
+        document.getElementById("kev-table-body").innerHTML = [
+          ["聯航一本票（1/8–1/19）", "17:47 MIA 返台首選", kFlight],
+          ["佛州共同車資＋油停＋年票（÷3）", `${carInfo.name}${sharedSt.rsp ? "＋RSP" : ""}＋油停 $${kevinSt.roadPark}＋年票 $250`, kCarTotal],
+          ["佛州住宿（11 晚）", `${fmtTWD(kevinSt.ldg)} × 11 晚`, kLdg],
+          ["餐飲雜費（12 天）", `US$${kevinSt.food} × 12 天`, kFood],
+          ["佛州景點門票", `US$${kevinSt.tix}`, kTix],
+          ["旅平險＋ESTA＋AIAA", `雜支 ${fmtTWD(kevinSt.ins)}＋AIAA ${kevinSt.deductAiaa ? "$0(已扣)" : "$249"}`, kFees]
+        ].map(r => `<tr><td><strong>${r[0]}</strong></td><td style="color:var(--text-secondary);">${r[1]}</td><td class="text-right">${fmtTWD(r[2])}</td></tr>`).join("") +
+          `<tr class="row-highlight"><td colspan="2"><strong>Kevin 單人預估總計</strong></td><td class="text-right"><strong>${fmtTWD(kTotal)}</strong></td></tr>`;
+
+        // --- CI GROUP CALC ---
+        const cFx = Math.max(1, Number(ciSt.fxUsd) || 33.09);
+        const cCad = Math.max(1, Number(ciSt.fxCad) || 23.50);
+        const cFlights = (Number(ciSt.transpac) || 0) + (Number(ciSt.dl) || 0) + (Number(ciSt.classicBuf) || 0) * cFx + (ciSt.bag2 ? 55 * cFx : 0);
+        const cSharedFl = carRentPerPerson + rspPerPerson + (240 * cFx) / 3 + (250 * cFx) / 3;
+        let cWestExtra = 0, cWestDesc = "";
+        if (ciSt.westPlan === "p1") { cWestExtra = 6 * cFx; cWestDesc = "方案 1：西雅圖輕軌 $6"; }
+        else if (ciSt.westPlan === "p1b") { cWestExtra = 1332 + 45 * cFx; cWestDesc = "方案 1B：SEA 租車 2 天分攤 NT$1,332＋油停 $45"; }
+        else if (ciSt.westPlan === "p2") { cWestExtra = 55 * cFx + 13.5 * cCad + 450; cWestDesc = "方案 2：15 天 YVR（火車 $55＋寄包 CA$10＋捷運 CA$3.5＋稅差 $450）"; }
+        else { cWestExtra = 55 * cFx + 13.5 * cCad + 450 + (Number(ciSt.ldg) || 1550) * 2 + (Number(ciSt.food) || 45) * 2 * cFx; cWestDesc = "方案 3：17 天 YVR（含 2 晚住宿＋2 日餐飲＋跨境交通稅差）"; }
+
+        const cLdg = (Number(ciSt.ldg) || 0) * 14;
+        const cFood = (Number(ciSt.food) || 0) * 14 * cFx;
+        const cTix = (Number(ciSt.tix) || 0) * cFx;
+        const cFees = 3850 + (ciSt.deductAiaa ? 0 : 249 * cFx);
+        const cTotal = cFlights + cSharedFl + cWestExtra + cLdg + cFood + cTix + cFees;
+
+        document.getElementById("kpi-ci-val").textContent = fmtTWD(cTotal);
+        document.getElementById("kpi-ci-sub").textContent = `越洋 ${fmtTWD(ciSt.transpac)}＋達美｜${cWestDesc.split("：")[0]}`;
+        document.getElementById("ci-total-twd").textContent = fmtTWD(cTotal);
+        document.getElementById("ci-total-usd").textContent = `約 ${fmtUSD(cTotal / cFx)}`;
+        document.getElementById("ci-car-note").textContent = `共同車資${sharedSt.rsp ? "+RSP" : ""}＋油停＋年票(÷3)：${fmtTWD(cSharedFl)}`;
+
+        renderBar("ci-bar-stack", "ci-bar-legend", [
+          { l: "越洋+達美機票", v: cFlights, c: "#6d28d9" },
+          { l: "住宿(14晚)", v: cLdg, c: "#0284c7" },
+          { l: "餐飲(14天)", v: cFood, c: "#d97706" },
+          { l: "佛州車/年票+美西延伸", v: cSharedFl + cWestExtra, c: "#059669" },
+          { l: "景點門票", v: cTix, c: "#ec4899" },
+          { l: "保險/ESTA/AIAA", v: cFees, c: "#64748b" }
+        ], cTotal);
+
+        document.getElementById("ci-table-body").innerHTML = [
+          ["華航越洋段＋達美國內段", `越洋 ${fmtTWD(ciSt.transpac)}＋達美 ${fmtTWD(ciSt.dl)}${ciSt.classicBuf > 0 ? "＋Classic $" + ciSt.classicBuf : ""}${ciSt.bag2 ? "＋第2件行李 $55" : ""}`, cFlights],
+          ["佛州共同車資＋油停＋年票（÷3）", `${carInfo.name}${sharedSt.rsp ? "＋RSP" : ""}＋油停 $240＋年票 $250`, cSharedFl],
+          ["美西延伸方案附加費", cWestDesc, cWestExtra],
+          ["基本住宿（14 晚）", `${fmtTWD(ciSt.ldg)} × 14 晚（方案 3 額外 2 晚已計入上列）`, cLdg],
+          ["餐飲雜費（14 天）", `US$${ciSt.food} × 14 天`, cFood],
+          ["佛州＋美西門票", `US$${ciSt.tix}`, cTix],
+          ["旅平險＋ESTA＋AIAA", `雜支 NT$3,850＋AIAA ${ciSt.deductAiaa ? "$0(已扣)" : "$249"}`, cFees]
+        ].map(r => `<tr><td><strong>${r[0]}</strong></td><td style="color:var(--text-secondary);">${r[1]}</td><td class="text-right">${fmtTWD(r[2])}</td></tr>`).join("") +
+          `<tr class="row-highlight"><td colspan="2"><strong>華航組單人預估總計</strong></td><td class="text-right"><strong>${fmtTWD(cTotal)}</strong></td></tr>`;
+      }
+
+      /* Bind Shared Car Controls */
+      document.getElementById("shared-car-select").value = sharedSt.car;
+      document.getElementById("shared-rsp-check").checked = sharedSt.rsp;
+      document.getElementById("shared-car-select").addEventListener("change", e => {
+        sharedSt.car = e.target.value;
+        saveObj(KEY_SHARED, sharedSt);
+        recalcAll();
+      });
+      document.getElementById("shared-rsp-check").addEventListener("change", e => {
+        sharedSt.rsp = e.target.checked;
+        saveObj(KEY_SHARED, sharedSt);
+        recalcAll();
+      });
+
+      /* Bind Kevin Controls */
+      const kMap = [
+        ["kev-fx", "fx", "num"], ["kev-flight", "flight", "num"], ["kev-ldg", "ldg", "num"],
+        ["kev-road-park", "roadPark", "num"], ["kev-tix", "tix", "num"], ["kev-food", "food", "num"],
+        ["kev-ins", "ins", "num"], ["kev-deduct-aiaa", "deductAiaa", "bool"]
+      ];
+      function syncKevinInputs() {
+        kMap.forEach(([id, k, t]) => {
+          const el = document.getElementById(id);
+          if (t === "bool") el.checked = kevinSt[k]; else el.value = kevinSt[k];
+        });
+      }
+      kMap.forEach(([id, k, t]) => {
+        const el = document.getElementById(id);
+        const h = () => {
+          kevinSt[k] = t === "bool" ? el.checked : Number(el.value);
+          saveObj(KEY_KEVIN, kevinSt);
+          recalcAll();
+          recalcNP();
+          recalcLodging();
+        };
+        el.addEventListener("input", h);
+        el.addEventListener("change", h);
+      });
+
+      /* Bind CI Controls */
+      const cMap = [
+        ["ci-fx-usd", "fxUsd", "num"], ["ci-fx-cad", "fxCad", "num"], ["ci-transpac", "transpac", "num"],
+        ["ci-dl", "dl", "num"], ["ci-classic-buf", "classicBuf", "num"], ["ci-west-plan", "westPlan", "str"],
+        ["ci-ldg", "ldg", "num"], ["ci-food", "food", "num"], ["ci-tix", "tix", "num"],
+        ["ci-bag2", "bag2", "bool"], ["ci-deduct-aiaa", "deductAiaa", "bool"]
+      ];
+      function syncCiInputs() {
+        cMap.forEach(([id, k, t]) => {
+          const el = document.getElementById(id);
+          if (t === "bool") el.checked = ciSt[k]; else el.value = String(ciSt[k]);
+        });
+      }
+      cMap.forEach(([id, k, t]) => {
+        const el = document.getElementById(id);
+        const h = () => {
+          ciSt[k] = t === "bool" ? el.checked : (t === "num" ? Number(el.value) : el.value);
+          saveObj(KEY_CI, ciSt);
+          recalcAll();
+        };
+        el.addEventListener("input", h);
+        el.addEventListener("change", h);
+      });
+
+      document.querySelectorAll(".preset-btn[data-ci-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ciSt.transpac = Number(btn.dataset.ciPreset);
+          document.getElementById("ci-transpac").value = ciSt.transpac;
+          saveObj(KEY_CI, ciSt);
+          recalcAll();
+        });
+      });
+
+      /* Double-Click Reset Helper */
+      function bindDoubleReset(btnId, cb) {
+        const btn = document.getElementById(btnId);
+        let armed = false, t = null;
+        const orig = btn.textContent;
+        btn.addEventListener("click", () => {
+          if (!armed) {
+            armed = true;
+            btn.textContent = "⚠️ 再點一次確認重設";
+            btn.classList.remove("btn-danger-outline");
+            btn.classList.add("btn-danger-confirm");
+            t = setTimeout(() => {
+              armed = false;
+              btn.textContent = orig;
+              btn.classList.remove("btn-danger-confirm");
+              btn.classList.add("btn-danger-outline");
+            }, 3500);
+          } else {
+            clearTimeout(t);
+            armed = false;
+            btn.textContent = orig;
+            btn.classList.remove("btn-danger-confirm");
+            btn.classList.add("btn-danger-outline");
+            cb();
+          }
+        });
+      }
+      bindDoubleReset("btn-reset-kevin", () => {
+        kevinSt = Object.assign({}, DEF_KEVIN);
+        saveObj(KEY_KEVIN, kevinSt);
+        syncKevinInputs();
+        recalcAll();
+        showToast("已重設 Kevin 試算預設值");
+      });
+      bindDoubleReset("btn-reset-ci", () => {
+        ciSt = Object.assign({}, DEF_CI);
+        saveObj(KEY_CI, ciSt);
+        syncCiInputs();
+        recalcAll();
+        showToast("已重設華航組試算預設值（ID00 NT$1,400）");
+      });
+
+      /* 6. Separate Checklists for Kevin & CI */
+      const KEV_TASKS = [
+        { id: "kt1", text: "確認聯航 1/8 去程 SFO 轉機時間 ≥ 2.5 小時與免費託運行李件數並開票（建議選 17:47 回程）" },
+        { id: "kt2", text: "準備英文版在學證明／學生證（Winter Park Morse Museum $3 票，免辦 ISIC）" },
+        { id: "kt3", text: "投保 12–15 天美國海外旅平險＋不便險" },
+        { id: "kt4", text: "確認護照效期 ＞ 6 個月與完成 ESTA 申請" },
+        { id: "kt5", text: "統一行李規格（1 卡 28–29 吋大箱＋1–2 軟包）" }
+      ];
+      const CI_TASKS = [
+        { id: "ct1", text: "緊盯去程 1/7 CI022 載客率（目前 80.5% 剩 59 位）；行前 5–7 天低於 25 位啟動 1/5–1/6 提早飛" },
+        { id: "ct2", text: "開立達美 DL328＋DL506（核對升級 Main Classic 價差，避免 Main Basic $99 罰金）" },
+        { id: "ct3", text: "預訂 Alamo 佛州 11 天 MVAR 7 人座（填寫 DL328 航班號，確認 25 歲主駕證件與實體信用卡）" },
+        { id: "ct4", text: "確認美西延伸方案（方案 1 純西雅圖 / 方案 2 1/21 Amtrak 516 赴溫哥華 / 方案 3 延長 2 天）" },
+        { id: "ct5", text: "辦理 ESTA、役男短期出境、國際駕照與海外旅平險（知悉不便險不賠候補未上機）" }
+      ];
+      let taskMap = loadObj(KEY_TASKS, {});
+
+      function renderTaskGroup(list, containerId, progId) {
+        let done = 0;
+        document.getElementById(containerId).innerHTML = list.map(item => {
+          const chk = !!taskMap[item.id];
+          if (chk) done++;
+          return `<label class="task-item ${chk ? "done" : ""}">
+            <input type="checkbox" data-tid="${item.id}" ${chk ? "checked" : ""} />
+            <span class="task-text">${item.text}</span>
+          </label>`;
+        }).join("");
+        document.getElementById(progId).textContent = `${done} / ${list.length}`;
+        document.querySelectorAll(`#${containerId} input[data-tid]`).forEach(cb => {
+          cb.addEventListener("change", () => {
+            taskMap[cb.dataset.tid] = cb.checked;
+            saveObj(KEY_TASKS, taskMap);
+            renderTaskGroup(list, containerId, progId);
+          });
+        });
+      }
+
+      /* Scroll-Spy & Print Auto-Expand */
+      const spyTargets = ["group-shared", "sec-papers", "sec-itinerary", "sec-car", "sec-tickets", "group-kevin", "group-ci"]
+        .map(id => document.getElementById(id)).filter(Boolean);
+      const navLinks = Array.from(document.querySelectorAll("#scroll-spy-nav .nav-link"));
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY + 95;
+        let activeId = spyTargets[0].id;
+        for (const el of spyTargets) {
+          if (el.offsetParent !== null && el.offsetTop <= y) activeId = el.id;
+        }
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + activeId));
+      }, { passive: true });
+
+      window.addEventListener("beforeprint", () => {
+        document.querySelectorAll("details.sop-item").forEach(d => { d.open = true; });
+      });
+
+      /* Init */
+      syncKevinInputs();
+      syncCiInputs();
+      recalcAll();
+      recalcNP();
+      recalcLodging();
+      renderTaskGroup(KEV_TASKS, "kev-task-list", "kev-task-prog");
+      renderTaskGroup(CI_TASKS, "ci-task-list", "ci-task-prog");
+    })();
+  </script>
 </body>
 </html>
