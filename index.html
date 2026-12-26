@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AIAA SciTech 2027｜佛州（MIA進・MCO出）＋溫哥華行前作戰手冊</title>
-  <!-- 載入標題襯線、內文無襯線與等寬數據字體（完全排除 Inter / Roboto / Geist） -->
+  <!-- 載入標題襯線、內文無襯線與等寬數據字體（嚴格排除 Inter / Roboto / Geist） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -44,9 +44,10 @@
       background-color: var(--bg-paper);
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 0.95rem; /* 15.2px */
+      font-size: 0.95rem;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     /* 視角過濾隔離規則 */
@@ -68,7 +69,12 @@
       color: var(--ink-primary);
     }
 
-    /* 字體與等寬數據工具類 */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+    }
+
+    /* 工具類 */
     .mono {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -83,6 +89,18 @@
       color: var(--alert-red);
       font-weight: 600;
     }
+    .status-booked {
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .status-pending {
+      color: var(--alert-red);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
     .text-right {
       text-align: right;
     }
@@ -93,19 +111,22 @@
       margin: 0 auto;
       padding: 0 var(--pad-x);
     }
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       :root {
         --pad-x: 20px;
         --sec-gap: 56px;
       }
+      body {
+        padding-bottom: 76px; /* 為手機底部即時摘要列預留空間 */
+      }
     }
 
     /* ==========================================================================
-       2. 頂部文件編號列與章節導覽 (極簡 1px 隔線，無浮動 pill)
+       2. 頂部文件編號列與章節導覽 (極簡 1px 隔線)
        ========================================================================== */
     .doc-bar {
       border-bottom: 1px solid var(--ink-primary);
-      padding: 14px 0 12px;
+      padding: 10px 0;
       background: var(--bg-paper);
     }
 
@@ -114,9 +135,9 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px 24px;
+      gap: 6px 24px;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.03em;
       color: var(--ink-secondary);
     }
@@ -124,14 +145,16 @@
     .doc-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 4px 16px;
     }
 
     .doc-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--ink-primary);
       text-decoration: none;
       border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
     }
     .doc-nav a:hover {
       border-bottom-color: var(--accent-blue);
@@ -142,7 +165,7 @@
        3. Hero 首屏（非對稱 7 : 5 雙欄）
        ========================================================================== */
     .hero {
-      padding: 48px 0 0;
+      padding: 44px 0 0;
     }
 
     .hero-grid {
@@ -195,17 +218,18 @@
       margin: 18px 0 24px;
     }
 
-    /* 視角切換分段控制項（1px 細線） */
+    /* 視角切換分段控制項（1px 細線，>=44px 觸控高度） */
     .control-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px 20px;
+      gap: 14px 20px;
       margin-bottom: 24px;
     }
 
     .segmented {
       display: inline-flex;
+      flex-wrap: wrap;
       border: 1px solid var(--ink-primary);
       background: var(--bg-paper);
     }
@@ -217,9 +241,10 @@
       background: transparent;
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 0 16px;
+      min-height: 44px;
       cursor: pointer;
     }
     .seg-btn:last-child {
@@ -237,9 +262,10 @@
       appearance: none;
       border: none;
       background: transparent;
-      padding: 4px 0;
+      padding: 8px 0;
+      min-height: 44px;
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--accent-blue);
       text-decoration: underline;
@@ -257,9 +283,10 @@
       background: var(--accent-blue);
       color: #FFFFFF;
       font-family: var(--font-sans);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 12px 22px;
+      padding: 0 24px;
+      min-height: 46px;
       cursor: pointer;
       letter-spacing: 0.02em;
     }
@@ -318,7 +345,7 @@
       margin-top: var(--sec-gap);
       padding-top: 24px;
       border-top: 1px solid var(--ink-primary);
-      scroll-margin-top: 24px;
+      scroll-margin-top: 20px;
     }
 
     .sec-header {
@@ -413,11 +440,11 @@
     }
 
     /* ==========================================================================
-       5. 01｜雙軌行程編年軸
+       5. 01｜雙軌行程編年軸與 AIAA 發表時刻表
        ========================================================================== */
     .legend-list {
       list-style: none;
-      margin: 16px 0 20px;
+      margin: 16px 0 18px;
       padding: 12px 0;
       border-top: 1px solid var(--rule-light);
       border-bottom: 1px solid var(--rule-light);
@@ -447,6 +474,18 @@
     .role-code.is-kevin {
       border-color: var(--ink-secondary);
       color: var(--ink-secondary);
+    }
+
+    .badge-note {
+      background: var(--bg-linen);
+      border-left: 2px solid var(--accent-blue);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .aiaa-schedule-box {
+      margin-bottom: 28px;
     }
 
     .chrono-list {
@@ -493,11 +532,78 @@
       font-size: 0.88rem;
     }
     .chrono-sub li {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     /* ==========================================================================
-       6. 精密等寬表格 (Aviation Timetable Style)
+       6. 02｜三城精華必去景點清單 (Editorial Ledger Grid)
+       ========================================================================== */
+    .filter-bar {
+      margin-bottom: 24px;
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 36px;
+      border-top: 1px solid var(--ink-primary);
+    }
+    @media (max-width: 820px) {
+      .spot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spot-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spot-item.is-hidden {
+      display: none !important;
+    }
+
+    .spot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .spot-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .spot-city {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+
+    .spot-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .spot-tip {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       7. 精密等寬表格 (Aviation Timetable Style + Mobile Stack < 720px)
        ========================================================================== */
     .table-scroll {
       width: 100%;
@@ -510,7 +616,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.86rem;
-      min-width: 680px;
+      min-width: 640px;
     }
 
     thead th {
@@ -542,8 +648,56 @@
       margin-top: 4px;
     }
 
+    /* 手機版 (< 720px) 堆疊式閱讀，無水平捲動 */
+    @media (max-width: 719px) {
+      .table-scroll {
+        overflow-x: visible;
+      }
+      table {
+        min-width: 0;
+      }
+      table thead {
+        display: none;
+      }
+      table, table tbody, table tr, table td {
+        display: block;
+        width: 100%;
+      }
+      table tr {
+        border-top: 1px solid var(--ink-primary);
+        padding: 8px 0;
+        margin-bottom: 12px;
+      }
+      tbody tr.row-focus {
+        padding: 10px 12px;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--rule-light);
+        text-align: right;
+      }
+      tbody td:last-child {
+        border-bottom: none;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--ink-secondary);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      tbody td.text-right {
+        text-align: right;
+      }
+    }
+
     /* ==========================================================================
-       7. 03｜租車條款列表
+       8. 04｜租車條款列表
        ========================================================================== */
     .spec-dl {
       margin: 0 0 18px;
@@ -578,7 +732,7 @@
     }
 
     /* ==========================================================================
-       8. 04｜雙組即時預算試算器
+       9. 05｜雙組即時預算試算器
        ========================================================================== */
     .calc-group {
       border-top: 1px solid var(--rule-light);
@@ -633,7 +787,8 @@
 
     .input, select.input {
       width: 100%;
-      padding: 7px 10px;
+      min-height: 44px;
+      padding: 8px 10px;
       border: 1px solid var(--ink-secondary);
       background: #FFFFFF;
       color: var(--ink-primary);
@@ -648,16 +803,17 @@
     .check-inline {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      margin-top: 8px;
+      gap: 10px;
+      font-size: 0.86rem;
+      min-height: 44px;
       cursor: pointer;
     }
     .check-inline input {
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--accent-blue);
       margin: 0;
+      flex-shrink: 0;
     }
 
     /* 右側結算帳本 */
@@ -718,11 +874,11 @@
     }
 
     /* ==========================================================================
-       9. 05｜法規 SOP 手風琴與檢核清單
+       10. 06｜法規 SOP 手風琴與檢核清單
        ========================================================================== */
     details.sop-item {
       border-top: 1px solid var(--rule-light);
-      padding: 12px 0;
+      padding: 8px 0;
     }
     details.sop-item:first-of-type {
       border-top: 1px solid var(--ink-primary);
@@ -738,15 +894,16 @@
       list-style: none;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
+      min-height: 44px;
       padding: 4px 0;
     }
     details.sop-item summary::-webkit-details-marker { display: none; }
     details.sop-item summary::after {
       content: "+";
       font-family: var(--font-mono);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--accent-blue);
       flex-shrink: 0;
     }
@@ -757,7 +914,7 @@
     .sop-body {
       background: var(--bg-linen);
       padding: 14px 16px;
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 0.88rem;
       line-height: 1.65;
     }
@@ -806,16 +963,17 @@
     .chk-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 7px 0;
+      gap: 12px;
+      padding: 10px 0;
+      min-height: 44px;
       border-bottom: 1px solid var(--rule-light);
       font-size: 0.88rem;
       cursor: pointer;
     }
     .chk-item input {
-      margin-top: 4px;
-      width: 15px;
-      height: 15px;
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--accent-blue);
       flex-shrink: 0;
     }
@@ -824,7 +982,50 @@
       color: var(--ink-secondary);
     }
 
-    /* 頁尾與無干擾 Toast */
+    /* ==========================================================================
+       11. 手機底部即時預算摘要列 (< 920px 顯示) & Toast & Footer
+       ========================================================================== */
+    .mobile-bar {
+      display: none;
+    }
+    @media (max-width: 920px) {
+      .mobile-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--ink-primary);
+        color: var(--bg-paper);
+        border-top: 1px solid var(--ink-secondary);
+        padding: 10px 18px;
+        z-index: 150;
+      }
+      .mobile-bar-nums {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+      }
+      .mobile-bar-nums strong {
+        color: #FFFFFF;
+        font-weight: 600;
+      }
+      .mobile-bar a {
+        color: var(--bg-paper);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        white-space: nowrap;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
     footer {
       margin-top: 72px;
       border-top: 1px solid var(--ink-primary);
@@ -854,54 +1055,62 @@
       transition: opacity 0.18s ease, transform 0.18s ease;
       z-index: 200;
     }
+    @media (max-width: 920px) {
+      .toast { bottom: 76px; right: 16px; }
+    }
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
 
     /* ==========================================================================
-       10. 列印 / PDF 專用樣式 (@media print)
+       12. 列印 / PDF 專用樣式 (@media print)
        ========================================================================== */
     @media print {
-      @page {
-        margin: 14mm;
-      }
+      @page { margin: 14mm; }
       body {
         background: #FFFFFF !important;
         color: #000000 !important;
         font-size: 9.5pt;
         line-height: 1.5;
+        padding-bottom: 0 !important;
       }
-      .wrap {
-        max-width: 100%;
-        padding: 0;
-      }
-      .no-print, .doc-nav, .control-row, .primary-cta, .toast {
+      .wrap { max-width: 100%; padding: 0; }
+      .no-print, .doc-nav, .control-row, .primary-cta, .toast, .mobile-bar, .filter-bar {
         display: none !important;
       }
-      .section {
-        margin-top: 24pt;
-        padding-top: 12pt;
-      }
-      .hero-grid, .grid-3-9, .grid-8-4, .grid-5-7, .grid-7-5, .grid-6-6 {
-        gap: 18pt;
-      }
-      .sticky-col {
-        position: static !important;
-      }
-      .redline-ledger, .linen-panel, .sop-body, thead th, tbody tr.row-focus {
+      .section { margin-top: 22pt; padding-top: 10pt; }
+      .hero-grid, .grid-3-9, .grid-8-4, .grid-5-7, .grid-7-5, .grid-6-6 { gap: 16pt; }
+      .sticky-col { position: static !important; }
+      .redline-ledger, .linen-panel, .sop-body, .badge-note, thead th, tbody tr.row-focus {
         background: #F4F4F4 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .table-scroll {
-        overflow: visible !important;
-      }
+      .table-scroll { overflow: visible !important; }
       table {
+        display: table !important;
         min-width: 100% !important;
         font-size: 8.5pt;
       }
-      tr, .chrono-row, details.sop-item, .redline-ledger, .linen-panel {
+      table thead { display: table-header-group !important; }
+      table tbody { display: table-row-group !important; }
+      table tr {
+        display: table-row !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        break-inside: avoid;
+      }
+      table td {
+        display: table-cell !important;
+        text-align: left !important;
+        padding: 6pt !important;
+      }
+      table td.text-right { text-align: right !important; }
+      table td::before { display: none !important; }
+      .spot-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .spot-item, .chrono-row, details.sop-item, .redline-ledger, .linen-panel {
         break-inside: avoid;
       }
       .input, select.input {
@@ -909,6 +1118,7 @@
         border-bottom: 1px solid #999 !important;
         background: transparent !important;
         padding: 2px 0 !important;
+        min-height: auto !important;
       }
     }
   </style>
@@ -918,13 +1128,14 @@
   <!-- 頂部極簡文件編號與章節導覽列 -->
   <header class="doc-bar">
     <div class="wrap doc-bar-inner">
-      <div>DOC REV 2026-12-23 // AIAA SCITECH 2027 DISPATCH // MIA IN · MCO OUT · YVR EXT</div>
+      <div>DOC REV 2026-12-26 // AIAA SCITECH 2027 DISPATCH // MIA IN · MCO OUT · YVR EXT</div>
       <nav class="doc-nav" aria-label="章節導覽">
-        <a href="#sec-01">01 編年軸</a>
-        <a href="#sec-02">02 機票與候補</a>
-        <a href="#sec-03">03 青年租車</a>
-        <a href="#sec-04">04 預算試算</a>
-        <a href="#sec-05">05 法規與檢核</a>
+        <a href="#sec-01">01 發表與行程</a>
+        <a href="#sec-02">02 精華景點</a>
+        <a href="#sec-03">03 機票與候補</a>
+        <a href="#sec-04">04 青年租車</a>
+        <a href="#sec-05">05 預算試算</a>
+        <a href="#sec-06">06 法規與檢核</a>
       </nav>
     </div>
   </header>
@@ -937,13 +1148,13 @@
       <div class="hero-grid">
         <!-- 左欄 7 格 -->
         <div>
-          <div class="doc-rev-line">DOC REV 2026-12-23 16:49 CST // 3 PAX (華航組×2 + KEVIN×1)</div>
+          <div class="doc-rev-line">DOC REV 2026-12-26 // 3 PAX (華航組×2 已開票 · KEVIN×1 尚未開票)</div>
           <h1>AIAA SciTech 2027 佛州與溫哥華行前作戰手冊</h1>
           <p class="hero-lead">
-            定案動線採「邁阿密（MIA）進 → 自駕北上奧蘭多（MCO）出 → 華航組延伸溫哥華（YVR）5 晚無車深度遊」。單程北上 380 km 免去 760 km 回頭路，且 1/16 清晨三人同步於 MCO 還車離境。
+            採「邁阿密（MIA）進 → 自駕北上奧蘭多（MCO）出 → 華航組延伸溫哥華（YVR）5 晚無車深度遊」。識別證改於 1/13（三）上午統一領取，1/10–1/12 完整保留給維斯蓋亞莊園、主題樂園與甘迺迪太空中心。
           </p>
           <div class="fx-strip" id="heroFxStrip">
-            匯率基準（2026/12/23）：1 USD = NT$33.13 ｜ 1 EUR = NT$35.62 ｜ 1 CAD = NT$23.05
+            匯率基準（2026/12/26）：1 USD = NT$33.13 ｜ 1 EUR = NT$35.62 ｜ 1 CAD = NT$23.05
           </div>
 
           <div class="control-row">
@@ -960,24 +1171,24 @@
         </div>
 
         <!-- 右欄 5 格：紅線帳本 -->
-        <aside class="redline-ledger" aria-label="不可逆風險紅線帳本">
-          <h2 class="redline-ledger-title">2026/12/23 紅線帳本｜4 條不可逆風險</h2>
+        <aside class="redline-ledger" aria-label="作戰關鍵紅線帳本">
+          <h2 class="redline-ledger-title">2026/12/26 紅線帳本｜4 條不可逆關鍵</h2>
           <ul class="redline-list">
-            <li data-role="ci">
-              <span class="redline-tag">01 // 最後 4 席庫存</span>
-              <code>AS 305 Main ($414)</code> 僅剩 <strong>last 4 seats</strong>、<code>DL347+DL3682 ($177)</code> 僅剩 <strong>4 位</strong>；華航組 2 人務必同筆選「2 名成人」結帳。
-            </li>
-            <li data-role="ci">
-              <span class="redline-tag">02 // 12/25 T-14 懸崖</span>
-              2026/12/25 起距 1/8 不足 14 天，阿拉斯加 <code>Saver ($349)</code> 取消直接 <strong>0% 歸零</strong>；去程必加 <strong>US$65</strong> 升 <code>Main ($414)</code>。
+            <li data-role="kevin">
+              <span class="redline-tag">01 // KEVIN 機票尚未開票</span>
+              聯航 1 轉 SFO <code>TPE→MIA / MCO→TPE</code> 參考價 <strong>NT$45,564</strong> 尚未購買，請盡速開票並確認是否升級標準經濟艙；嚴禁跨太平洋拆買單程。
             </li>
             <li data-role="both">
-              <span class="redline-tag">03 // 表訂還車 08:00 vs. 實際交車 06:00–06:30</span>
-              <code>alamo.de</code> 已改 <strong>1/16 08:00 MCO</strong> 還車（8 天同價 €625.85，免踩 29 分鐘逾時罰款），但 1/16 班機為 08:55／08:57，現場務必 <strong>06:00–06:30</strong> 還車；另截圖出現系統錯誤 <em>Please try again later</em>，下單前請重整並建議改選 Pay Later。
+              <span class="redline-tag">02 // 藍泉州立公園強制預約</span>
+              2026/07/15 起日間入園全面強制事前線上預約（<a href="https://reserve.floridastateparks.org" target="_blank" rel="noopener noreferrer">reserve.floridastateparks.org</a>，<strong>US$6／車</strong>），1/13 上午看海牛務必提早搶位。
             </li>
-            <li data-role="ci">
-              <span class="redline-tag">04 // No-Show 紅線 &amp; 加拿大 eTA</span>
-              若 1/7 <code>CI022</code> 未補上，須於西雅圖 <strong>1/8 08:13（台北 1/9 00:13）前</strong>於 App 改退；搭機抵 YVR 強制先辦加拿大 <strong>eTA（CA$7）</strong>。
+            <li data-role="both">
+              <span class="redline-tag">03 // 1/13 週三領證 ＆ Session Prep</span>
+              識別證改於 <strong>1/13（三）上午</strong>統一領取（免趕 1/10–1/12）；出發前先致信三位 Session Chair 確認下午發表日能否開講前 20 分鐘放檔（官方書面為 07:30–08:00 報到）。
+            </li>
+            <li data-role="both">
+              <span class="redline-tag">04 // 租車 08:00 表訂 vs. 06:00 交車 ＆ eTA</span>
+              <code>alamo.de</code> 1/16 表訂 08:00 還車，現場務必 <strong>06:00–06:30</strong> 交車（結帳前重整排除錯誤並建議改 Pay Later）；華航組須先辦加拿大 <strong>eTA（CA$7）</strong>，並於 <strong>1/12</strong> 搶訂 Dine Out Vancouver。
             </li>
           </ul>
         </aside>
@@ -985,155 +1196,380 @@
     </section>
 
     <!-- ======================================================================
-         01｜雙軌行程編年軸（非對稱 3 : 9）
+         01｜AIAA 發表時刻表與旅遊極大化編年軸（非對稱 3 : 9）
          ====================================================================== -->
     <section id="sec-01" class="section">
       <div class="grid-3-9">
         <div class="sticky-col">
           <div class="sec-header" style="margin-bottom:12px;">
             <span class="sec-num">01</span>
-            <h2>雙軌行程編年軸</h2>
+            <h2>發表與編年軸</h2>
           </div>
           <p class="muted" style="font-size:0.86rem;">
-            2027/01/07 – 01/23 雙軌時序。單程北上 <strong>380 km</strong>（MIA → MCO），免除 760 km 回頭路與額外過路費。
+            2027/01/07 – 01/23 雙軌旅遊極大化排程。單程北上 380 km，1/11–1/12 無發表完整保留給全日景點。
           </p>
           <ul class="legend-list">
-            <li><span class="role-code">ALL</span> 全團共用行程（3 人）</li>
-            <li><span class="role-code is-kevin">KEVIN</span> Kevin 專屬（聯航正票）</li>
-            <li><span class="role-code is-ci">CI×2</span> 華航組專屬（員工候補＋溫哥華）</li>
+            <li><span class="role-code">ALL</span> 全團共用（3 人）</li>
+            <li><span class="role-code is-kevin">KEVIN</span> Kevin 專屬（聯航待開票）</li>
+            <li><span class="role-code is-ci">CI×2</span> 華航組專屬（已開票＋溫哥華）</li>
           </ul>
+          <div class="badge-note" data-role="both">
+            <strong>1/13（三）上午統一領識別證</strong><br>
+            地點：Hyatt Regency Orlando（Regency Rotunda），依 2025/2026 實績約 <span class="mono">07:00</span> 開櫃。請備妥護照與 <code>@eventshq.com</code> 確認信。
+          </div>
         </div>
 
-        <div class="chrono-list">
-          <article class="chrono-row" data-role="ci">
-            <div class="chrono-date">01/07（四）<br><span class="role-code is-ci">CI×2</span></div>
-            <div class="chrono-content">
-              <h4>華航組出發赴西雅圖緩衝過夜</h4>
-              <p>桃園 T2 <span class="mono">23:35</span> 搭 <span class="mono">CI022</span>（A359）候補 → 同日 <span class="mono">18:10</span> 抵西雅圖（SEA），入住機場周邊 1 晚緩衝隔日早班機。</p>
+        <div>
+          <!-- A. 三人論文發表鎖定表 -->
+          <div class="aiaa-schedule-box" data-role="both">
+            <h3>A. AIAA SciTech 2027 三人論文發表鎖定表</h3>
+            <div class="table-scroll" style="margin-bottom:0;">
+              <table style="min-width:600px;">
+                <thead>
+                  <tr>
+                    <th>發表日期與時間 (ET)</th>
+                    <th>論文編號</th>
+                    <th>發表人</th>
+                    <th>論文題目</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="發表時間" class="mono"><strong>1/13（三）16:10–16:30</strong></td>
+                    <td data-label="論文編號" class="mono">AIAA-2027-1880</td>
+                    <td data-label="發表人" class="mono">Chen Yan Yang</td>
+                    <td data-label="論文題目">The Observation of Flame Distribution Affected by Swirling Effect Among the Liquid Cyclonic Injection Elements</td>
+                  </tr>
+                  <tr>
+                    <td data-label="發表時間" class="mono"><strong>1/14（四）16:10–16:30</strong></td>
+                    <td data-label="論文編號" class="mono">AIAA-2027-2598</td>
+                    <td data-label="發表人" class="mono">Chen An Wang</td>
+                    <td data-label="論文題目">The Observation of Liquid Prefilming Atomization by Double-Layer Air Blast</td>
+                  </tr>
+                  <tr>
+                    <td data-label="發表時間" class="mono"><strong>1/15（五）14:00–14:20</strong></td>
+                    <td data-label="論文編號" class="mono">AIAA-2027-3037</td>
+                    <td data-label="發表人" class="mono">Ming Han Jiang</td>
+                    <td data-label="論文題目">The Design and Performance Test of a 50-lbf H₂O₂/W2JP Hypergolic Liquid Rocket Engine</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </article>
+          </div>
 
-          <article class="chrono-row" data-role="both">
-            <div class="chrono-date">01/08（五）<br><span class="role-code">ALL</span></div>
-            <div class="chrono-content">
-              <h4>雙組分批抵達邁阿密（MIA）會合</h4>
-              <p>
-                <span data-role="ci"><strong>華航組</strong>：<span class="mono">08:13</span> 搭 <span class="mono">AS 305</span> 直飛 → <span class="mono">17:07</span> 抵 MIA，<span class="mono">18:00</span> 機場取車。</span>
-                <span data-role="kevin"><strong>Kevin</strong>：<span class="mono">11:10</span> 桃園搭聯航經 SFO（轉 <span class="mono">5h35m</span>）→ <span class="mono">20:58</span> 抵 MIA 會合。</span>
-                全員入住邁阿密（1/8–1/10 共 2 晚）。
-              </p>
-            </div>
-          </article>
+          <!-- B. 2027/01/07 – 01/23 雙軌旅遊極大化編年軸 -->
+          <h3>B. 2027/01/07 – 01/23 雙軌旅遊極大化編年軸</h3>
+          <div class="chrono-list">
+            <article class="chrono-row" data-role="ci">
+              <div class="chrono-date">01/07（四）<br><span class="role-code is-ci">CI×2</span></div>
+              <div class="chrono-content">
+                <h4>華航組出發赴西雅圖緩衝過夜</h4>
+                <p><span class="mono">23:35</span> TPE T2 搭 <span class="mono">CI022</span> 候補 → 同日 <span class="mono">18:10</span> 抵 SEA，機場周邊過夜緩衝。</p>
+              </div>
+            </article>
 
-          <article class="chrono-row" data-role="both">
-            <div class="chrono-date">01/09（六）<br><span class="role-code">ALL</span></div>
-            <div class="chrono-content">
-              <h4>邁阿密市區完整 City Tour</h4>
-              <p>睡飽調時差、無須折返奧蘭多：<strong>Wynwood Walls</strong>（<span class="mono">10:30–18:30</span>）→ <strong>小哈瓦那（Little Havana）</strong>古巴午餐與咖啡 → <strong>南海灘（South Beach）</strong>夕陽與晚餐。</p>
-            </div>
-          </article>
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/08（五）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>雙組抵達邁阿密（MIA）會合</h4>
+                <p>
+                  <span data-role="ci">華航組 <span class="mono">08:13</span> <span class="mono">AS 305</span>（已開票）→ <span class="mono">17:07</span> 抵 MIA，<span class="mono">18:00</span> 取車；</span>
+                  <span data-role="kevin">Kevin（<span class="redline">尚未開票</span>）預定 <span class="mono">11:10</span> TPE 經 SFO（轉 <span class="mono">5h35m</span>）→ <span class="mono">20:58</span> 抵 MIA 會合 →</span>
+                  <strong>Versailles Restaurant</strong> 宵夜（週五開至 <span class="mono">01:00</span>），入住邁阿密第 1 晚。
+                </p>
+              </div>
+            </article>
 
-          <article class="chrono-row" data-role="both">
-            <div class="chrono-date">01/10（日）<br><span class="role-code">ALL</span></div>
-            <div class="chrono-content">
-              <h4>沿 I-95 北上 380 km ＋ 順路甘迺迪太空中心（KSC）</h4>
-              <p><span class="mono">08:30</span> 自邁阿密退房北上（約 <span class="mono">3h15m</span>），可順路 <span class="mono">11:45–17:00</span> 造訪甘迺迪太空中心（購票管制停車場，筆電與護照隨身）→ <span class="mono">18:00</span> 抵奧蘭多飯店入住（或直奔奧蘭多，KSC 改排平日無發表日）。</p>
-            </div>
-          </article>
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/09（六）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>邁阿密全景全日</h4>
+                <p><span class="mono">09:00</span> <strong>Everglades Safari Park</strong> 氣墊船 → 順路 <strong>小哈瓦那</strong>古巴午餐與咖啡 → <strong>Wynwood Walls</strong>（<span class="mono">10:30–18:30</span>）→ <strong>南海灘</strong>夕陽與晚餐（住邁阿密第 2 晚）。</p>
+              </div>
+            </article>
 
-          <article class="chrono-row" data-role="both">
-            <div class="chrono-date">01/11–01/15<br><span class="role-code">ALL</span></div>
-            <div class="chrono-content">
-              <h4>AIAA SciTech 2027 正式會議（奧蘭多連住 6 晚）</h4>
-              <p>地點：<strong>Hyatt Regency Orlando</strong>。發表日 <span class="mono">07:30–08:00</span> 進場報到測試簡報；1/15 晚間提早收行李不排深夜行程。</p>
-            </div>
-          </article>
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/10（日）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>維斯蓋亞莊園 ＋ 北上奧蘭多</h4>
+                <p><span class="mono">09:30–12:30</span> <strong>維斯蓋亞莊園</strong>（Vizcaya，US$25）→ <span class="mono">13:30</span> 沿 I-95 北上 380 km → <span class="mono">17:30</span> 抵奧蘭多入住 → 晚間逛 <strong>Disney Springs</strong>（開至 <span class="mono">23:00</span>，免門票）。</p>
+              </div>
+            </article>
 
-          <article class="chrono-row" data-role="both">
-            <div class="chrono-date">01/16（六）<br><span class="role-code">ALL</span></div>
-            <div class="chrono-content">
-              <h4>06:00–06:30 三人同步 MCO 還車離境</h4>
-              <p>預約單表訂 <span class="mono">08:00</span> 還車保留寬限，現場務必 <span class="mono">06:00–06:30</span> 空油還車（用滿首桶免費油）。</p>
-              <ul class="chrono-sub">
-                <li data-role="kevin"><strong>Kevin</strong>：<span class="mono">08:57</span> 搭聯航經 SFO（轉 <span class="mono">1h40m</span>）→ <span class="mono">1/17 19:50</span> 抵 TPE。</li>
-                <li data-role="ci"><strong>華航組</strong>：<span class="mono">08:55</span> 搭達美 <span class="mono">DL347</span> 經 SEA（轉 <span class="mono">5h08m</span>）接 <span class="mono">DL3682</span> → <span class="mono">19:45</span> 抵溫哥華（YVR），搭 SkyTrain 進市區入住（1/16–1/21 共 5 晚）。</li>
-              </ul>
-            </div>
-          </article>
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/11（一）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>全日旅遊日 1｜主題樂園</h4>
+                <p><strong>Universal Epic Universe</strong>（<span class="mono">10:00–22:00</span>，緊鄰會議區）或改選 <strong>冒險島樂園</strong>（<span class="mono">09:00–22:00</span>），全天無發表壓力。</p>
+              </div>
+            </article>
 
-          <article class="chrono-row" data-role="ci">
-            <div class="chrono-date">01/17–01/21<br><span class="role-code is-ci">CI×2</span></div>
-            <div class="chrono-content">
-              <h4>溫哥華 5 晚無車深度遊（BC 省全年永久夏令時，日落延至 ~17:45）</h4>
-              <ul class="chrono-sub">
-                <li><strong>1/17（日）</strong>：固蘭湖島公眾市集避雨用餐（週末 1 區均一價；多數攤商 18:00 打烊）。</li>
-                <li><strong>1/18（一）</strong>：史丹利公園海濱段 → Canada Place（FlyOver Canada）→ 煤氣鎮（入夜勿東行）。</li>
-                <li><strong>1/19（二）</strong>：威士拿雪村一日遊（搭 Epic Rides 來回 <span class="mono">CA$44</span> 或 YVR Skylynx <span class="mono">CA$42</span>；嚴禁無雪胎自駕海天公路）。</li>
-                <li><strong>1/20（三）</strong>：北溫卡皮拉諾吊橋（1/10 後無點燈，<span class="mono">10:00–17:00</span>，帶學生證買 <span class="mono">CA$65.95</span>）＋ 236 公車銜接 Grouse Mountain。</li>
-                <li><strong>1/21（四）</strong>：退房寄行李採買緩衝 → <span class="mono">21:30</span> 搭 SkyTrain 赴 YVR（<strong>回機場免收 CA$6.50 附加費</strong>）。</li>
-              </ul>
-            </div>
-          </article>
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/12（二）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>全日旅遊日 2｜太空海岸</h4>
+                <p><span class="mono">08:00</span> 出發 → <span class="mono">09:00–17:00</span> <strong>肯尼迪航天中心參觀園區</strong>（免扛行李、避開週末；出發前確認 SpaceX 1 月發射排程）。<span data-role="ci">華航組當日同步線上搶訂 <strong>Dine Out Vancouver</strong>（1/12 開放）。</span></p>
+              </div>
+            </article>
 
-          <article class="chrono-row" data-role="ci">
-            <div class="chrono-date">01/22–01/23<br><span class="role-code is-ci">CI×2</span></div>
-            <div class="chrono-content">
-              <h4>華航直飛返台</h4>
-              <p><span class="mono">1/22 01:35</span> 搭 <span class="mono">CI031</span>（B77W）直飛 → <span class="mono">1/23（六）05:40</span> 抵桃園 T2。</p>
-            </div>
-          </article>
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/13（三）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>領識別證＋看海牛｜發表 1（<code>AIAA-2027-1880</code>）</h4>
+                <p><span class="mono">07:30</span> 赴 Hyatt Regency Orlando <strong>統一領取識別證</strong>（並依 Session Chair 回覆決定是否現場放檔）→ <span class="mono">08:00–11:30</span> <strong>藍泉州立公園</strong>看冬季海牛（強制預約）→ <strong><span class="mono">16:10–16:30</span> Chen Yan Yang 發表</strong> → 晚間 <strong>Universal CityWalk Orlando</strong>（<span class="mono">18:00</span> 後免費停車）慶功。</p>
+              </div>
+            </article>
+
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/14（四）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>上午遊湖｜發表 2（<code>AIAA-2027-2598</code>）</h4>
+                <p><span class="mono">10:00</span> <strong>Winter Park Scenic Boat Tour</strong>（百年運河遊船＋小鎮早午餐）→ <strong><span class="mono">16:10–16:30</span> Chen An Wang 發表</strong> → 晚間奧蘭多聚餐或補逛商圈。</p>
+              </div>
+            </article>
+
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/15（五）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>壓軸發表 3（<code>AIAA-2027-3037</code>）｜Outlet 大採買</h4>
+                <p>上午睡飽收行李、會場周邊早午餐 → <strong><span class="mono">14:00–14:20</span> Ming Han Jiang 發表</strong> → <span class="mono">15:00</span> 全團發表結束直衝 <strong>Orlando Vineland Premium Outlets</strong>（開至 <span class="mono">21:00</span>）→ <span class="mono">22:00</span> 前打包完畢。</p>
+              </div>
+            </article>
+
+            <article class="chrono-row" data-role="both">
+              <div class="chrono-date">01/16（六）<br><span class="role-code">ALL</span></div>
+              <div class="chrono-content">
+                <h4>同步離境</h4>
+                <p><span class="mono">05:30</span> 出發、<strong><span class="mono">06:00–06:30</span> MCO 空油還車</strong>（表訂 <span class="mono">08:00</span>）。</p>
+                <ul class="chrono-sub">
+                  <li data-role="kevin"><strong>Kevin（待開票）</strong>：<span class="mono">08:57</span> 搭聯航經 SFO（轉 <span class="mono">1h40m</span>）→ <span class="mono">1/17 19:50</span> 抵 TPE。</li>
+                  <li data-role="ci"><strong>華航組（已開票）</strong>：<span class="mono">08:55</span> 搭 <span class="mono">DL347 + DL3748</span>（SEA 轉 <span class="mono">1h13m</span>）→ <strong><span class="mono">15:50</span> 抵溫哥華（YVR）</strong>，搭 SkyTrain 先赴 <strong>Aberdeen Centre</strong>（開至 <span class="mono">20:00</span>）吃亞洲料理晚餐再入住。</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="chrono-row" data-role="ci">
+              <div class="chrono-date">01/17–01/21<br><span class="role-code is-ci">CI×2</span></div>
+              <div class="chrono-content">
+                <h4>溫哥華 5 晚無車深度遊（BC 省全年永久夏令時，日落 ~17:45）</h4>
+                <ul class="chrono-sub">
+                  <li><strong>1/17（日）</strong>：<strong>固蘭湖島公眾市集</strong>（<span class="mono">18:00</span> 打烊，室內避雨、防海鷗搶食）。</li>
+                  <li><strong>1/18（一）</strong>：<strong>史丹利公園</strong>海濱步道 → Canada Place → 煤氣鎮（避開 MLK 連假山區人潮與博物館週一休館；入夜勿東行）。</li>
+                  <li><strong>1/19（二）</strong>：<strong>威士拿雪村一日遊</strong>（Epic Rides <span class="mono">CA$44</span> / Skylynx <span class="mono">CA$42</span> 巴士，嚴禁無雪胎自駕）＋ Dine Out 晚餐。</li>
+                  <li><strong>1/20（三）</strong>：<strong>卡皮拉諾吊橋公園</strong>（1/10 後無點燈，<span class="mono">10:00–17:00</span>，免費接駁車＋學生證 <span class="mono">CA$65.95</span>）＋ 236 公車銜接 Grouse Mountain。</li>
+                  <li><strong>1/21（四）</strong>：<strong>UBC 人類學博物館（MOA）</strong>（週四開至 <span class="mono">21:00</span>，雨天首選）→ 退房赴 <strong>McArthurGlen 溫哥華 Outlet</strong>（<span class="mono">10:00–20:00</span>，機場捷運旁）→ <span class="mono">21:30</span> 搭 SkyTrain 赴 YVR（免 <span class="mono">CA$6.50</span> 附加費）。</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="chrono-row" data-role="ci">
+              <div class="chrono-date">01/22–01/23<br><span class="role-code is-ci">CI×2</span></div>
+              <div class="chrono-content">
+                <h4>華航直飛返台</h4>
+                <p><span class="mono">1/22 01:35</span> <span class="mono">CI031</span>（B77W）直飛 → <span class="mono">1/23 05:40</span> 抵桃園 T2。</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         02｜機票決策、華航候補趨勢與 Payload 查核（全寬表 ＋ 下方 8 : 4）
+         02｜三城精華必去景點清單（互動篩選）
          ====================================================================== -->
     <section id="sec-02" class="section">
       <div class="sec-header">
         <span class="sec-num">02</span>
-        <h2>機票決策、華航候補趨勢與 Payload 查核</h2>
+        <h2>三城精華必去景點清單</h2>
       </div>
 
-      <h3>定案機票結構矩陣（含 2026/04 起美加航線首件 23kg 託運 US$45／段）</h3>
+      <div class="filter-bar">
+        <div class="segmented" role="group" aria-label="城市景點篩選">
+          <button type="button" class="seg-btn is-active" data-city-filter="all" id="fAll">全部 (20)</button>
+          <button type="button" class="seg-btn" data-city-filter="mia" id="fMia">邁阿密 (6)</button>
+          <button type="button" class="seg-btn" data-city-filter="mco" id="fMco">奧蘭多 (7)</button>
+          <button type="button" class="seg-btn" data-city-filter="yvr" id="fYvr" data-role="ci">溫哥華 (7)</button>
+        </div>
+      </div>
+
+      <div class="spot-grid" id="spotGrid">
+        <!-- 邁阿密 (6) -->
+        <article class="spot-item" data-city="mia" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Versailles Restaurant Cuban Cuisine</h3><span class="spot-city">MIA // 01</span></div>
+          <div class="spot-meta">1/8 晚或 1/9 午 ｜ 週五六至 01:00（平日至 00:00）</div>
+          <p class="spot-tip">老牌古巴名店，必點辣燉牛尾、特級古巴三明治與古巴咖啡；主餐份量大建議三人分食。</p>
+        </article>
+
+        <article class="spot-item" data-city="mia" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Everglades Safari Park</h3><span class="spot-city">MIA // 02</span></div>
+          <div class="spot-meta">1/9 09:00 ｜ 每日 09:00–17:30</div>
+          <p class="spot-tip">大沼澤地氣墊船導覽，開門第一批較涼爽；位於 SW 8th St 走廊，玩完往東直接順接小哈瓦那。</p>
+        </article>
+
+        <article class="spot-item" data-city="mia" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">小哈瓦那 Little Havana</h3><span class="spot-city">MIA // 03</span></div>
+          <div class="spot-meta">1/9 午後 ｜ 各店依現場為準</div>
+          <p class="spot-tip">古巴街區文化與咖啡小店，與 Versailles 同側動線，適合白天步行串聯。</p>
+        </article>
+
+        <article class="spot-item" data-city="mia" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Wynwood Walls</h3><span class="spot-city">MIA // 04</span></div>
+          <div class="spot-meta">1/9 下午 ｜ 每日 10:30–18:30・約 US$12</div>
+          <p class="spot-tip">全球街頭藝術大型戶外壁畫園區；若只想快閃拍照亦可免費逛周邊塗鴉街區。</p>
+        </article>
+
+        <article class="spot-item" data-city="mia" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">南海灘 South Beach</h3><span class="spot-city">MIA // 05</span></div>
+          <div class="spot-meta">1/9 傍晚 ｜ 全天開放</div>
+          <p class="spot-tip">集中看夕陽與夜間散步，避免市區與海灘反覆塞車；建議停公有立體停車場。</p>
+        </article>
+
+        <article class="spot-item" data-city="mia" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">維斯蓋亞莊園 Vizcaya Museum &amp; Gardens</h3><span class="spot-city">MIA // 06</span></div>
+          <div class="spot-meta">1/10 09:30–12:30 ｜ 週三至週一 09:30–16:30（週二休）・修復優惠票 US$25</div>
+          <p class="spot-tip">1914 年義大利文藝復興濱海豪宅與花園，退房後逛 3 小時再北上，不增加住宿天數。</p>
+        </article>
+
+        <!-- 奧蘭多 (7) -->
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Universal Epic Universe（備選：冒險島樂園）</h3><span class="spot-city">MCO // 07</span></div>
+          <div class="spot-meta">1/11 全日 ｜ 10:00–22:00（冒險島 09:00 起）</div>
+          <p class="spot-tip">緊鄰會議飯店的新開幕旗艦園區，1 月中無主力歲修；獨立停車場不適用 CityWalk 晚間免費。偏好極限雲霄飛車與活米村可改選冒險島。</p>
+        </article>
+
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">肯尼迪航天中心參觀園區 KSC</h3><span class="spot-city">MCO // 08</span></div>
+          <div class="spot-meta">1/12 全日 ｜ 每日 09:00–17:00・約 US$75</div>
+          <p class="spot-tip">航太專業核心必訪；排週二平日避開週末人潮且免背行李，出發前 3–5 天核對 SpaceX 1 月發射日曆。</p>
+        </article>
+
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">藍泉州立公園 Blue Spring State Park</h3><span class="spot-city">MCO // 09</span></div>
+          <div class="spot-meta">1/13 08:00–11:30 ｜ 每日 08:00–18:00・US$6／車</div>
+          <p class="spot-tip">1 月為野生海牛過冬最高峰，清晨氣溫低數量最多；<strong class="redline">2026/07/15 起強制事前線上預約</strong>（<code>reserve.floridastateparks.org</code>），冬季禁下水、帶偏光墨鏡由木棧道觀賞。</p>
+        </article>
+
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Winter Park Scenic Boat Tour</h3><span class="spot-city">MCO // 10</span></div>
+          <div class="spot-meta">1/14 10:00 ｜ 每日 10:00–16:00 整點開航</div>
+          <p class="spot-tip">搭乘 1 小時平底遊船穿梭百年運河與湖泊，搭完順在質感小鎮吃早午餐，13:30 輕鬆返場準備發表。</p>
+        </article>
+
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Universal CityWalk Orlando</h3><span class="spot-city">MCO // 11</span></div>
+          <div class="spot-meta">1/13 晚 ｜ 至凌晨 01:00（週四至 02:00）・免門票</div>
+          <p class="spot-tip">發表後慶功聚餐首選；<strong>非特殊節日 18:00 後一般自助停車免費</strong>（18:00 前 US$35）。</p>
+        </article>
+
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Disney Springs</h3><span class="spot-city">MCO // 12</span></div>
+          <div class="spot-meta">1/10 晚或 1/14 晚 ｜ 10:00–23:00（週六至 23:30）・免門票</div>
+          <p class="spot-tip">湖畔餐飲、現場演出與全球最大迪士尼商店，自駕往返會議區車程短。</p>
+        </article>
+
+        <article class="spot-item" data-city="mco" data-role="both">
+          <div class="spot-top"><h3 class="spot-title">Orlando Vineland Premium Outlets</h3><span class="spot-city">MCO // 13</span></div>
+          <div class="spot-meta">1/15 15:00–21:00 ｜ 週一至六 10:00–21:00（週日至 19:00）</div>
+          <p class="spot-tip">壓軸發表結束後一次採買伴手禮與衣物；露天動線，1 月晚間須備輕外套。</p>
+        </article>
+
+        <!-- 溫哥華 (7) -->
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">時代坊 Aberdeen Centre</h3><span class="spot-city">YVR // 14</span></div>
+          <div class="spot-meta">1/16 17:30 ｜ 週五六至 20:00（平日至 19:00）</div>
+          <p class="spot-tip">機場捷運沿線大型室內亞洲商場與美食街，15:50 落地領行李後首頓晚餐首選，免淋雨。</p>
+        </article>
+
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">固蘭湖島 Granville Island</h3><span class="spot-city">YVR // 15</span></div>
+          <div class="spot-meta">1/17 上午–午後 ｜ 多數攤商至 18:00</div>
+          <p class="spot-tip">室內公眾市集逾 50 間熟食烘焙濃湯攤；戶外港口海鷗會搶食，建議在室內區享用。</p>
+        </article>
+
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">史丹利公園 Stanley Park</h3><span class="spot-city">YVR // 16</span></div>
+          <div class="spot-meta">1/18 上午 ｜ 每日 06:00–22:00</div>
+          <p class="spot-tip">逾 400 公頃海濱森林公園，走精華海濱步道看天際線與原住民圖騰柱；接續 Canada Place 與煤氣鎮（入夜勿東行）。</p>
+        </article>
+
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">威士拿雪村 Whistler</h3><span class="spot-city">YVR // 17</span></div>
+          <div class="spot-meta">1/19 全日 ｜ 搭直達巴士往返</div>
+          <p class="spot-tip">錯開 1/18 美國 MLK 連假人潮；海天公路冬季強制雪胎，搭 Epic Rides（CA$44）或 YVR Skylynx（CA$42）免雪地自駕風險。</p>
+        </article>
+
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">卡皮拉諾吊橋公園 Capilano Suspension Bridge</h3><span class="spot-city">YVR // 18</span></div>
+          <div class="spot-meta">1/20 中午 ｜ 10:00–17:00・學生票 CA$65.95</div>
+          <p class="spot-tip">137 公尺高空吊橋與雨林樹頂步道，市區有免費接駁車；冬季點燈 1/10 已結束，記得帶實體學生證。</p>
+        </article>
+
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">UBC 人類學博物館 MOA</h3><span class="spot-city">YVR // 19</span></div>
+          <div class="spot-meta">1/21 上午／午後 ｜ 週二三五六日 10:00–17:00・週四至 21:00（週一休）</div>
+          <p class="spot-tip">建築大師 Arthur Erickson 作品，原住民與世界文化館藏豐富，冬季雨天品質最高室內景點。</p>
+        </article>
+
+        <article class="spot-item" data-city="yvr" data-role="ci">
+          <div class="spot-top"><h3 class="spot-title">McArthurGlen 溫哥華 Outlet</h3><span class="spot-city">YVR // 20</span></div>
+          <div class="spot-meta">1/21 下午–傍晚 ｜ 每日 10:00–20:00</div>
+          <p class="spot-tip">緊鄰機場捷運站、抬頭可看飛機降落；採買完直接搭 SkyTrain 進 YVR 報到 01:35 <code>CI031</code>（免 CA$6.50 機場附加費）。1/19–21 逢 Dine Out Vancouver 第 25 屆（1/12 開放訂位）。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03｜機票狀態、華航候補趨勢與 Payload 查核（全寬表 ＋ 下方 8 : 4）
+         ====================================================================== -->
+    <section id="sec-03" class="section">
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <h2>機票狀態、華航候補趨勢與 Payload 查核</h2>
+      </div>
+
+      <h3>機票結構矩陣（含 2026/04 起美加航線首件 23kg 託運 US$45／段）</h3>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th>組別與航段</th>
+              <th>狀態</th>
               <th>航班與時刻</th>
-              <th>建議票種與行李</th>
+              <th>票種與行李</th>
               <th class="text-right">單人實付（含託運）</th>
-              <th>決策依據與避坑備註</th>
+              <th>決策依據與備註</th>
             </tr>
           </thead>
           <tbody>
             <tr data-role="kevin">
-              <td><strong>Kevin｜多點聯程</strong><br>1/8 TPE→MIA<br>1/16 MCO→TPE</td>
-              <td class="mono">聯合航空（1 轉 SFO）<br>去：11:10 → 20:58（轉 5h35m）<br>回：08:57 → 19:50+1（轉 1h40m）</td>
-              <td>經濟艙<br>（含 1 件 23kg 託運）</td>
-              <td class="mono text-right"><strong>NT$45,564</strong></td>
-              <td>去回僅 1 轉且避開美東暴雪；若結帳為 Basic 建議加約 <span class="mono">NT$1,617–3,000</span> 升標準經濟艙。嚴禁跨太平洋拆買單程。</td>
+              <td data-label="組別與航段"><strong>Kevin｜多點聯程</strong><br>1/8 TPE→MIA<br>1/16 MCO→TPE</td>
+              <td data-label="狀態"><span class="status-pending">[尚未開票]</span></td>
+              <td data-label="航班與時刻" class="mono">聯合航空（1 轉 SFO）<br>去：11:10 → 20:58（轉 5h35m）<br>回：08:57 → 19:50+1（轉 1h40m）</td>
+              <td data-label="票種與行李">經濟艙<br>（含 1 件 23kg 託運）</td>
+              <td data-label="單人實付" class="mono text-right"><strong>NT$45,564</strong></td>
+              <td data-label="備註">請盡速開票；若 Basic 建議加 NT$1,617–3,000 升標準經濟艙。嚴禁跨太平洋拆買單程。</td>
             </tr>
             <tr data-role="ci">
-              <td><strong>華航組｜去程單程</strong><br>1/8 SEA → MIA</td>
-              <td class="mono">阿拉斯加 AS 305（直飛）<br>08:13 SEA → 17:07 MIA (5h54m)</td>
-              <td><strong>Main ($414)</strong><br>＋ 首件託運 $45</td>
-              <td class="mono text-right"><strong>US$459</strong><br>(NT$15,207)</td>
-              <td><span class="redline">剩 last 4 seats</span>。對照 Saver ($349) 於 12/25 起取消歸零、無選位、Group F、0% 哩程。</td>
+              <td data-label="組別與航段"><strong>華航組｜去程單程</strong><br>1/8 SEA → MIA</td>
+              <td data-label="狀態"><span class="status-booked">[已開票]</span></td>
+              <td data-label="航班與時刻" class="mono">阿拉斯加 AS 305（直飛）<br>08:13 SEA → 17:07 MIA (5h54m)</td>
+              <td data-label="票種與行李"><strong>Main ($414)</strong><br>＋ 首件託運 $45</td>
+              <td data-label="單人實付" class="mono text-right"><strong>US$459</strong><br>(NT$15,207)</td>
+              <td data-label="備註">已略過 $28.32 第三方保險；具 $0 改退轉抵用券、免費選位與 100% 哩程。</td>
             </tr>
             <tr data-role="ci">
-              <td><strong>華航組｜回程單程</strong><br>1/16 MCO → YVR</td>
-              <td class="mono">達美 DL347 + DL3682（1 轉）<br>08:55 MCO → SEA (5h08m) → 19:45 YVR</td>
-              <td><strong>Main Basic ($177)</strong><br>＋ 首件託運 $45</td>
-              <td class="mono text-right"><strong>US$222</strong><br>(NT$7,355)</td>
-              <td><span class="redline">剩 4 席</span>。獨立開票不受 CI022 牽連；若未定 1/16 才改升 Classic（推估 $232–237）。嚴禁選 LAX 僅轉 42 分之 DL504+3184。</td>
+              <td data-label="組別與航段"><strong>華航組｜回程單程</strong><br>1/16 MCO → YVR</td>
+              <td data-label="狀態"><span class="status-booked">[已開票]</span></td>
+              <td data-label="航班與時刻" class="mono">達美 <strong>DL347 + DL3748</strong>（1 轉）<br>08:55 MCO → SEA (1h13m) → <strong>15:50 YVR</strong></td>
+              <td data-label="票種與行李">Main Basic ($177) /<br>Classic ($231)<br>＋ 首件託運 $45</td>
+              <td data-label="單人實付" class="mono text-right"><strong>US$222–276</strong><br>(NT$7,355–9,144)</td>
+              <td data-label="備註">較原班早 3h55m 抵達，聯程失接自動保護改簽 19:45 <code>DL3682</code>。</td>
             </tr>
             <tr class="row-focus" data-role="ci">
-              <td colspan="2"><strong>華航組北美兩段合計（推薦 AS Main + DL Basic）</strong></td>
-              <td>含 2 段首件託運 (US$90)</td>
-              <td class="mono text-right"><strong>US$681 / 人</strong><br>(NT$22,562)</td>
-              <td>兩人合計 <span class="mono">NT$45,123</span>；比 MCO 原地進出達美聯程 Classic（NT$25,305）<strong>現省 NT$2,743／人</strong>。</td>
+              <td data-label="組別與航段" colspan="3"><strong>華航組北美兩段合計（2 段＋2 件託運 US$90）</strong></td>
+              <td data-label="票種與行李">Basic / Classic 回程基準</td>
+              <td data-label="單人實付" class="mono text-right"><strong>US$681</strong> (NT$22,562)<br>或 <strong>US$735</strong> (NT$24,351)</td>
+              <td data-label="備註">兩段獨立拆買，去程候補異動完全不牽連回程。</td>
             </tr>
           </tbody>
         </table>
@@ -1156,25 +1592,25 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1/7 CI022</strong> (TPE→SEA)<br><span class="mono muted">A359 29/31/243 (303座)</span></td>
-                  <td class="mono">14/5/40<br>(59)</td>
-                  <td class="mono"><strong>14/4/28 (46)</strong><br><span class="muted">候補 0/0/0</span></td>
-                  <td class="mono"><span class="redline">全 84.8%</span><br>Y 88.5%</td>
-                  <td>11 天減 13 位（日均 1.18）；起飛前 16 天進入警戒區，須同步監控 1/5–1/6 備援。</td>
+                  <td data-label="航班與配置"><strong>1/7 CI022</strong> (TPE→SEA)<br><span class="mono muted">A359 29/31/243 (303座)</span></td>
+                  <td data-label="12/11 空位" class="mono">14/5/40 (59)</td>
+                  <td data-label="12/22 空位" class="mono"><strong>14/4/28 (46)</strong><br><span class="muted">候補 0/0/0</span></td>
+                  <td data-label="訂位率" class="mono"><span class="redline">全 84.8%</span><br>Y 88.5%</td>
+                  <td data-label="趨勢判讀">11 天減 13 位（日均 1.18）；進入警戒區，須同步監控 1/5–1/6 備援。</td>
                 </tr>
                 <tr>
-                  <td><strong>1/22 CI021</strong> (SEA→TPE)<br><span class="mono muted">A359 32/31/243 (306座)</span></td>
-                  <td class="mono">18/14/74<br>(106)</td>
-                  <td class="mono"><strong>19/10/59 (88)</strong><br><span class="muted">候補 0/0/0</span></td>
-                  <td class="mono">全 71.2%<br>Y 75.7%</td>
-                  <td>尚屬可控備援，但須留意 1/23 無班次斷層。</td>
+                  <td data-label="航班與配置"><strong>1/22 CI021</strong> (SEA→TPE)<br><span class="mono muted">A359 32/31/243 (306座)</span></td>
+                  <td data-label="12/11 空位" class="mono">18/14/74 (106)</td>
+                  <td data-label="12/22 空位" class="mono"><strong>19/10/59 (88)</strong><br><span class="muted">候補 0/0/0</span></td>
+                  <td data-label="訂位率" class="mono">全 71.2%<br>Y 75.7%</td>
+                  <td data-label="趨勢判讀">尚屬可控備援，但須留意 1/23 無班次斷層。</td>
                 </tr>
                 <tr class="row-focus">
-                  <td><strong>1/22 CI031</strong> (YVR→TPE)<br><span class="mono muted">B77W 40/62/256 (358座)</span></td>
-                  <td class="mono">26/41/139<br>(206)</td>
-                  <td class="mono"><strong>25/38/121 (184)</strong><br><span class="muted">候補 0/0/0</span></td>
-                  <td class="mono">全 48.6%<br>Y 52.7%</td>
-                  <td>上機極穩；惟「經濟艙滿才升等」條件下應預期搭 Y 艙。</td>
+                  <td data-label="航班與配置"><strong>1/22 CI031</strong> (YVR→TPE)<br><span class="mono muted">B77W 40/62/256 (358座)</span></td>
+                  <td data-label="12/11 空位" class="mono">26/41/139 (206)</td>
+                  <td data-label="12/22 空位" class="mono"><strong>25/38/121 (184)</strong><br><span class="muted">候補 0/0/0</span></td>
+                  <td data-label="訂位率" class="mono">全 48.6%<br>Y 52.7%</td>
+                  <td data-label="趨勢判讀">上機極穩；惟「經濟艙滿才升等」條件下應預期搭 Y 艙。</td>
                 </tr>
               </tbody>
             </table>
@@ -1184,38 +1620,35 @@
         <aside class="linen-panel">
           <h3>A350-900 Payload 工程邊界查核</h3>
           <p style="font-size:0.86rem;">
-            TPE→SEA 航距 <span class="mono">5,268 nm</span> 遠低於航程極限，1 月東向強順風航油＋備用油僅約 <span class="mono">65–72t</span>。保守估算 <span class="mono">OEW 145t + 303人 31.8t + 72t = 248.8t</span>，距 MTOW（<span class="mono">275–280t</span>）仍有 <strong>26–31t 餘裕</strong>，航機性能幾乎不限載。唯二實務變數為台灣出口重貨逼近 MZFW（<span class="mono">192–195.7t</span>）與 SEA 濃霧冰雪拉高落地剩油觸及 MLW（<span class="mono">205–207t</span>）。<strong>核心瓶頸仍是實體空位而非 359 Payload。</strong>
+            TPE→SEA 航距 <span class="mono">5,268 nm</span>，1 月東向強順風航油＋備用油約 <span class="mono">65–72t</span>。保守估算 <span class="mono">OEW 145t + 303人 31.8t + 72t = 248.8t</span>，距 MTOW（<span class="mono">275–280t</span>）仍有 <strong>26–31t 餘裕</strong>。唯二實務變數為出口重貨逼近 MZFW（<span class="mono">192–195.7t</span>）與 SEA 濃霧冰雪觸及 MLW（<span class="mono">205–207t</span>）。<strong>核心瓶頸仍是實體空位。</strong>
           </p>
           <hr style="border:none; border-top:1px solid var(--rule-light); margin:14px 0;">
           <h3>加價 US$65 升 AS Main 避險算式</h3>
           <p style="font-size:0.86rem; margin-bottom:0;">
-            損益兩平機率 ＝ <span class="mono">65 ÷ 349 = <strong>18.6%</strong></span>。專防前段 CI022 延誤或未補上導致分開開票之 AS 305 歸零，並同步換取近 6 小時自選位、較早登機與 100% 哩程。
+            損益兩平機率 ＝ <span class="mono">65 ÷ 349 = <strong>18.6%</strong></span>。專防前段 CI022 延誤或未補上導致分開開票之 AS 305 歸零，並換取近 6 小時自選位與 100% 哩程。
           </p>
         </aside>
       </div>
     </section>
 
     <!-- ======================================================================
-         03｜Alamo.de 青年租車定案（非對稱 5 : 7）
+         04｜Alamo.de 青年租車定案（非對稱 5 : 7）
          ====================================================================== -->
-    <section id="sec-03" class="section">
+    <section id="sec-04" class="section">
       <div class="sec-header">
-        <span class="sec-num">03</span>
+        <span class="sec-num">04</span>
         <h2>Alamo.de 青年租車定案（MIA → MCO 異地倒掛）</h2>
       </div>
 
       <div class="grid-5-7">
-        <!-- 左 5 格：12/23 截圖核實與操作紅線 -->
         <div>
-          <h3>2026/12/23 Add Extras 訂單核實</h3>
+          <h3>訂單核實與條款摘要</h3>
           <p style="font-size:0.85rem;">
             來源：<a href="https://www.alamo.de/en/car-hire-deals/young%20driver.html" target="_blank" rel="noopener noreferrer">Alamo.de Young Driver Offer 活動頁 ↗</a>
           </p>
           <dl class="spec-dl">
             <dt>取還時間與計費天數</dt>
             <dd class="mono">2027/01/08 18:00 (MIA) → 01/16 08:00 (MCO)<br>實長 7 天 14 小時，系統按 <strong>8 天</strong>計費</dd>
-            <dt>12/23 截圖已選車型</dt>
-            <dd>Midsize SUV（Nissan Rogue 同級），Pre-Pay <strong class="mono">€625.85</strong>（NT$22,293）</dd>
             <dt>內含 4 項（€0 額外費）</dt>
             <dd>
               ① <strong>CDW</strong>（車損豁免）<br>
@@ -1228,18 +1661,17 @@
           <div class="alert-box-inline">
             <span class="redline">結帳前 4 項必要修正</span>
             <ol>
-              <li>12/23 截圖出現系統暫時錯誤（<em>Error: Please try again later</em>），結帳前務必重整確認。</li>
-              <li>強烈建議改選 <strong>Pay Later</strong>（僅多約 NT$1,115–1,199 換免費取消彈性，抵禦 1/7 候補風險；臨櫃以美元結算）。</li>
-              <li>3 人大行李塞 Midsize SUV 偏緊，強烈建議評估升級 <strong>7 人座 Minivan（MVAR）</strong>（Pay Later €706.81，每人僅多 NT$590）。</li>
+              <li>截圖出現系統暫時錯誤（<em>Please try again later</em>），結帳前務必重整並確認拿到正式預約號。</li>
+              <li>建議改選 <strong>Pay Later</strong>（僅多約 NT$1,115–1,199 換免費取消彈性；臨櫃以美元結算）。</li>
+              <li>3 人大行李塞 Midsize SUV 偏緊，建議評估升級 <strong>7 人座 Minivan（MVAR）</strong>（Pay Later €706.81，每人僅多 NT$590）。</li>
               <li>加購頁之 PEC €62.74、Roadside PLUS €50.11、SiriusXM €36.21、GPS €128.87 一律點 <strong>No Thanks, Skip Extras</strong>。</li>
             </ol>
           </div>
         </div>
 
-        <!-- 右 7 格：8 天異地 vs 原地比價表 -->
         <div>
           <h3>8 天「MIA → MCO 異地」vs.「MCO 原地」價格倒掛表</h3>
-          <p class="muted" style="font-size:0.84rem;">2026/12/23 實查，匯率 1 EUR = NT$35.62。全車系異地還車皆比奧蘭多原地更便宜。</p>
+          <p class="muted" style="font-size:0.84rem;">匯率 1 EUR = NT$35.62。全車系異地還車皆比奧蘭多原地更便宜。</p>
           <div class="table-scroll">
             <table style="min-width:580px;">
               <thead>
@@ -1253,32 +1685,32 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Midsize SUV (IFAR)</strong><br><span class="muted">Nissan Rogue｜12/23 截圖</span></td>
-                  <td class="mono">€625.85 (NT$22,293)<br><strong>€657.14</strong> (NT$23,407)</td>
-                  <td class="mono">€652.13<br>€684.74</td>
-                  <td class="mono text-right">-€27.60<br>(-NT$983)</td>
-                  <td class="mono text-right">NT$7,802</td>
+                  <td data-label="車型等級"><strong>Midsize SUV (IFAR)</strong><br><span class="muted">Nissan Rogue</span></td>
+                  <td data-label="MIA→MCO" class="mono">€625.85 (NT$22,293)<br><strong>€657.14</strong> (NT$23,407)</td>
+                  <td data-label="MCO 原地" class="mono">€652.13<br>€684.74</td>
+                  <td data-label="異地省下" class="mono text-right">-€27.60<br>(-NT$983)</td>
+                  <td data-label="3人平分" class="mono text-right">NT$7,802</td>
                 </tr>
                 <tr>
-                  <td><strong>Standard SUV (SFAR)</strong><br><span class="muted">Chevrolet Equinox</span></td>
-                  <td class="mono">€646.87 (NT$23,042)<br><strong>€679.21</strong> (NT$24,193)</td>
-                  <td class="mono">€715.21<br>€750.96</td>
-                  <td class="mono text-right">-€71.75<br>(-NT$2,556)</td>
-                  <td class="mono text-right">NT$8,064</td>
+                  <td data-label="車型等級"><strong>Standard SUV (SFAR)</strong><br><span class="muted">Chevrolet Equinox</span></td>
+                  <td data-label="MIA→MCO" class="mono">€646.87 (NT$23,042)<br><strong>€679.21</strong> (NT$24,193)</td>
+                  <td data-label="MCO 原地" class="mono">€715.21<br>€750.96</td>
+                  <td data-label="異地省下" class="mono text-right">-€71.75<br>(-NT$2,556)</td>
+                  <td data-label="3人平分" class="mono text-right">NT$8,064</td>
                 </tr>
                 <tr class="row-focus">
-                  <td><strong>7-Pass Minivan (MVAR)</strong><br><span class="muted">Chrysler Pacifica｜空間首推</span></td>
-                  <td class="mono">€673.16 (NT$23,978)<br><strong>€706.81</strong> (NT$25,177)</td>
-                  <td class="mono">€702.03<br>€737.14</td>
-                  <td class="mono text-right"><strong>-€30.33</strong><br>(-NT$1,080)</td>
-                  <td class="mono text-right"><strong>NT$8,392</strong></td>
+                  <td data-label="車型等級"><strong>7-Pass Minivan (MVAR)</strong><br><span class="muted">Chrysler Pacifica｜空間首推</span></td>
+                  <td data-label="MIA→MCO" class="mono">€673.16 (NT$23,978)<br><strong>€706.81</strong> (NT$25,177)</td>
+                  <td data-label="MCO 原地" class="mono">€702.03<br>€737.14</td>
+                  <td data-label="異地省下" class="mono text-right"><strong>-€30.33</strong><br>(-NT$1,080)</td>
+                  <td data-label="3人平分" class="mono text-right"><strong>NT$8,392</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>Full Size (FCAR)</strong><br><span class="muted">Nissan Altima</span></td>
-                  <td class="mono">€620.58 (NT$22,105)<br><strong>€651.61</strong> (NT$23,210)</td>
-                  <td class="mono">€641.61<br>€673.68</td>
-                  <td class="mono text-right">-€22.07<br>(-NT$786)</td>
-                  <td class="mono text-right">NT$7,737</td>
+                  <td data-label="車型等級"><strong>Full Size (FCAR)</strong><br><span class="muted">Nissan Altima</span></td>
+                  <td data-label="MIA→MCO" class="mono">€620.58 (NT$22,105)<br><strong>€651.61</strong> (NT$23,210)</td>
+                  <td data-label="MCO 原地" class="mono">€641.61<br>€673.68</td>
+                  <td data-label="異地省下" class="mono text-right">-€22.07<br>(-NT$786)</td>
+                  <td data-label="3人平分" class="mono text-right">NT$7,737</td>
                 </tr>
               </tbody>
             </table>
@@ -1288,18 +1720,16 @@
     </section>
 
     <!-- ======================================================================
-         04｜雙組即時預算試算器（非對稱 7 : 5，自動存檔 localStorage）
+         05｜雙組即時預算試算器（非對稱 7 : 5，自動存檔 localStorage v6）
          ====================================================================== -->
-    <section id="sec-04" class="section">
+    <section id="sec-05" class="section">
       <div class="sec-header">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2>雙組即時預算試算器</h2>
       </div>
 
       <div class="grid-7-5">
-        <!-- 左 7 格：表單設定 -->
         <div>
-          <!-- 1. 匯率設定 -->
           <div class="calc-group">
             <div class="calc-group-title">01 // 匯率基準（即時連動）</div>
             <div class="field-grid-3">
@@ -1309,14 +1739,13 @@
             </div>
           </div>
 
-          <!-- 2. 租車設定 -->
           <div class="calc-group">
             <div class="calc-group-title">02 // 佛州 8 天租車（3 人平分）</div>
             <div class="field-grid">
               <div class="field span-2">
                 <label for="inRental">Alamo.de 車型與付款方案</label>
                 <select id="inRental" class="input">
-                  <option value="625.85">Midsize SUV Pre-Pay €625.85（12/23 截圖）</option>
+                  <option value="625.85">Midsize SUV Pre-Pay €625.85</option>
                   <option value="657.14">Midsize SUV Pay Later €657.14</option>
                   <option value="679.21">Standard SUV Pay Later €679.21</option>
                   <option value="673.16">7人座 MVAR Pre-Pay €673.16</option>
@@ -1331,22 +1760,20 @@
               <div class="field" style="justify-content:flex-end;">
                 <label class="check-inline">
                   <input type="checkbox" id="inDeductFuel" checked>
-                  <span>扣除首桶免費油價值 (約 US$45) 折抵油費</span>
+                  <span>扣除首桶免費油價值 (US$45) 折抵油費</span>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- 3. 華航組設定 -->
           <div class="calc-group" data-role="ci">
-            <div class="calc-group-title">03 // 華航組專屬（單人估算）</div>
+            <div class="calc-group-title">03 // 華航組專屬（單人估算，已開票）</div>
             <div class="field-grid">
               <div class="field span-2">
-                <label for="inCiTicket">北美區內拆票方案（未含託運）</label>
+                <label for="inCiTicket">北美區內已開票組合（未含託運）</label>
                 <select id="inCiTicket" class="input">
-                  <option value="591" selected>推薦｜AS Main ($414) + DL Basic ($177) = US$591</option>
-                  <option value="649">雙段免手續費｜AS Main ($414) + DL Classic ($235) = US$649</option>
-                  <option value="526">底價高風險｜AS Saver ($349) + DL Basic ($177) = US$526</option>
+                  <option value="591" selected>AS Main ($414) + DL3748 Basic ($177) = US$591</option>
+                  <option value="645">AS Main ($414) + DL3748 Classic ($231) = US$645</option>
                 </select>
               </div>
               <div class="field"><label for="inCiBag">來回首件託運 (USD)</label><input id="inCiBag" type="number" step="5" class="input" value="90"></div>
@@ -1356,17 +1783,16 @@
             </div>
           </div>
 
-          <!-- 4. Kevin 設定 -->
           <div class="calc-group" data-role="kevin">
-            <div class="calc-group-title">04 // Kevin 專屬（聯航多點進出）</div>
+            <div class="calc-group-title">04 // Kevin 專屬（聯航多點進出，尚未開票）</div>
             <div class="field-grid">
-              <div class="field"><label for="inKevinBase">聯航基礎票價 (TWD)</label><input id="inKevinBase" type="number" step="100" class="input" value="45564"></div>
+              <div class="field"><label for="inKevinBase">聯航參考票價 (TWD)</label><input id="inKevinBase" type="number" step="100" class="input" value="45564"></div>
               <div class="field">
-                <label for="inKevinUp">升級標準經濟艙加價 (TWD) <button type="button" class="text-action" id="btnQuickUp" style="font-size:0.76rem; margin-left:6px;">+1,617</button></label>
+                <label for="inKevinUp">升級標準經濟艙加價 (TWD) <button type="button" class="text-action" id="btnQuickUp" style="font-size:0.76rem; margin-left:6px; min-height:auto; padding:0;">+1,617</button></label>
                 <input id="inKevinUp" type="number" step="100" class="input" value="0">
               </div>
               <div class="field span-2">
-                <label class="check-inline" style="margin-top:0;">
+                <label class="check-inline">
                   <input type="checkbox" id="inKevinHsr" checked>
                   <span>計入高鐵高雄↔桃園來回（+NT$2,980）</span>
                 </label>
@@ -1374,9 +1800,8 @@
             </div>
           </div>
 
-          <!-- 5. 佛州共同費用 -->
           <div class="calc-group">
-            <div class="calc-group-title">05 // 佛州共同支出（3 人總額自動除 3）</div>
+            <div class="calc-group-title">05 // 佛州共同支出與景點門票</div>
             <div class="field-grid">
               <div class="field"><label for="inFlHotel">邁阿密 2 晚＋奧蘭多 6 晚飯店總額 (TWD)</label><input id="inFlHotel" type="number" step="1000" class="input" value="56000"></div>
               <div class="field"><label for="inFlPark">邁阿密 2 晚停車費總額 (TWD)</label><input id="inFlPark" type="number" step="100" class="input" value="2300"></div>
@@ -1384,18 +1809,27 @@
               <div class="field" style="justify-content:flex-end;">
                 <label class="check-inline">
                   <input type="checkbox" id="inFlKsc" checked>
-                  <span>計入甘迺迪太空中心門票（每人 US$75）</span>
+                  <span>甘迺迪太空中心門票（每人 US$75）</span>
+                </label>
+              </div>
+              <div class="field span-2">
+                <label class="check-inline">
+                  <input type="checkbox" id="inFlParkTicket" checked>
+                  <span>主題樂園門票 Epic Universe / 冒險島（每人 US$155）</span>
+                </label>
+                <label class="check-inline">
+                  <input type="checkbox" id="inFlBundle" checked>
+                  <span>邁阿密＋奧蘭多自然人文套票（大沼澤＋維斯蓋亞＋藍泉＋遊船，每人 US$100）</span>
                 </label>
               </div>
             </div>
           </div>
 
           <div style="margin-top:12px;">
-            <button type="button" class="text-action" id="btnResetCalc">還原 2026/12/23 預設參數</button>
+            <button type="button" class="text-action" id="btnResetCalc">還原 2026/12/26 預設參數</button>
           </div>
         </div>
 
-        <!-- 右 5 格：黏性結算帳本 -->
         <aside class="linen-panel sticky-col" aria-label="即時財務結算單">
           <h3 style="font-family:var(--font-mono); font-size:0.84rem; letter-spacing:0.04em; color:var(--accent-blue); margin-bottom:10px;">
             REAL-TIME LEDGER // 即時財務結算單
@@ -1433,58 +1867,67 @@
     </section>
 
     <!-- ======================================================================
-         05｜法規 SOP 與行前檢核清單（6 : 6 雙欄）
+         06｜法規 SOP 與行前檢核清單（6 : 6 雙欄）
          ====================================================================== -->
-    <section id="sec-05" class="section">
+    <section id="sec-06" class="section">
       <div class="sec-header">
-        <span class="sec-num">05</span>
+        <span class="sec-num">06</span>
         <h2>法規 SOP 與行前作戰檢核清單</h2>
       </div>
 
       <div class="grid-6-6">
-        <!-- 左 6 格：4 組手風琴法規 SOP -->
         <div>
-          <h3>法規與應變標準程序（列印時自動展開）</h3>
+          <h3>法規與應變標準程序</h3>
 
           <details class="sop-item">
             <summary>SOP 01｜DOT 14 CFR Part 260 天災暴雪改簽與退現金權</summary>
             <div class="sop-body">
-              <p><strong>情境 A（AS 305 本身取消或國內線變動 ≥3 小時）</strong>：依美國運輸部 <span class="mono">14 CFR §260.2 / §260.6</span>，不論票種（連 Saver 皆受保護），旅客有權二選一：① 免手續費、免補差價改搭自家後續班次；② <strong>拒絕改簽與抵用券，依法於 7 工作天內全額退回原信用卡現金</strong>。注意不可抗力不提供旅館餐券、原則不簽轉他航。</p>
-              <p style="margin-bottom:0;"><strong>情境 B（前段 CI022 延誤或未補上，AS 305 照常起飛）</strong>：分開開票不受阿拉斯加保護。買 <code>Main</code> 者務必於西雅圖 <span class="mono">1/8 08:13</span> 起飛前於 App 主動改退保住 $414；買 <code>Saver</code> 於 12/25 後將直接 0% 歸零。</p>
+              <p><strong>情境 A（AS 305 本身取消或國內線變動 ≥3 小時）</strong>：依美國運輸部 <span class="mono">14 CFR §260.2 / §260.6</span>，不論票種皆有權二選一：① 免手續費、免補差價改搭自家後續班次；② <strong>拒絕改簽與抵用券，依法於 7 工作天內全額退回原信用卡現金</strong>。不可抗力不提供旅館餐券、原則不簽轉他航。</p>
+              <p style="margin-bottom:0;"><strong>情境 B（前段 CI022 延誤或未補上，AS 305 照常起飛）</strong>：分開開票不受阿拉斯加保護。已買 <code>Main</code> 者務必於西雅圖 <span class="mono">1/8 08:13</span> 起飛前於 App 主動改退保住 $414；未通知 No-Show 一樣歸零。</p>
             </div>
           </details>
 
           <details class="sop-item">
-            <summary>SOP 02｜Alamo.de 跨區預訂、取還車與保險紅線</summary>
+            <summary>SOP 02｜AIAA 發表日 07:30 Session Prep 與 1/13 週三領證規則</summary>
             <div class="sop-body">
               <ul>
-                <li><strong>還車時間</strong>：預約單表訂 <span class="mono">1/16 08:00 MCO</span>（避開 29 分鐘逾時罰款），但配合 08:55／08:57 班機，現場務必 <strong>06:00–06:30 空油還車</strong>。</li>
-                <li><strong>保額核實</strong>：合約載明 SLP 實質上限為 <span class="mono">US$300,000</span>（Zurich 承保），非宣傳頁 100 萬；CDW 與 3 位 21+ 免費駕駛已含。</li>
-                <li><strong>付款與合規</strong>：Pre-Pay 取車前 24h 內取消不退費，建議改選 <strong>Pay Later</strong>；個資、駕照國別與電話（<span class="mono">+886</span>）務必如實填寫台灣；現場所有加購（PEC／Roadside／GPS）一律拒絕。</li>
+                <li><strong>官方來源（<code>scitech.aiaa.org</code>）</strong>：書面要求發表人於當日 <span class="mono">07:30–08:00 ET</span> 赴發表會議室參加 Session Prep 並將簡報拷貝至公用筆電（無實體場次預傳系統）。</li>
+                <li><strong>下午場彈性做法</strong>：出發前自投稿系統下載 Session Chair 聯絡名單，去信詢問 1/13、1/14、1/15 三位主持人，下午場能否開講前 20 分鐘到場放檔（若含燃燒／霧化影片務必備妥 MP4 與備份 USB）。</li>
+                <li><strong>1/13 週三領證</strong>：領證無特定日期強制規定，只要在首次進場前領完即可；依 2025/2026 同場地實績約 <span class="mono">07:00</span> 於 Hyatt Regency Orlando（Regency Rotunda）開櫃，備妥護照與 <code>@eventshq.com</code> 確認信。</li>
               </ul>
             </div>
           </details>
 
           <details class="sop-item">
-            <summary>SOP 03｜美國 ESTA（8 CFR 217.2(c)(1)）與加拿大 eTA</summary>
+            <summary>SOP 03｜Alamo.de 跨區預訂、08:00 表訂 vs. 06:00 交車與保額紅線</summary>
+            <div class="sop-body">
+              <ul>
+                <li><strong>還車時間</strong>：預約單表訂 <span class="mono">1/16 08:00 MCO</span>（避開 29 分鐘逾時罰款），但配合 08:55／08:57 班機，現場務必 <strong>06:00–06:30 空油還車</strong>。</li>
+                <li><strong>保額核實</strong>：合約載明 SLP 實質上限為 <span class="mono">US$300,000</span>（Zurich 承保），非宣傳頁 100 萬；CDW 與 3 位 21+ 免費駕駛已含。</li>
+                <li><strong>付款與合規</strong>：Pre-Pay 取車前 24h 內取消不退費，建議改選 <strong>Pay Later</strong>；個資、駕照國別與電話（<span class="mono">+886</span>）如實填寫台灣；現場所有加購（PEC／Roadside／GPS）一律拒絕。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="sop-item">
+            <summary>SOP 04｜美國 ESTA（8 CFR 217.2(c)(1)）與加拿大 eTA</summary>
             <div class="sop-body">
               <p style="margin-bottom:0;">持 ESTA 空運入境美國須備妥「<strong>離開北美洲（不得終止於加、墨）</strong>」之證明。出發前請將 <strong>CI031 YVR→TPE 候補紀錄、MCO→YVR 確認機票、AIAA 會議邀請／發表證明與訂房單</strong>離線存檔或紙本列印。華航組搭機入境 YVR 強制事先申辦加拿大 <strong>eTA（CA$7）</strong>。</p>
             </div>
           </details>
 
           <details class="sop-item">
-            <summary>SOP 04｜溫哥華冬季法規與 TransLink 交通備忘</summary>
+            <summary>SOP 05｜溫哥華冬季法規、Dine Out 與 TransLink 交通備忘</summary>
             <div class="sop-body">
               <ul>
                 <li><strong>永久夏令時</strong>：2026/03/08 起 BC 省實施全年永久夏令時（UTC-7），1 月比西雅圖快 1 小時、日落約 17:45。</li>
                 <li><strong>海天公路雪胎</strong>：10/1–3/31 強制 M+S 或雪花冬季胎，往威士拿請搭直達巴士（Epic Rides CA$44 / Skylynx CA$42）勿自駕。</li>
-                <li><strong>景點與捷運</strong>：卡皮拉諾點燈已於 1/10 結束，10:00–17:00 持學生證購票 CA$65.95；TransLink 2026/7 費率 Compass 儲值 1/2/3 區 CA$2.85/$4.20/$5.40，<strong>回程赴 YVR 機場免收 CA$6.50 附加費</strong>。</li>
+                <li><strong>Dine Out ＆ 捷運</strong>：第 25 屆 Dine Out Vancouver（1/19–2/12）於 <strong>1/12 開放訂位</strong>；卡皮拉諾點燈 1/10 結束，10:00–17:00 持學生證購票 CA$65.95；TransLink <strong>回程赴 YVR 機場免收 CA$6.50 附加費</strong>。</li>
               </ul>
             </div>
           </details>
         </div>
 
-        <!-- 右 6 格：互動檢核清單 -->
         <div>
           <h3>行前作戰檢核清單（自動存檔）</h3>
           <div class="prog-header">
@@ -1493,21 +1936,22 @@
           </div>
           <div class="prog-track"><div class="prog-fill" id="chkProgressFill"></div></div>
 
-          <div class="chk-phase">PHASE 1 // T-16 今日必辦（12/23–12/24）</div>
-          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c1"><span>人數改「2 名成人」開立 1/8 <code>AS 305 Main ($414)</code>（搶最後 4 席、避開 12/25 懸崖）</span></label>
-          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c2"><span>人數改「2 名成人」開立 1/16 <code>DL347+DL3682 ($177)</code>（搶最後 4 席）</span></label>
-          <label class="chk-item" data-role="kevin"><input type="checkbox" class="todo-box" data-id="c3"><span>開立 Kevin 聯航多點進出 <code>TPE→MIA / MCO→TPE</code>（NT$45,564，確認升標準經濟艙）</span></label>
-          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c4"><span>重整 <code>alamo.de</code> 排除系統錯誤，完成 8 天 MIA→MCO 預訂（建議 Pay Later＋評估 MVAR）</span></label>
+          <div class="chk-phase">PHASE 1 // 機票與租車鎖定</div>
+          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c1"><span>華航組去程 <code>1/8 AS 305 Main ($414)</code> 已開票（已略過第三方保險）</span></label>
+          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c2"><span>華航組回程 <code>1/16 DL347+DL3748 (15:50 抵 YVR)</code> 已開票</span></label>
+          <label class="chk-item" data-role="kevin"><input type="checkbox" class="todo-box" data-id="c3"><span><strong class="redline">【急件】Kevin 開立聯航多點進出 <code>TPE→MIA / MCO→TPE</code>（NT$45,564，確認升標準經濟艙）</strong></span></label>
+          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c4"><span>重整 <code>alamo.de</code> 排除系統錯誤，完成 8 天 <code>MIA→MCO</code> 預訂（Pay Later＋評估 MVAR）</span></label>
 
-          <div class="chk-phase">PHASE 2 // 出發前 T-7 至 T-1（12/25–1/6）</div>
-          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c5"><span>至加拿大 IRCC 官網申辦 <strong>eTA（CA$7）</strong></span></label>
-          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c6"><span>核對美國 ESTA 效期並加保含天候延誤之海外旅平險＋不便險</span></label>
-          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c7"><span>敲定邁阿密 2 晚（1/8–9）、奧蘭多 6 晚（1/10–15）與溫哥華 5 晚（1/16–20）住宿</span></label>
-          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c8"><span>1/2 起每日追蹤 1/7 <code>CI022</code> 與 1/5–1/6 備援空位；備妥有效學生證</span></label>
+          <div class="chk-phase">PHASE 2 // 出發前預約與證件（12/26–1/6）</div>
+          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c5"><span>預約 <strong>1/13 藍泉州立公園</strong>日間入園（<code>reserve.floridastateparks.org</code>，US$6／車）</span></label>
+          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c6"><span>寄信給 1/13、1/14、1/15 三位 AIAA Session Chair 確認下午場放檔時間</span></label>
+          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c7"><span>申辦加拿大 <strong>eTA（CA$7）</strong>；行事曆設 <strong>1/12</strong> 搶訂 Dine Out Vancouver 餐廳</span></label>
+          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c8"><span>核對美國 ESTA、加保台灣海外旅平險＋不便險、確認三城住宿與樂園／KSC 門票</span></label>
+          <label class="chk-item" data-role="ci"><input type="checkbox" class="todo-box" data-id="c9"><span>1/2 起每日追蹤 1/7 <code>CI022</code> 空位；備妥實體學生證</span></label>
 
-          <div class="chk-phase">PHASE 3 // 現場與機場執行</div>
-          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c9"><span>隨身備妥台灣駕照、國際駕照、主駕信用卡、AIAA 發表證明與離境佐證文件</span></label>
-          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c10"><span>1/16 <strong>06:00–06:30</strong> 三人同車赴 MCO 空油還車（預約單表訂 08:00 保寬限）</span></label>
+          <div class="chk-phase">PHASE 3 // 現場執行</div>
+          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c10"><span>1/13（三）上午攜護照與 <code>@eventshq.com</code> 確認信至 Hyatt Regency Orlando 領識別證</span></label>
+          <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c11"><span>1/16 <strong>06:00–06:30</strong> 三人同車赴 MCO 空油還車（表訂 08:00 保寬限）</span></label>
         </div>
       </div>
     </section>
@@ -1515,21 +1959,31 @@
 
   <footer class="wrap">
     <div>AIAA SCITECH 2027 DISPATCH // 佛州（MIA進・MCO出）＋溫哥華行前作戰手冊</div>
-    <div>DATA VERIFIED: 2026-12-23 16:49 CST // SELF-CONTAINED HTML</div>
+    <div>DOC REV 2026-12-26 // SELF-CONTAINED HTML</div>
   </footer>
+
+  <!-- 手機底部即時預算摘要列 (< 920px 顯示，列印自動隱藏) -->
+  <div class="mobile-bar" role="region" aria-label="即時預算摘要">
+    <div class="mobile-bar-nums">
+      <span data-role="ci">華航/人 <strong id="mobCi">NT$ 0</strong></span>
+      <span data-role="kevin">Kevin <strong id="mobKevin">NT$ 0</strong></span>
+    </div>
+    <a href="#sec-05">試算明細 ↑</a>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* ==========================================================================
-       互動邏輯：視角隔離、URL 參數、雙組試算器、檢核存檔與列印自動展開
+       互動邏輯：視角隔離、景點篩選、雙組試算器、檢核存檔與列印展開還原
        ========================================================================== */
     (function () {
       "use strict";
 
-      const STORE_KEY = "aiaa_2027_dispatch_v4";
+      const STORE_KEY = "aiaa_2027_dispatch_v6";
       const DEFAULTS = {
         view: "all",
+        city: "all",
         usd: 33.13,
         eur: 35.62,
         cad: 23.05,
@@ -1548,7 +2002,12 @@
         flPark: 2300,
         flGas: 1900,
         flKsc: true,
-        todos: {}
+        flParkTicket: true,
+        flBundle: true,
+        todos: {
+          c1: true,
+          c2: true
+        }
       };
 
       const $ = (id) => document.getElementById(id);
@@ -1560,7 +2019,7 @@
           if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
           const parsed = JSON.parse(raw);
           return Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), parsed, {
-            todos: Object.assign({}, parsed.todos || {})
+            todos: Object.assign({}, DEFAULTS.todos, parsed.todos || {})
           });
         } catch (e) {
           return JSON.parse(JSON.stringify(DEFAULTS));
@@ -1594,11 +2053,31 @@
         `).join("");
       }
 
+      function applySpotFilter() {
+        if (state.view === "kevin" && state.city === "yvr") {
+          state.city = "all";
+        }
+        const totalAll = state.view === "kevin" ? 13 : 20;
+        $("fAll").textContent = `全部 (${totalAll})`;
+
+        document.querySelectorAll("[data-city-filter]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-city-filter") === state.city);
+        });
+
+        document.querySelectorAll("#spotGrid .spot-item").forEach((item) => {
+          const city = item.getAttribute("data-city");
+          const match = state.city === "all" || city === state.city;
+          item.classList.toggle("is-hidden", !match);
+        });
+      }
+
       function calculate() {
         document.body.setAttribute("data-view", state.view);
         document.querySelectorAll("[data-view-set]").forEach((btn) => {
           btn.classList.toggle("is-active", btn.getAttribute("data-view-set") === state.view);
         });
+
+        applySpotFilter();
 
         const usd = Number(state.usd) || 33.13;
         const eur = Number(state.eur) || 35.62;
@@ -1606,18 +2085,23 @@
         const feeMult = 1 + (Number(state.cardFee) || 0) / 100;
 
         $("heroFxStrip").textContent =
-          `匯率基準（2026/12/23）：1 USD = NT$${usd.toFixed(2)} ｜ 1 EUR = NT$${eur.toFixed(2)} ｜ 1 CAD = NT$${cad.toFixed(2)}`;
+          `匯率基準（2026/12/26）：1 USD = NT$${usd.toFixed(2)} ｜ 1 EUR = NT$${eur.toFixed(2)} ｜ 1 CAD = NT$${cad.toFixed(2)}`;
 
         // 1. 租車分攤（3人平分）
         const rentalTwd = (Number(state.rentalEur) || 706.81) * eur * feeMult;
         const rentalPer = rentalTwd / 3;
 
-        // 2. 佛州共同（3人平分，若勾選扣除首桶免費油 US$45 則折抵油費）
+        // 2. 佛州共同（3人平分）
         const fuelCredit = state.deductFuel ? 45 * usd : 0;
         const netGas = Math.max(0, (Number(state.flGas) || 0) - fuelCredit);
         const flSharedTotal = (Number(state.flHotel) || 0) + (Number(state.flPark) || 0) + netGas;
         const flSharedPer = flSharedTotal / 3;
-        const kscPer = state.flKsc ? 75 * usd : 0;
+
+        // 佛州景點門票（按人計算）
+        const flTicketsPer =
+          (state.flKsc ? 75 * usd : 0) +
+          (state.flParkTicket ? 155 * usd : 0) +
+          (state.flBundle ? 100 * usd : 0);
 
         // 3. 華航組單人
         const ciFlightTwd = ((Number(state.ciTicketUsd) || 591) + (Number(state.ciBagUsd) || 90)) * usd * feeMult;
@@ -1625,12 +2109,14 @@
         const ciItems = [
           { k: "北美機票＋來回託運", v: ciFlightTwd },
           { k: "8 天租車分攤 (1/3)", v: rentalPer },
-          { k: "佛州住宿/停車/油費/KSC", v: flSharedPer + kscPer },
+          { k: "佛州住宿/停車/油費分攤", v: flSharedPer },
+          { k: "佛州景點與樂園門票", v: flTicketsPer },
           { k: "西雅圖過夜＋溫哥華 5 晚", v: ciExtTwd }
         ];
         const ciOne = ciItems.reduce((s, x) => s + x.v, 0);
         $("outCiOne").textContent = fmt(ciOne);
         $("outCiTwo").textContent = fmt(ciOne * 2);
+        $("mobCi").textContent = fmt(ciOne);
         renderSublist($("listCiOne"), ciItems);
 
         // 4. Kevin 單人
@@ -1640,16 +2126,18 @@
           { k: "聯航多點進出國際機票", v: kevinFlight },
           { k: "高鐵高雄↔桃園來回", v: kevinHsr },
           { k: "8 天租車分攤 (1/3)", v: rentalPer },
-          { k: "佛州住宿/停車/油費/KSC", v: flSharedPer + kscPer }
+          { k: "佛州住宿/停車/油費分攤", v: flSharedPer },
+          { k: "佛州景點與樂園門票", v: flTicketsPer }
         ];
         const kevinTotal = kevinItems.reduce((s, x) => s + x.v, 0);
         $("outKevin").textContent = fmt(kevinTotal);
+        $("mobKevin").textContent = fmt(kevinTotal);
         renderSublist($("listKevin"), kevinItems);
 
         // 5. 三人總預算
         $("outGrand").textContent = fmt(ciOne * 2 + kevinTotal);
 
-        // 6. 檢核清單進度（依目前視角計算可見項目）
+        // 6. 檢核清單進度
         const visibleBoxes = Array.from(document.querySelectorAll(".todo-box")).filter((box) => {
           const role = box.closest(".chk-item").getAttribute("data-role");
           if (state.view === "kevin") return role === "both" || role === "kevin";
@@ -1683,6 +2171,8 @@
         $("inFlPark").value = state.flPark;
         $("inFlGas").value = state.flGas;
         $("inFlKsc").checked = state.flKsc;
+        $("inFlParkTicket").checked = state.flParkTicket;
+        $("inFlBundle").checked = state.flBundle;
 
         document.querySelectorAll(".todo-box").forEach((box) => {
           const id = box.getAttribute("data-id");
@@ -1700,7 +2190,16 @@
         });
       });
 
-      // 複製專屬視角連結（使用 execCommand 相容 iFrame）
+      // 綁定城市景點篩選
+      document.querySelectorAll("[data-city-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.city = btn.getAttribute("data-city-filter");
+          applySpotFilter();
+          saveState();
+        });
+      });
+
+      // 複製專屬視角連結（相容 iFrame）
       $("btnCopyUrl").addEventListener("click", () => {
         const base = window.location.href.split("?")[0].split("#")[0];
         const targetUrl = `${base}?view=${state.view}`;
@@ -1719,13 +2218,25 @@
         document.body.removeChild(ta);
       });
 
-      // 列印 / PDF（自動展開所有折疊 SOP）
-      function openAllSop() {
-        document.querySelectorAll("details.sop-item").forEach((d) => d.setAttribute("open", "open"));
+      // 列印 / PDF（自動展開所有折疊 SOP，列印後還原原狀態）
+      let sopSnapshot = [];
+      function onBeforePrint() {
+        sopSnapshot = Array.from(document.querySelectorAll("details.sop-item")).map((d) => {
+          const wasOpen = d.hasAttribute("open");
+          d.setAttribute("open", "open");
+          return { el: d, wasOpen };
+        });
       }
-      window.addEventListener("beforeprint", openAllSop);
+      function onAfterPrint() {
+        sopSnapshot.forEach((item) => {
+          if (!item.wasOpen) item.el.removeAttribute("open");
+        });
+        sopSnapshot = [];
+      }
+      window.addEventListener("beforeprint", onBeforePrint);
+      window.addEventListener("afterprint", onAfterPrint);
       $("btnPrintPdf").addEventListener("click", () => {
-        openAllSop();
+        onBeforePrint();
         window.print();
       });
 
@@ -1741,12 +2252,14 @@
       $("btnResetCalc").addEventListener("click", () => {
         const keepTodos = Object.assign({}, state.todos);
         const keepView = state.view;
+        const keepCity = state.city;
         state = JSON.parse(JSON.stringify(DEFAULTS));
         state.todos = keepTodos;
         state.view = keepView;
+        state.city = keepCity;
         syncInputs();
         calculate();
-        showToast("已還原 2026/12/23 預設試算參數");
+        showToast("已還原 2026/12/26 預設試算參數");
       });
 
       // 綁定試算表單
@@ -1778,6 +2291,8 @@
       bind("inFlPark", "flPark");
       bind("inFlGas", "flGas");
       bind("inFlKsc", "flKsc", true);
+      bind("inFlParkTicket", "flParkTicket", true);
+      bind("inFlBundle", "flBundle", true);
 
       // 綁定檢核勾選
       document.querySelectorAll(".todo-box").forEach((box) => {
