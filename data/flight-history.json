@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-30T22:43:39Z",
+  "schemaVersion": 2,
+  "updatedAtUtc": "2026-12-30T22:58:02Z",
   "aeroApiEnabled": false,
   "lastAeroApiSyncUtc": null,
   "flights": {
@@ -27,35 +27,60 @@
           "date": "2026-12-29",
           "airMin": 608,
           "aircraft": "A359 (B-18916)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 604.9,
+          "modelLevel": "FL340",
+          "modelTrack": "PACOTS 噴流南線 (-13°)",
+          "avgTailKt": 87.0,
+          "residualMin": 3.1
         },
         {
           "id": "FR24-CI022-2026-12-28",
           "date": "2026-12-28",
           "airMin": 583,
           "aircraft": "A359 (B-18905)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 583.9,
+          "modelLevel": "FL340",
+          "modelTrack": "PACOTS 噴流南線 (-13°)",
+          "avgTailKt": 104.2,
+          "residualMin": -0.9
         },
         {
           "id": "FR24-CI022-2026-12-27",
           "date": "2026-12-27",
           "airMin": 586,
           "aircraft": "A359 (B-18916)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 579.8,
+          "modelLevel": "FL390",
+          "modelTrack": "PACOTS 噴流南線 (-13°)",
+          "avgTailKt": 114.5,
+          "residualMin": 6.2
         },
         {
           "id": "FR24-CI022-2026-12-26",
           "date": "2026-12-26",
           "airMin": 573,
           "aircraft": "A359 (B-18905)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 576.6,
+          "modelLevel": "FL340",
+          "modelTrack": "中太平洋線 (-7°)",
+          "avgTailKt": 106.1,
+          "residualMin": -3.6
         },
         {
           "id": "FR24-CI022-2026-12-24",
           "date": "2026-12-24",
           "airMin": 601,
           "aircraft": "A359 (B-18916)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 612.3,
+          "modelLevel": "FL340",
+          "modelTrack": "中太平洋線 (-7°)",
+          "avgTailKt": 66.0,
+          "residualMin": -11.3
         }
       ]
     },
@@ -82,49 +107,84 @@
           "date": "2026-12-30",
           "airMin": 745,
           "aircraft": "B77W (B-18003)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 739.0,
+          "modelLevel": "FL340",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -29.0,
+          "residualMin": 6.0
         },
         {
           "id": "FR24-CI031-2026-12-29",
           "date": "2026-12-29",
           "airMin": 744,
           "aircraft": "B77W (B-18051)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 741.0,
+          "modelLevel": "FL390",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -31.3,
+          "residualMin": 3.0
         },
         {
           "id": "FR24-CI031-2026-12-28",
           "date": "2026-12-28",
           "airMin": 750,
           "aircraft": "B77W (B-18053)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 749.8,
+          "modelLevel": "FL340",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -36.6,
+          "residualMin": 0.2
         },
         {
           "id": "FR24-CI031-2026-12-27",
           "date": "2026-12-27",
           "airMin": 780,
           "aircraft": "B77W (B-18051)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 757.5,
+          "modelLevel": "FL340",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -43.9,
+          "residualMin": 22.5
         },
         {
           "id": "FR24-CI031-2026-12-26",
           "date": "2026-12-26",
           "airMin": 840,
           "aircraft": "B77W (B-18003)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 784.2,
+          "modelLevel": "FL390",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -54.8,
+          "residualMin": 55.8
         },
         {
           "id": "FR24-CI031-2026-12-25",
           "date": "2026-12-25",
           "airMin": 795,
           "aircraft": "B77W (B-18051)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 781.8,
+          "modelLevel": "FL340",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -52.2,
+          "residualMin": 13.2
         },
         {
           "id": "FR24-CI031-2026-12-24",
           "date": "2026-12-24",
           "airMin": 771,
           "aircraft": "B77W (B-18003)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 760.2,
+          "modelLevel": "FL390",
+          "modelTrack": "大圓北線",
+          "avgTailKt": -42.2,
+          "residualMin": 10.8
         }
       ]
     },
@@ -151,49 +211,84 @@
           "date": "2026-12-30",
           "airMin": 295,
           "aircraft": "B39M (N938AK)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 301.4,
+          "modelLevel": "FL340",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 66.8,
+          "residualMin": -6.4
         },
         {
           "id": "FR24-AS305-2026-12-29",
           "date": "2026-12-29",
           "airMin": 319,
           "aircraft": "B39M (N984AK)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 311.9,
+          "modelLevel": "FL390",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 54.1,
+          "residualMin": 7.1
         },
         {
           "id": "FR24-AS305-2026-12-28",
           "date": "2026-12-28",
           "airMin": 313,
           "aircraft": "B39M (N961AK)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 304.1,
+          "modelLevel": "FL390",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 61.8,
+          "residualMin": 8.9
         },
         {
           "id": "FR24-AS305-2026-12-27",
           "date": "2026-12-27",
           "airMin": 306,
           "aircraft": "B39M (N719AL)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 295.2,
+          "modelLevel": "FL390",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 77.0,
+          "residualMin": 10.8
         },
         {
           "id": "FR24-AS305-2026-12-26",
           "date": "2026-12-26",
           "airMin": 302,
           "aircraft": "B738 (N513AS)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 296.7,
+          "modelLevel": "FL390",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 73.9,
+          "residualMin": 5.3
         },
         {
           "id": "FR24-AS305-2026-12-25",
           "date": "2026-12-25",
           "airMin": 315,
           "aircraft": "B39M (N725AL)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 309.4,
+          "modelLevel": "FL390",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 51.6,
+          "residualMin": 5.6
         },
         {
           "id": "FR24-AS305-2026-12-24",
           "date": "2026-12-24",
           "airMin": 303,
           "aircraft": "B39M (N920AK)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 308.5,
+          "modelLevel": "FL390",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": 55.4,
+          "residualMin": -5.5
         }
       ]
     },
@@ -220,49 +315,84 @@
           "date": "2026-12-30",
           "airMin": 331,
           "aircraft": "A21N (N536DN)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 354.6,
+          "modelLevel": "FL340",
+          "modelTrack": "標準大圓航線",
+          "avgTailKt": -36.1,
+          "residualMin": -23.6
         },
         {
           "id": "FR24-DL347-2026-12-29",
           "date": "2026-12-29",
           "airMin": 342,
           "aircraft": "A21N (N511DE)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 354.2,
+          "modelLevel": "FL340",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": -39.8,
+          "residualMin": -12.2
         },
         {
           "id": "FR24-DL347-2026-12-28",
           "date": "2026-12-28",
           "airMin": 361,
           "aircraft": "A21N (N533DT)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 365.4,
+          "modelLevel": "FL340",
+          "modelTrack": "標準大圓航線",
+          "avgTailKt": -48.6,
+          "residualMin": -4.4
         },
         {
           "id": "FR24-DL347-2026-12-27",
           "date": "2026-12-27",
           "airMin": 370,
           "aircraft": "A21N (N510DE)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 380.3,
+          "modelLevel": "FL340",
+          "modelTrack": "標準大圓航線",
+          "avgTailKt": -66.0,
+          "residualMin": -10.3
         },
         {
           "id": "FR24-DL347-2026-12-26",
           "date": "2026-12-26",
           "airMin": 385,
           "aircraft": "A21N (N533DT)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 372.8,
+          "modelLevel": "FL340",
+          "modelTrack": "偏南噴流走廊 (-3°)",
+          "avgTailKt": -62.3,
+          "residualMin": 12.2
         },
         {
           "id": "FR24-DL347-2026-12-25",
           "date": "2026-12-25",
           "airMin": 355,
           "aircraft": "A21N (N519DT)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 359.0,
+          "modelLevel": "FL340",
+          "modelTrack": "標準大圓航線",
+          "avgTailKt": -41.0,
+          "residualMin": -4.0
         },
         {
           "id": "FR24-DL347-2026-12-24",
           "date": "2026-12-24",
           "airMin": 351,
           "aircraft": "A21N (N508DA)",
-          "source": "Flightradar24"
+          "source": "Flightradar24",
+          "modelAirMin": 362.2,
+          "modelLevel": "FL390",
+          "modelTrack": "標準大圓航線",
+          "avgTailKt": -42.3,
+          "residualMin": -11.2
         }
       ]
     },

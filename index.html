@@ -2362,12 +2362,12 @@ h2{font-size:21px}
 
             <details class="wx-cal-box">
               <summary>
-                <span>近 5 日實飛紀錄強化校準（支援貼入 FlightAware／FR24 數據）</span>
+                <span>累積實飛紀錄與 4D 風場回測校準（新班次自動累加、保留舊紀錄）</span>
                 <span id="wxCalCount" class="mono" style="font-size:0.78rem;">0 筆自訂</span>
               </summary>
               <p class="inline-note" style="margin-top:6px;">
                 <span id="wxBaselineText"></span><br>
-                若填入過去 7 天內的實飛空中時間（例如 FlightAware 顯示 <code>9h38m</code> 或 FR24 顯示 <code>9:38</code>），程式會自動比對該日歷史 GFS 高空風場算出偏差（Δt），並直接校正出發日的飛時預估；若於 GitHub Secrets 設定免費版 <code>FLIGHTAWARE_API_KEY</code>，Actions 亦會每日自動累加至 <code>data/flight-history.json</code>。
+                每新增一班實飛空中時間（例如 FlightAware 顯示 <code>9h38m</code> 或 FR24 顯示 <code>9:38</code>），程式會自動比對該日歷史 GFS 高空風場算出殘差 Δt，並將歷史回測值永久鎖存於 <code>data/flight-history.json</code>（即使超過 7 天也不會遺失，回測樣本越多越穩健）。若於 GitHub Secrets 設定免費版 <code>FLIGHTAWARE_API_KEY</code>，Actions 亦會自動持續累加。
               </p>
               <div class="wx-cal-form no-print">
                 <div class="field">
@@ -4309,23 +4309,30 @@ async function renderPrediction() {
       clampedMsg = `已鎖定 ${evalDate}（${flight.depHourUtc >= 10 ? Math.floor(flight.depHourUtc) : '0' + Math.floor(flight.depHourUtc)}:${String(Math.round((flight.depHourUtc % 1) * 60)).padStart(2, '0')} UTC 起飛）MTT 4D 擇優：${best.trackLabel}（約 ${Math.round(best.trackNm).toLocaleString()} nm / 純大圓 ${Math.round(best.pureGcNm).toLocaleString()} nm${savedVsGcMin >= 3 ? `，吃噴流比大圓省 ${Math.round(savedVsGcMin)} 分` : ''}）。`;
     }
 
-    // Empirical calibration against past flights inside [minDate, maxDate]
+    // Empirical calibration: use live GFS within 7-day window, or permanently archived r.modelAirMin for older records
     const allRecs = getAllRecordsForFlight(flight.code);
     const calRows = [];
     const residuals = [];
     for (const r of allRecs) {
-      let modelMin = null, diff = null;
+      let modelMin = null, diff = null, archived = false;
       if (r.date >= minDate && r.date <= maxDate) {
         const histMtt = solveMTT4D(flight, gfs, r.date);
         modelMin = histMtt.best.airMin;
         diff = r.airMin - modelMin;
-        if (Math.abs(diff) <= 60) residuals.push(diff);
+      } else if (typeof r.modelAirMin === 'number' && Number.isFinite(r.modelAirMin)) {
+        modelMin = r.modelAirMin;
+        diff = r.airMin - modelMin;
+        archived = true;
       }
-      calRows.push({ ...r, modelMin, diff });
+      if (diff != null && Math.abs(diff) <= 60) residuals.push(diff);
+      calRows.push({ ...r, modelMin, diff, archived });
     }
     const calBiasMin = residuals.length
       ? Math.max(-45, Math.min(45, residuals.reduce((a, b) => a + b, 0) / residuals.length))
       : 0;
+    const calMaeMin = residuals.length
+      ? residuals.reduce((a, b) => a + Math.abs(b), 0) / residuals.length
+      : null;
 
     const estAirMin = best.airMin + calBiasMin;
     const estBlockMin = estAirMin + flight.taxiMin;
@@ -4343,8 +4350,8 @@ async function renderPrediction() {
 
     $('wxKpiCal').textContent = residuals.length ? `實飛校準 (${residuals.length} 班)` : '物理＋基準模式';
     $('wxKpiCalSub').textContent = residuals.length
-      ? `歷史風場殘差修正 ${fmtSignedMin(calBiasMin)}`
-      : '填入近 5 日實飛可自動算殘差';
+      ? `殘差 ${fmtSignedMin(calBiasMin)} · MAE ${calMaeMin.toFixed(1)}m`
+      : '填入實飛紀錄可自動算殘差';
 
     $('wxChartTitle').textContent = `${flight.code}（${AIRPORTS[flight.origin].iata} → ${AIRPORTS[flight.dest].iata}，${flight.aircraft}）4D 高空順／逆風剖面`;
     $('wxDateNotice').textContent = clampedMsg;
@@ -4388,7 +4395,7 @@ async function renderPrediction() {
         calRows.map(r => `<tr>
           <td class="mono">${esc(r.date)}</td>
           <td class="mono">${fmtHM(r.airMin)}</td>
-          <td class="mono">${r.modelMin != null ? fmtHM(r.modelMin) : '超出7天窗'}</td>
+          <td class="mono">${r.modelMin != null ? fmtHM(r.modelMin) + (r.archived ? ' (封存)' : '') : '無歷史風場'}</td>
           <td class="mono">${r.diff != null ? fmtSignedMin(r.diff) : '—'}</td>
           <td>${esc(r.source || (r.originStore === 'local' ? '本機貼入' : 'AeroAPI'))}</td>
         </tr>`).join('') + `</tbody></table>`;
@@ -4456,7 +4463,10 @@ $('wxAddRecBtn').addEventListener('click', () => {
   const store = loadLocalRecords();
   store[code] = store[code] || [];
   store[code].unshift({ id: `${code}-${date}-${airMin}`, date, airMin, source: note });
-  store[code] = store[code].slice(0, 14);
+  // Deduplicate by date while preserving unlimited history
+  const byDate = new Map();
+  store[code].forEach(item => { if (!byDate.has(item.date)) byDate.set(item.date, item); });
+  store[code] = [...byDate.values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   saveLocalRecords(store);
   $('wxRecAir').value = '';
   renderPrediction();

@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """
 Fetch official aviation weather (NOAA AWC METAR/TAF), FAA NAS airport status,
-and optional FlightAware AeroAPI recent flights (within Personal $5/mo rolling window)
-into static JSON files for GitHub Pages.
+and optional FlightAware AeroAPI recent flights into static JSON files for GitHub Pages.
+
+Also maintains a permanent, append-only (deduplicated) archive of completed flights in
+data/flight-history.json and permanently backfills each record's 4D GFS Minimum Time
+Track (MTT) model airborne time & residual while the flight is inside Open-Meteo's
+7-day historical GFS window so backtests stay intact forever.
 
 Zero third-party dependencies (Python 3 standard library only).
 """
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -25,16 +31,20 @@ DATA_DIR = ROOT / "data"
 AVIATION_OUT = DATA_DIR / "aviation.json"
 HISTORY_OUT = DATA_DIR / "flight-history.json"
 
-USER_AGENT = "AIAA27-Aviation-Updater/1.0 (+https://github.com/p46144073-art/AIAA27)"
+USER_AGENT = "AIAA27-Aviation-Updater/1.1 (+https://github.com/p46144073-art/AIAA27)"
+RAD = math.pi / 180.0
+DEG = 180.0 / math.pi
+EARTH_NM = 3440.065
 
 STATIONS = [
-    {"icao": "RCTP", "iata": "TPE", "name": "桃園 TPE", "tz": "Asia/Taipei", "faa": False},
-    {"icao": "KSEA", "iata": "SEA", "name": "西雅圖 SEA", "tz": "America/Los_Angeles", "faa": True},
-    {"icao": "KMIA", "iata": "MIA", "name": "邁阿密 MIA", "tz": "America/New_York", "faa": True},
-    {"icao": "KMCO", "iata": "MCO", "name": "奧蘭多 MCO", "tz": "America/New_York", "faa": True},
-    {"icao": "CYVR", "iata": "YVR", "name": "溫哥華 YVR", "tz": "America/Vancouver", "faa": False},
-    {"icao": "KSFO", "iata": "SFO", "name": "舊金山 SFO", "tz": "America/Los_Angeles", "faa": True},
+    {"icao": "RCTP", "iata": "TPE", "name": "桃園 TPE", "tz": "Asia/Taipei", "faa": False, "lat": 25.0777, "lon": 121.2328},
+    {"icao": "KSEA", "iata": "SEA", "name": "西雅圖 SEA", "tz": "America/Los_Angeles", "faa": True, "lat": 47.4489, "lon": -122.3094},
+    {"icao": "KMIA", "iata": "MIA", "name": "邁阿密 MIA", "tz": "America/New_York", "faa": True, "lat": 25.7959, "lon": -80.2870},
+    {"icao": "KMCO", "iata": "MCO", "name": "奧蘭多 MCO", "tz": "America/New_York", "faa": True, "lat": 28.4294, "lon": -81.3089},
+    {"icao": "CYVR", "iata": "YVR", "name": "溫哥華 YVR", "tz": "America/Vancouver", "faa": False, "lat": 49.1947, "lon": -123.1792},
+    {"icao": "KSFO", "iata": "SFO", "name": "舊金山 SFO", "tz": "America/Los_Angeles", "faa": True, "lat": 37.6190, "lon": -122.3749},
 ]
+STATION_BY_ICAO = {s["icao"]: s for s in STATIONS}
 
 TRACKED_FLIGHTS = [
     {
@@ -43,6 +53,10 @@ TRACKED_FLIGHTS = [
         "origin": "RCTP",
         "dest": "KSEA",
         "aircraft": "A359",
+        "dep_hour_utc": 15.583,
+        "tas_kt": 488,
+        "detour": 1.045,
+        "terminal_min": 20,
         "sched_block_min": 635,
         "baseline_air_min": 578,
         "baseline_air_range": [565, 595],
@@ -55,6 +69,10 @@ TRACKED_FLIGHTS = [
         "origin": "CYVR",
         "dest": "RCTP",
         "aircraft": "B77W",
+        "dep_hour_utc": 8.583,
+        "tas_kt": 482,
+        "detour": 1.030,
+        "terminal_min": 22,
         "sched_block_min": 785,
         "baseline_air_min": 768,
         "baseline_air_range": [750, 810],
@@ -67,6 +85,10 @@ TRACKED_FLIGHTS = [
         "origin": "KSEA",
         "dest": "KMIA",
         "aircraft": "B39M",
+        "dep_hour_utc": 16.217,
+        "tas_kt": 452,
+        "detour": 1.035,
+        "terminal_min": 18,
         "sched_block_min": 354,
         "baseline_air_min": 317,
         "baseline_air_range": [300, 335],
@@ -79,6 +101,10 @@ TRACKED_FLIGHTS = [
         "origin": "KMCO",
         "dest": "KSEA",
         "aircraft": "A21N",
+        "dep_hour_utc": 13.917,
+        "tas_kt": 450,
+        "detour": 1.038,
+        "terminal_min": 18,
         "sched_block_min": 390,
         "baseline_air_min": 348,
         "baseline_air_range": [337, 359],
@@ -91,6 +117,10 @@ TRACKED_FLIGHTS = [
         "origin": "RCTP",
         "dest": "KSFO",
         "aircraft": "B77W",
+        "dep_hour_utc": 15.333,
+        "tas_kt": 484,
+        "detour": 1.040,
+        "terminal_min": 20,
         "sched_block_min": 700,
         "baseline_air_min": 655,
         "baseline_air_range": [635, 685],
@@ -103,6 +133,10 @@ TRACKED_FLIGHTS = [
         "origin": "KSFO",
         "dest": "KMIA",
         "aircraft": "B39M",
+        "dep_hour_utc": 7.333,
+        "tas_kt": 452,
+        "detour": 1.035,
+        "terminal_min": 18,
         "sched_block_min": 331,
         "baseline_air_min": 298,
         "baseline_air_range": [285, 318],
@@ -115,6 +149,10 @@ TRACKED_FLIGHTS = [
         "origin": "KMCO",
         "dest": "KSFO",
         "aircraft": "B39M",
+        "dep_hour_utc": 23.500,
+        "tas_kt": 452,
+        "detour": 1.035,
+        "terminal_min": 18,
         "sched_block_min": 373,
         "baseline_air_min": 338,
         "baseline_air_range": [320, 360],
@@ -127,6 +165,10 @@ TRACKED_FLIGHTS = [
         "origin": "KSFO",
         "dest": "RCTP",
         "aircraft": "B77W",
+        "dep_hour_utc": 21.583,
+        "tas_kt": 482,
+        "detour": 1.030,
+        "terminal_min": 22,
         "sched_block_min": 855,
         "baseline_air_min": 825,
         "baseline_air_range": [795, 860],
@@ -134,6 +176,7 @@ TRACKED_FLIGHTS = [
         "baseline_source": "SFO–TPE 西向冬季強逆風基準（大圓 5,612 nm）",
     },
 ]
+SPEC_BY_CODE = {s["code"]: s for s in TRACKED_FLIGHTS}
 
 
 def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 20) -> str:
@@ -143,6 +186,21 @@ def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 20)
     req = urllib.request.Request(url, headers=req_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def parse_duration_min(s: str) -> int | None:
+    txt = s.strip().lower()
+    m = re.match(r"^(\d+)\s*h(?:\s*(\d+)\s*m?)?$", txt)
+    if m:
+        return int(m.group(1)) * 60 + int(m.group(2) or 0)
+    m = re.match(r"^(\d+):(\d{1,2})$", txt)
+    if m:
+        return int(m.group(1)) * 60 + int(m.group(2))
+    try:
+        v = int(round(float(txt)))
+        return v if 120 <= v <= 1200 else None
+    except Exception:
+        return None
 
 
 def parse_visib_sm(val) -> float | None:
@@ -194,7 +252,10 @@ def analyze_taf_hazards(raw_taf: str | None) -> list[str]:
     if not raw_taf:
         return []
     hazards = []
-    tokens = re.findall(r"\b[+-]?(?:VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|BR|FG|FU|VA|DU|SA|HZ|PO|SQ|FC|SS|DS)+\b", raw_taf)
+    tokens = re.findall(
+        r"\b[+-]?(?:VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|BR|FG|FU|VA|DU|SA|HZ|PO|SQ|FC|SS|DS)+\b",
+        raw_taf,
+    )
     checks = [
         ("FZ", "凍雨／結冰風險 (FZ)"),
         ("TS", "雷雨對流 (TS)"),
@@ -262,8 +323,7 @@ def fetch_faa_nas() -> tuple[dict, list[str]]:
     try:
         xml_text = http_get(url)
         root = ET.fromstring(xml_text)
-        upd = root.findtext("Update_Time")
-        result["updateTime"] = upd
+        result["updateTime"] = root.findtext("Update_Time")
 
         def add_event(arpt: str, kind: str, reason: str, detail: str) -> None:
             result["nationalCount"] += 1
@@ -274,41 +334,166 @@ def fetch_faa_nas() -> tuple[dict, list[str]]:
                 )
 
         for gs in root.findall(".//Ground_Stop_List/Program"):
-            add_event(
-                gs.findtext("ARPT", ""),
-                "Ground Stop",
-                gs.findtext("Reason", ""),
-                f"End: {gs.findtext('End_Time', 'TBD')}",
-            )
+            add_event(gs.findtext("ARPT", ""), "Ground Stop", gs.findtext("Reason", ""), f"End: {gs.findtext('End_Time', 'TBD')}")
         for gd in root.findall(".//Ground_Delay_List/Ground_Delay"):
-            add_event(
-                gd.findtext("ARPT", ""),
-                "Ground Delay",
-                gd.findtext("Reason", ""),
-                f"Avg {gd.findtext('Avg', '?')} / Max {gd.findtext('Max', '?')}",
-            )
+            add_event(gd.findtext("ARPT", ""), "Ground Delay", gd.findtext("Reason", ""), f"Avg {gd.findtext('Avg', '?')} / Max {gd.findtext('Max', '?')}")
         for dl in root.findall(".//Arrival_Departure_Delay_List/Delay"):
             arr = dl.find("Arrival_Departure")
             direction = arr.attrib.get("Type", "") if arr is not None else ""
-            mn = arr.findtext("Min", "") if arr is not None else ""
-            mx = arr.findtext("Max", "") if arr is not None else ""
-            trend = arr.findtext("Trend", "") if arr is not None else ""
             add_event(
                 dl.findtext("ARPT", ""),
                 f"{direction} Delay".strip(),
                 dl.findtext("Reason", ""),
-                f"{mn}–{mx} ({trend})".strip(),
+                f"{dl.findtext('Min', '')}–{dl.findtext('Max', '')} ({dl.findtext('Trend', '')})".strip(),
             )
         for cl in root.findall(".//Airport_Closure_List/Airport"):
-            add_event(
-                cl.findtext("ARPT", ""),
-                "Airport Closure",
-                cl.findtext("Reason", ""),
-                f"{cl.findtext('Start', '')} → {cl.findtext('Reopen', '')}",
-            )
+            add_event(cl.findtext("ARPT", ""), "Airport Closure", cl.findtext("Reason", ""), f"{cl.findtext('Start', '')} → {cl.findtext('Reopen', '')}")
     except Exception as exc:
         errors.append(f"FAA NAS fetch error: {exc}")
     return result, errors
+
+
+# --- 4D MTT GFS Backtest Archiver (mirrors index.html physics exactly) ---
+def _to_vec(lat: float, lon: float) -> tuple[float, float, float]:
+    return (
+        math.cos(lat * RAD) * math.cos(lon * RAD),
+        math.cos(lat * RAD) * math.sin(lon * RAD),
+        math.sin(lat * RAD),
+    )
+
+
+def build_candidate_track(orig: dict, dest: dict, n_segs: int, south_shift_deg: float, label: str) -> dict:
+    a = _to_vec(orig["lat"], orig["lon"])
+    b = _to_vec(dest["lat"], dest["lon"])
+    dot = max(-1.0, min(1.0, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))
+    omega = math.acos(dot)
+    sin_o = math.sin(omega) or 1.0
+    pts = []
+    for i in range(n_segs + 1):
+        f = i / n_segs
+        w1 = math.sin((1.0 - f) * omega) / sin_o
+        w2 = math.sin(f * omega) / sin_o
+        x = w1 * a[0] + w2 * b[0]
+        y = w1 * a[1] + w2 * b[1]
+        z = w1 * a[2] + w2 * b[2]
+        lat = max(-80.0, min(80.0, math.atan2(z, math.hypot(x, y)) * DEG - south_shift_deg * math.sin(math.pi * f)))
+        lon = math.atan2(y, x) * DEG
+        pts.append((lat, lon))
+    segs = []
+    for i in range(n_segs):
+        lat1, lon1 = pts[i]
+        lat2, lon2 = pts[i + 1]
+        v1 = _to_vec(lat1, lon1)
+        v2 = _to_vec(lat2, lon2)
+        seg_nm = math.acos(max(-1.0, min(1.0, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]))) * EARTH_NM
+        d_lon = (lon2 - lon1) * RAD
+        brg = (
+            math.atan2(
+                math.sin(d_lon) * math.cos(lat2 * RAD),
+                math.cos(lat1 * RAD) * math.sin(lat2 * RAD) - math.sin(lat1 * RAD) * math.cos(lat2 * RAD) * math.cos(d_lon),
+            )
+            * DEG
+            + 360.0
+        ) % 360.0
+        lon_diff = lon2 - lon1
+        if lon_diff > 180.0:
+            lon_diff -= 360.0
+        elif lon_diff < -180.0:
+            lon_diff += 360.0
+        mid_lon = lon1 + lon_diff / 2.0
+        if mid_lon > 180.0:
+            mid_lon -= 360.0
+        elif mid_lon < -180.0:
+            mid_lon += 360.0
+        segs.append({"mid_lat": (lat1 + lat2) / 2.0, "mid_lon": mid_lon, "brg": brg, "nm": seg_nm})
+    return {"label": label, "shift": south_shift_deg, "segs": segs}
+
+
+def backfill_gfs_models(hist: dict) -> list[str]:
+    errors: list[str] = []
+    for spec in TRACKED_FLIGHTS:
+        entry = hist["flights"].get(spec["code"])
+        if not entry:
+            continue
+        recs = entry.get("records", [])
+        pending = [r for r in recs if r.get("modelAirMin") is None and r.get("date")]
+        if not pending:
+            continue
+        orig = STATION_BY_ICAO[spec["origin"]]
+        dest = STATION_BY_ICAO[spec["dest"]]
+        is_pac = spec["origin"] == "RCTP" or spec["dest"] == "RCTP"
+        corridors = (
+            [(0, "大圓北線"), (7, "中太平洋線 (-7°)"), (13, "PACOTS 噴流南線 (-13°)")]
+            if is_pac
+            else [(0, "標準大圓航線"), (3, "偏南噴流走廊 (-3°)")]
+        )
+        tracks = [build_candidate_track(orig, dest, 8, sh, lb) for sh, lb in corridors]
+        all_segs = [s for tr in tracks for s in tr["segs"]]
+        lats = ",".join(f"{s['mid_lat']:.2f}" for s in all_segs)
+        lons = ",".join(f"{s['mid_lon']:.2f}" for s in all_segs)
+        url = (
+            f"https://api.open-meteo.com/v1/gfs?latitude={lats}&longitude={lons}"
+            "&hourly=wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa,wind_direction_200hPa"
+            "&wind_speed_unit=kn&past_days=7&forecast_days=1&timezone=UTC"
+        )
+        try:
+            arr = json.loads(http_get(url))
+            pts = arr if isinstance(arr, list) else [arr]
+            times = pts[0]["hourly"]["time"]
+            time_idx = {t: i for i, t in enumerate(times)}
+            min_date, max_date = times[0][:10], times[-1][:10]
+
+            for r in pending:
+                d_str = r["date"]
+                if not (min_date <= d_str <= max_date):
+                    continue
+                base_dt = dt.datetime.strptime(d_str, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc) + dt.timedelta(
+                    hours=spec["dep_hour_utc"]
+                )
+                best = None
+                for ti, tr in enumerate(tracks):
+                    tr_pts = pts[ti * 8 : (ti + 1) * 8]
+                    airway_factor = 1.018 if tr["shift"] > 0 else spec["detour"]
+                    for lv in ("250hPa", "200hPa"):
+                        el = 0.25
+                        cr = 0.0
+                        tail_sum = 0.0
+                        for si, seg in enumerate(tr["segs"]):
+                            t_sample = base_dt + dt.timedelta(hours=el)
+                            t_round = t_sample.replace(minute=0, second=0, microsecond=0)
+                            if t_sample.minute >= 30:
+                                t_round += dt.timedelta(hours=1)
+                            iso_h = t_round.strftime("%Y-%m-%dT%H:00")
+                            idx = time_idx.get(iso_h, 0 if iso_h < times[0] else len(times) - 1)
+                            h = tr_pts[si]["hourly"]
+                            w_spd = float(h[f"wind_speed_{lv}"][idx] or 0.0)
+                            w_to = (float(h[f"wind_direction_{lv}"][idx] or 0.0) + 180.0) % 360.0
+                            rel = (w_to - seg["brg"]) * RAD
+                            wp = w_spd * math.cos(rel)
+                            wc = w_spd * math.sin(rel)
+                            v_gs = max(220.0, math.sqrt(max(spec["tas_kt"] ** 2 - wc * wc, 20000.0)) + wp)
+                            seg_hr = (seg["nm"] * airway_factor) / v_gs
+                            cr += seg_hr
+                            el += seg_hr
+                            tail_sum += wp
+                        air_min = round(cr * 60.0 + spec["terminal_min"], 1)
+                        cand = {
+                            "modelAirMin": air_min,
+                            "modelLevel": "FL390" if lv == "200hPa" else "FL340",
+                            "modelTrack": tr["label"],
+                            "avgTailKt": round(tail_sum / 8.0, 1),
+                        }
+                        if best is None or cand["modelAirMin"] < best["modelAirMin"]:
+                            best = cand
+                if best:
+                    r["modelAirMin"] = best["modelAirMin"]
+                    r["modelLevel"] = best["modelLevel"]
+                    r["modelTrack"] = best["modelTrack"]
+                    r["avgTailKt"] = best["avgTailKt"]
+                    r["residualMin"] = round(float(r["airMin"]) - best["modelAirMin"], 1)
+        except Exception as exc:
+            errors.append(f"GFS backfill {spec['code']} error: {exc}")
+    return errors
 
 
 def load_existing_history() -> dict:
@@ -318,7 +503,7 @@ def load_existing_history() -> dict:
         except Exception:
             pass
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "updatedAtUtc": None,
         "aeroApiEnabled": False,
         "lastAeroApiSyncUtc": None,
@@ -327,6 +512,7 @@ def load_existing_history() -> dict:
 
 
 def ensure_history_baselines(hist: dict) -> dict:
+    hist["schemaVersion"] = 2
     flights_map = hist.setdefault("flights", {})
     for spec in TRACKED_FLIGHTS:
         entry = flights_map.setdefault(
@@ -345,7 +531,6 @@ def ensure_history_baselines(hist: dict) -> dict:
                 "records": [],
             },
         )
-        # Keep baseline metadata synced while preserving accumulated records
         entry["ident"] = spec["ident"]
         entry["origin"] = spec["origin"]
         entry["dest"] = spec["dest"]
@@ -357,6 +542,29 @@ def ensure_history_baselines(hist: dict) -> dict:
         entry["baselineSource"] = spec["baseline_source"]
         entry.setdefault("records", [])
     return hist
+
+
+def merge_records(existing: list[dict], incoming: list[dict]) -> list[dict]:
+    """Append-only deduplicated merge keyed by date (preserving stored GFS backtest fields)."""
+    by_key: dict[str, dict] = {}
+    for r in existing:
+        key = r.get("date") or r.get("id")
+        if key:
+            by_key[key] = dict(r)
+    for r in incoming:
+        key = r.get("date") or r.get("id")
+        if not key:
+            continue
+        if key in by_key:
+            merged = dict(by_key[key])
+            # Preserve existing GFS backtest fields if new record doesn't carry them
+            for k, v in r.items():
+                if v is not None:
+                    merged[k] = v
+            by_key[key] = merged
+        else:
+            by_key[key] = dict(r)
+    return sorted(by_key.values(), key=lambda x: (x.get("date", ""), x.get("depUtc", "")), reverse=True)
 
 
 def iso_to_dt(s: str | None) -> dt.datetime | None:
@@ -376,7 +584,6 @@ def maybe_sync_flightaware(hist: dict, now_utc: dt.datetime) -> list[str]:
         return errors
 
     hist["aeroApiEnabled"] = True
-    # Throttle AeroAPI calls to at most once every 10 hours unless FORCE_AEROAPI=1
     force = os.environ.get("FORCE_AEROAPI", "").strip() == "1"
     last_sync = iso_to_dt(hist.get("lastAeroApiSyncUtc"))
     if not force and last_sync and (now_utc - last_sync).total_seconds() < 10 * 3600:
@@ -388,46 +595,40 @@ def maybe_sync_flightaware(hist: dict, now_utc: dt.datetime) -> list[str]:
         try:
             raw = http_get(url, headers={"x-apikey": api_key})
             payload = json.loads(raw)
-            flights = payload.get("flights", [])
             entry = hist["flights"][spec["code"]]
-            by_id = {r.get("id"): r for r in entry.get("records", []) if r.get("id")}
-            for fl in flights:
+            new_recs = []
+            for fl in payload.get("flights", []):
                 actual_off = fl.get("actual_off")
                 actual_on = fl.get("actual_on")
                 if not actual_off or not actual_on:
                     continue
-                t_off = iso_to_dt(actual_off)
-                t_on = iso_to_dt(actual_on)
+                t_off, t_on = iso_to_dt(actual_off), iso_to_dt(actual_on)
                 if not t_off or not t_on or t_on <= t_off:
                     continue
                 air_min = round((t_on - t_off).total_seconds() / 60.0)
                 if air_min < 120 or air_min > 1200:
                     continue
-                t_out = iso_to_dt(fl.get("actual_out"))
-                t_in = iso_to_dt(fl.get("actual_in"))
-                block_min = (
-                    round((t_in - t_out).total_seconds() / 60.0)
-                    if (t_out and t_in and t_in > t_out)
-                    else None
-                )
+                t_out, t_in = iso_to_dt(fl.get("actual_out")), iso_to_dt(fl.get("actual_in"))
+                block_min = round((t_in - t_out).total_seconds() / 60.0) if (t_out and t_in and t_in > t_out) else None
                 fid = fl.get("fa_flight_id") or f"{ident}-{actual_off[:10]}"
-                by_id[fid] = {
-                    "id": fid,
-                    "depUtc": actual_off,
-                    "arrUtc": actual_on,
-                    "date": actual_off[:10],
-                    "airMin": air_min,
-                    "blockMin": block_min,
-                    "arrDelayMin": round(fl["arrival_delay"] / 60.0)
-                    if isinstance(fl.get("arrival_delay"), (int, float))
-                    else None,
-                    "routeDistNm": fl.get("route_distance"),
-                    "aircraft": fl.get("aircraft_type") or spec["aircraft"],
-                    "source": "FlightAware AeroAPI",
-                }
-            # Keep newest 14 completed flights sorted descending by depUtc
-            merged = sorted(by_id.values(), key=lambda x: x.get("depUtc", ""), reverse=True)[:14]
-            entry["records"] = merged
+                new_recs.append(
+                    {
+                        "id": fid,
+                        "depUtc": actual_off,
+                        "arrUtc": actual_on,
+                        "date": actual_off[:10],
+                        "airMin": air_min,
+                        "blockMin": block_min,
+                        "arrDelayMin": round(fl["arrival_delay"] / 60.0)
+                        if isinstance(fl.get("arrival_delay"), (int, float))
+                        else None,
+                        "routeDistNm": fl.get("route_distance"),
+                        "aircraft": fl.get("aircraft_type") or spec["aircraft"],
+                        "source": "FlightAware AeroAPI",
+                    }
+                )
+            # Permanent append-only merge (no 14-flight truncation!)
+            entry["records"] = merge_records(entry.get("records", []), new_recs)
         except urllib.error.HTTPError as exc:
             errors.append(f"AeroAPI {ident} HTTP {exc.code}")
         except Exception as exc:
@@ -438,46 +639,81 @@ def maybe_sync_flightaware(hist: dict, now_utc: dt.datetime) -> list[str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Update aviation weather & append-only flight history.")
+    parser.add_argument(
+        "--add",
+        nargs="+",
+        action="append",
+        metavar=("CODE", "ARG"),
+        help="Append a flight record: --add CODE YYYY-MM-DD AIR_TIME [SOURCE] [AIRCRAFT]",
+    )
+    parser.add_argument("--skip-wx", action="store_true", help="Only update/backfill flight-history.json")
+    args = parser.parse_args()
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now_utc = dt.datetime.now(dt.timezone.utc)
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    awc_data, awc_err = fetch_awc_metar_taf()
-    faa_data, faa_err = fetch_faa_nas()
-
     hist = ensure_history_baselines(load_existing_history())
+
+    if args.add:
+        for item in args.add:
+            if len(item) < 3:
+                print(f"Skipping invalid --add {item}: need CODE DATE AIR_TIME", file=sys.stderr)
+                continue
+            code, d_str, dur_str = item[0], item[1], item[2]
+            src = item[3] if len(item) >= 4 else "Flightradar24"
+            ac = item[4] if len(item) >= 5 else SPEC_BY_CODE.get(code, {}).get("aircraft", "")
+            air_min = parse_duration_min(dur_str)
+            if code not in hist["flights"] or not air_min:
+                print(f"Skipping unknown flight or bad duration: {item}", file=sys.stderr)
+                continue
+            rec = {
+                "id": f"REC-{code.replace(' ', '')}-{d_str}",
+                "date": d_str,
+                "airMin": air_min,
+                "aircraft": ac,
+                "source": src,
+            }
+            hist["flights"][code]["records"] = merge_records(hist["flights"][code].get("records", []), [rec])
+
     fa_err = maybe_sync_flightaware(hist, now_utc)
+    gfs_err = backfill_gfs_models(hist)
     hist["updatedAtUtc"] = now_iso
 
-    aviation_payload = {
-        "schemaVersion": 1,
-        "updatedAtUtc": now_iso,
-        "sources": {
-            "awc": "https://aviationweather.gov/api/data/metar",
-            "faa": "https://nasstatus.faa.gov/api/airport-status-information",
-        },
-        "stations": STATIONS,
-        "metarTaf": awc_data,
-        "faaNas": faa_data,
-        "errors": awc_err + faa_err + fa_err,
-    }
+    HISTORY_OUT.write_text(json.dumps(hist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    AVIATION_OUT.write_text(
-        json.dumps(aviation_payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    HISTORY_OUT.write_text(
-        json.dumps(hist, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    total_recs = sum(len(v.get("records", [])) for v in hist["flights"].values())
+    backfilled = sum(
+        1 for v in hist["flights"].values() for r in v.get("records", []) if r.get("modelAirMin") is not None
     )
 
-    print(
-        f"Wrote {AVIATION_OUT.relative_to(ROOT)} ({len(awc_data)}/{len(STATIONS)} AWC stations, "
-        f"FAA national events={faa_data.get('nationalCount')}) and "
-        f"{HISTORY_OUT.relative_to(ROOT)} (AeroAPI={'ON' if hist['aeroApiEnabled'] else 'OFF'})"
-    )
-    if aviation_payload["errors"]:
-        print("Warnings:", "; ".join(aviation_payload["errors"]), file=sys.stderr)
+    if not args.skip_wx:
+        awc_data, awc_err = fetch_awc_metar_taf()
+        faa_data, faa_err = fetch_faa_nas()
+        aviation_payload = {
+            "schemaVersion": 1,
+            "updatedAtUtc": now_iso,
+            "sources": {
+                "awc": "https://aviationweather.gov/api/data/metar",
+                "faa": "https://nasstatus.faa.gov/api/airport-status-information",
+            },
+            "stations": [{k: v for k, v in s.items() if k not in ("lat", "lon")} for s in STATIONS],
+            "metarTaf": awc_data,
+            "faaNas": faa_data,
+            "errors": awc_err + faa_err + fa_err + gfs_err,
+        }
+        AVIATION_OUT.write_text(json.dumps(aviation_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(
+            f"Wrote aviation.json ({len(awc_data)}/{len(STATIONS)} AWC, FAA={faa_data.get('nationalCount')}) "
+            f"& flight-history.json ({total_recs} records, {backfilled} GFS-backfilled, AeroAPI={'ON' if hist['aeroApiEnabled'] else 'OFF'})"
+        )
+        if aviation_payload["errors"]:
+            print("Warnings:", "; ".join(aviation_payload["errors"]), file=sys.stderr)
+    else:
+        print(f"Updated flight-history.json ({total_recs} records, {backfilled} GFS-backfilled)")
+        if fa_err + gfs_err:
+            print("Warnings:", "; ".join(fa_err + gfs_err), file=sys.stderr)
     return 0
 
 
