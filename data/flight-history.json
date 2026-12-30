@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-30T18:58:21Z",
+  "updatedAtUtc": "2026-12-30T22:43:39Z",
   "aeroApiEnabled": false,
   "lastAeroApiSyncUtc": null,
   "flights": {
@@ -21,7 +21,43 @@
         615
       ],
       "baselineSource": "FlightAware / Flightradar24 公開統計（A359 實飛約 9h30–9h45，Block 約 9h55–10h10）",
-      "records": []
+      "records": [
+        {
+          "id": "FR24-CI022-2026-12-29",
+          "date": "2026-12-29",
+          "airMin": 608,
+          "aircraft": "A359 (B-18916)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI022-2026-12-28",
+          "date": "2026-12-28",
+          "airMin": 583,
+          "aircraft": "A359 (B-18905)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI022-2026-12-27",
+          "date": "2026-12-27",
+          "airMin": 586,
+          "aircraft": "A359 (B-18916)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI022-2026-12-26",
+          "date": "2026-12-26",
+          "airMin": 573,
+          "aircraft": "A359 (B-18905)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI022-2026-12-24",
+          "date": "2026-12-24",
+          "airMin": 601,
+          "aircraft": "A359 (B-18916)",
+          "source": "Flightradar24"
+        }
+      ]
     },
     "CI031": {
       "code": "CI031",
@@ -40,7 +76,57 @@
         830
       ],
       "baselineSource": "FlightAware / Flightradar24 公開統計（B77W 實飛約 12h30–13h30，平均約 12h48）",
-      "records": []
+      "records": [
+        {
+          "id": "FR24-CI031-2026-12-30",
+          "date": "2026-12-30",
+          "airMin": 745,
+          "aircraft": "B77W (B-18003)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI031-2026-12-29",
+          "date": "2026-12-29",
+          "airMin": 744,
+          "aircraft": "B77W (B-18051)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI031-2026-12-28",
+          "date": "2026-12-28",
+          "airMin": 750,
+          "aircraft": "B77W (B-18053)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI031-2026-12-27",
+          "date": "2026-12-27",
+          "airMin": 780,
+          "aircraft": "B77W (B-18051)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI031-2026-12-26",
+          "date": "2026-12-26",
+          "airMin": 840,
+          "aircraft": "B77W (B-18003)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI031-2026-12-25",
+          "date": "2026-12-25",
+          "airMin": 795,
+          "aircraft": "B77W (B-18051)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-CI031-2026-12-24",
+          "date": "2026-12-24",
+          "airMin": 771,
+          "aircraft": "B77W (B-18003)",
+          "source": "Flightradar24"
+        }
+      ]
     },
     "AS 305": {
       "code": "AS 305",
@@ -59,7 +145,57 @@
         365
       ],
       "baselineSource": "FlightAware / Flightradar24 公開統計（B737 MAX 9 實飛平均約 5h17，區間 5h00–5h35）",
-      "records": []
+      "records": [
+        {
+          "id": "FR24-AS305-2026-12-30",
+          "date": "2026-12-30",
+          "airMin": 295,
+          "aircraft": "B39M (N938AK)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-AS305-2026-12-29",
+          "date": "2026-12-29",
+          "airMin": 319,
+          "aircraft": "B39M (N984AK)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-AS305-2026-12-28",
+          "date": "2026-12-28",
+          "airMin": 313,
+          "aircraft": "B39M (N961AK)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-AS305-2026-12-27",
+          "date": "2026-12-27",
+          "airMin": 306,
+          "aircraft": "B39M (N719AL)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-AS305-2026-12-26",
+          "date": "2026-12-26",
+          "airMin": 302,
+          "aircraft": "B738 (N513AS)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-AS305-2026-12-25",
+          "date": "2026-12-25",
+          "airMin": 315,
+          "aircraft": "B39M (N725AL)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-AS305-2026-12-24",
+          "date": "2026-12-24",
+          "airMin": 303,
+          "aircraft": "B39M (N920AK)",
+          "source": "Flightradar24"
+        }
+      ]
     },
     "DL347": {
       "code": "DL347",
@@ -78,7 +214,57 @@
         400
       ],
       "baselineSource": "FlightAware / Flightradar24 公開統計（A321neo 實飛約 5h37–5h59，Block 約 6h28–6h30）",
-      "records": []
+      "records": [
+        {
+          "id": "FR24-DL347-2026-12-30",
+          "date": "2026-12-30",
+          "airMin": 331,
+          "aircraft": "A21N (N536DN)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-DL347-2026-12-29",
+          "date": "2026-12-29",
+          "airMin": 342,
+          "aircraft": "A21N (N511DE)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-DL347-2026-12-28",
+          "date": "2026-12-28",
+          "airMin": 361,
+          "aircraft": "A21N (N533DT)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-DL347-2026-12-27",
+          "date": "2026-12-27",
+          "airMin": 370,
+          "aircraft": "A21N (N510DE)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-DL347-2026-12-26",
+          "date": "2026-12-26",
+          "airMin": 385,
+          "aircraft": "A21N (N533DT)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-DL347-2026-12-25",
+          "date": "2026-12-25",
+          "airMin": 355,
+          "aircraft": "A21N (N519DT)",
+          "source": "Flightradar24"
+        },
+        {
+          "id": "FR24-DL347-2026-12-24",
+          "date": "2026-12-24",
+          "airMin": 351,
+          "aircraft": "A21N (N508DA)",
+          "source": "Flightradar24"
+        }
+      ]
     },
     "UA852": {
       "code": "UA852",
