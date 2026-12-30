@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-30T22:58:02Z",
+  "updatedAtUtc": "2026-12-30T23:30:04Z",
   "sources": {
     "awc": "https://aviationweather.gov/api/data/metar",
     "faa": "https://nasstatus.faa.gov/api/airport-status-information"
@@ -52,18 +52,18 @@
   "metarTaf": {
     "CYVR": {
       "icao": "CYVR",
-      "obsTime": "2026-12-30T22:00:00.000Z",
+      "obsTime": "2026-12-30T23:00:00.000Z",
       "tempC": 8,
       "dewpC": 5,
-      "wdir": 70,
-      "wspdKt": 8,
-      "wgstKt": null,
-      "visibSm": 30.0,
-      "ceilingFt": 10000,
-      "altimHpa": 987.6,
-      "wxString": "",
+      "wdir": 110,
+      "wspdKt": 14,
+      "wgstKt": 25,
+      "visibSm": 25.0,
+      "ceilingFt": 3800,
+      "altimHpa": 988.6,
+      "wxString": "-RA",
       "flightCategory": "VFR",
-      "rawMetar": "METAR CYVR 302200Z 07008KT 30SM SCT076 OVC100 08/05 A2916 RMK AC3AC5 SLP876",
+      "rawMetar": "METAR CYVR 302300Z 11014G25KT 25SM -RA BKN038 OVC042 08/05 A2919 RMK SC5SC3 SLP886",
       "rawTaf": "TAF CYVR 302040Z 3021/3124 10010KT P6SM SCT030 BKN180 TEMPO 3021/3023 BKN030 BECMG 3021/3023 12015G25KT FM302300 12015G25KT P6SM SCT020 OVC050 TEMPO 3023/3108 P6SM -SHRA BKN020 OVC030 BECMG 3101/3103 12012KT FM310800 09010KT P6SM SCT012 OVC025 TEMPO 3108/3113 4SM -SHRA BR OVC012 FM311300 09010G20KT P6SM BKN040 FM312000 08010KT P6SM BKN060 RMK NXT FCST BY 310000Z",
       "tafHazards": []
     },
@@ -81,24 +81,24 @@
       "wxString": "",
       "flightCategory": "VFR",
       "rawMetar": "METAR KMCO 302253Z 02007KT 10SM SCT050 BKN150 13/04 A3014",
-      "rawTaf": "TAF KMCO 302059Z 3021/3124 02010KT P6SM FEW050 BKN250 FM310200 35008KT P6SM FEW025 FEW150 FM311400 36012KT P6SM FEW040 SCT250",
+      "rawTaf": "TAF KMCO 302320Z 3100/0106 36008KT P6SM SCT050 BKN150 FM311400 36012KT P6SM FEW040 SCT250 FM010100 36008KT P6SM SKC",
       "tafHazards": []
     },
     "KMIA": {
       "icao": "KMIA",
-      "obsTime": "2026-12-30T23:00:00.000Z",
+      "obsTime": "2026-12-30T23:09:00.000Z",
       "tempC": 17.2,
       "dewpC": 15.6,
       "wdir": 350,
-      "wspdKt": 7,
+      "wspdKt": 6,
       "wgstKt": null,
-      "visibSm": 10.0,
+      "visibSm": 8.0,
       "ceilingFt": 1500,
       "altimHpa": 1017,
       "wxString": "",
       "flightCategory": "MVFR",
-      "rawMetar": "METAR KMIA 302253Z 35007KT 10SM SCT012 OVC015 17/16 A3003 RMK AO2 SLP168 T01720156 $",
-      "rawTaf": "TAF KMIA 302130Z 3022/3124 01008KT P6SM VCSH BKN030 OVC050 FM310400 35008KT P6SM VCSH SCT030 OVC050 FM311700 35011G21KT P6SM SCT025 OVC040",
+      "rawMetar": "SPECI KMIA 302309Z 35006KT 8SM SCT012 BKN015 OVC022 17/16 A3003 RMK AO2 T01720156 $",
+      "rawTaf": "TAF KMIA 302320Z 3100/0106 35007KT P6SM VCSH BKN030 OVC050 FM310400 35008KT P6SM VCSH SCT030 OVC050 FM311500 01011G21KT P6SM SCT025 OVC040 FM010100 02009KT P6SM FEW040",
       "tafHazards": []
     },
     "KSEA": {
@@ -115,48 +115,46 @@
       "wxString": "-RA",
       "flightCategory": "VFR",
       "rawMetar": "METAR KSEA 302253Z 23007KT 10SM -RA OVC047 08/04 A2925 RMK AO2 RAB30 SLP912 P0000 T00780044 $",
-      "rawTaf": "TAF KSEA 302101Z 3021/3124 14008KT P6SM VCSH OVC040 FM302300 18010G16KT P6SM -SHRA OVC035 FM310300 17010KT P6SM -SHRA OVC035 FM310800 17010KT P6SM VCSH OVC035 FM311500 12007KT P6SM BKN050 BKN100",
+      "rawTaf": "TAF KSEA 302323Z 3100/0106 20010G16KT P6SM -SHRA OVC035 FM310300 18011KT P6SM -SHRA OVC035 FM310800 17010KT P6SM VCSH OVC035 FM311500 11007KT P6SM BKN050 BKN100 FM312000 11005KT P6SM BKN070 BKN120 FM010300 10006KT P6SM BKN100 BKN200",
       "tafHazards": []
     },
     "KSFO": {
       "icao": "KSFO",
-      "obsTime": "2026-12-30T22:00:00.000Z",
+      "obsTime": "2026-12-30T23:00:00.000Z",
       "tempC": 14.4,
       "dewpC": 7.2,
-      "wdir": 230,
-      "wspdKt": 13,
-      "wgstKt": 26,
+      "wdir": 240,
+      "wspdKt": 16,
+      "wgstKt": 23,
       "visibSm": 10.0,
       "ceilingFt": 10000,
-      "altimHpa": 1005.8,
+      "altimHpa": 1006.2,
       "wxString": "",
       "flightCategory": "VFR",
-      "rawMetar": "METAR KSFO 302156Z 23013G26KT 10SM FEW050 SCT070 OVC100 14/07 A2970 RMK AO2 PK WND 23033/2137 RAB27E39 SLP056 P0000 T01440072",
-      "rawTaf": "TAF KSFO 302053Z 3021/3124 22019G29KT P6SM VCSH SCT010 BKN045 FM310100 20015G25KT P6SM SCT025 BKN060 FM310700 21015KT 6SM -SHRA SCT005 BKN025 FM312100 19011KT P6SM VCSH SCT025 BKN045",
-      "tafHazards": [
-        "TAF 預報強陣風達 29 kt"
-      ]
+      "rawMetar": "METAR KSFO 302256Z 24016G23KT 10SM SCT038 BKN100 BKN180 14/07 A2971 RMK AO2 PK WND 23029/2215 SLP062 T01440072",
+      "rawTaf": "TAF KSFO 302325Z 3100/0106 23014G19KT 6SM HZ FEW045 OVC100 FM310900 21015G21KT 6SM -SHRA SCT005 BKN040 FM311500 22011KT P6SM VCSH SCT025 BKN070 FM010000 19010KT P6SM VCSH SCT030 BKN100",
+      "tafHazards": []
     },
     "RCTP": {
       "icao": "RCTP",
-      "obsTime": "2026-12-30T22:30:00.000Z",
-      "tempC": 15,
-      "dewpC": 15,
-      "wdir": 200,
-      "wspdKt": 6,
+      "obsTime": "2026-12-30T23:00:00.000Z",
+      "tempC": 16,
+      "dewpC": 16,
+      "wdir": 170,
+      "wspdKt": 9,
       "wgstKt": null,
       "visibSm": 2.8,
       "ceilingFt": null,
       "altimHpa": 1015,
       "wxString": "BR",
       "flightCategory": "IFR",
-      "rawMetar": "METAR RCTP 302230Z 20006KT 4500 BR SCT003 SCT015 15/15 Q1015 NOSIG RMK A2999",
-      "rawTaf": "TAF RCTP 301700Z 3018/3124 25005KT 9000 FEW016 BKN032 TEMPO 3018/3024 18005KT 5000 BR FEW005 BKN014 TEMPO 3102/3108 28010KT TEMPO 3108/3112 32008KT BECMG 3112/3114 03012KT 6000 -RA FEW007 BKN011 TEMPO 3114/3120 03018KT 5000 -RA BR FEW010 BKN020",
+      "rawMetar": "METAR RCTP 302300Z 17009KT 4500 BR SCT003 SCT015 16/16 Q1015 NOSIG RMK A2998",
+      "rawTaf": "TAF COR RCTP 302309Z 3100/0106 20005KT 6000 FEW010 BKN032 TEMPO 3100/3104 27005KT 4000 BR FEW010 BKN017 TEMPO 3104/3108 27010KT FEW010 BKN017 TEMPO 3108/3112 34010KT 3200 BR FEW010 BKN014 BECMG 3112/3113 02011KT 6000 TEMPO 3113/3119 02019KT 3200 RA FEW010 BKN014 TEMPO 3119/3124 02021KT 4000 -RA FEW010 BKN017",
       "tafHazards": []
     }
   },
   "faaNas": {
-    "updateTime": "Wed Dec 30 22:57:17 2026 GMT",
+    "updateTime": "Wed Dec 30 23:29:58 2026 GMT",
     "airports": {
       "MCO": [],
       "MIA": [

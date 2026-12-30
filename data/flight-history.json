@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAtUtc": "2026-12-30T22:58:02Z",
+  "updatedAtUtc": "2026-12-30T23:30:04Z",
   "aeroApiEnabled": false,
   "lastAeroApiSyncUtc": null,
   "flights": {
@@ -472,5 +472,6 @@
       "baselineSource": "SFO–TPE 西向冬季強逆風基準（大圓 5,612 nm）",
       "records": []
     }
-  }
+  },
+  "aviationstackEnabled": false
 }

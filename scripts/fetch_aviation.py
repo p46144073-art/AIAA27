@@ -507,6 +507,8 @@ def load_existing_history() -> dict:
         "updatedAtUtc": None,
         "aeroApiEnabled": False,
         "lastAeroApiSyncUtc": None,
+        "aviationstackEnabled": False,
+        "lastAviationstackSyncUtc": None,
         "flights": {},
     }
 
@@ -638,6 +640,74 @@ def maybe_sync_flightaware(hist: dict, now_utc: dt.datetime) -> list[str]:
     return errors
 
 
+def maybe_sync_aviationstack(hist: dict, now_utc: dt.datetime) -> list[str]:
+    """Optional zero-credit-card fallback using Aviationstack Free Tier (100 req/month).
+    Tracks the 4 primary China Airlines group flights (CI022, CI031, AS 305, DL347),
+    throttled to once every 30 hours (~96 req/month max, safely under 100/month cap).
+    """
+    api_key = os.environ.get("AVIATIONSTACK_API_KEY", "").strip()
+    errors: list[str] = []
+    if not api_key:
+        hist["aviationstackEnabled"] = False
+        return errors
+
+    hist["aviationstackEnabled"] = True
+    force = os.environ.get("FORCE_FLIGHT_SYNC", "").strip() == "1"
+    last_sync = iso_to_dt(hist.get("lastAviationstackSyncUtc"))
+    if not force and last_sync and (now_utc - last_sync).total_seconds() < 30 * 3600:
+        return errors
+
+    primary_codes = ["CI022", "CI031", "AS 305", "DL347"]
+    iata_map = {"CI022": "CI22", "CI031": "CI31", "AS 305": "AS305", "DL347": "DL347"}
+
+    for code in primary_codes:
+        iata = iata_map[code]
+        spec = SPEC_BY_CODE[code]
+        # Free tier uses http://api.aviationstack.com/v1/flights (server-side in Actions, never exposed in browser)
+        url = (
+            "http://api.aviationstack.com/v1/flights?"
+            + urllib.parse.urlencode({"access_key": api_key, "flight_iata": iata, "flight_status": "landed", "limit": 10})
+        )
+        try:
+            raw = http_get(url)
+            payload = json.loads(raw)
+            if payload.get("error"):
+                errors.append(f"Aviationstack {iata}: {payload['error'].get('message', payload['error'])}")
+                continue
+            entry = hist["flights"][code]
+            new_recs = []
+            for fl in payload.get("data", []) or []:
+                dep = fl.get("departure") or {}
+                arr = fl.get("arrival") or {}
+                dep_s = dep.get("actual_runway") or dep.get("actual")
+                arr_s = arr.get("actual_runway") or arr.get("actual")
+                t_off, t_on = iso_to_dt(dep_s), iso_to_dt(arr_s)
+                if not t_off or not t_on or t_on <= t_off:
+                    continue
+                air_min = round((t_on - t_off).total_seconds() / 60.0)
+                if air_min < 120 or air_min > 1200:
+                    continue
+                fdate = (fl.get("flight_date") or dep_s[:10])[:10]
+                new_recs.append(
+                    {
+                        "id": f"AVS-{iata}-{fdate}",
+                        "depUtc": t_off.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "arrUtc": t_on.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "date": fdate,
+                        "airMin": air_min,
+                        "arrDelayMin": arr.get("delay") if isinstance(arr.get("delay"), (int, float)) else None,
+                        "aircraft": (fl.get("aircraft") or {}).get("iata") or spec["aircraft"],
+                        "source": "Aviationstack",
+                    }
+                )
+            entry["records"] = merge_records(entry.get("records", []), new_recs)
+        except Exception as exc:
+            errors.append(f"Aviationstack {iata} error: {exc}")
+
+    hist["lastAviationstackSyncUtc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Update aviation weather & append-only flight history.")
     parser.add_argument(
@@ -678,6 +748,7 @@ def main() -> int:
             hist["flights"][code]["records"] = merge_records(hist["flights"][code].get("records", []), [rec])
 
     fa_err = maybe_sync_flightaware(hist, now_utc)
+    avs_err = maybe_sync_aviationstack(hist, now_utc)
     gfs_err = backfill_gfs_models(hist)
     hist["updatedAtUtc"] = now_iso
 
@@ -701,19 +772,21 @@ def main() -> int:
             "stations": [{k: v for k, v in s.items() if k not in ("lat", "lon")} for s in STATIONS],
             "metarTaf": awc_data,
             "faaNas": faa_data,
-            "errors": awc_err + faa_err + fa_err + gfs_err,
+            "errors": awc_err + faa_err + fa_err + avs_err + gfs_err,
         }
         AVIATION_OUT.write_text(json.dumps(aviation_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(
             f"Wrote aviation.json ({len(awc_data)}/{len(STATIONS)} AWC, FAA={faa_data.get('nationalCount')}) "
-            f"& flight-history.json ({total_recs} records, {backfilled} GFS-backfilled, AeroAPI={'ON' if hist['aeroApiEnabled'] else 'OFF'})"
+            f"& flight-history.json ({total_recs} records, {backfilled} GFS-backfilled, "
+            f"AeroAPI={'ON' if hist['aeroApiEnabled'] else 'OFF'}, "
+            f"Aviationstack={'ON' if hist.get('aviationstackEnabled') else 'OFF'})"
         )
         if aviation_payload["errors"]:
             print("Warnings:", "; ".join(aviation_payload["errors"]), file=sys.stderr)
     else:
         print(f"Updated flight-history.json ({total_recs} records, {backfilled} GFS-backfilled)")
-        if fa_err + gfs_err:
-            print("Warnings:", "; ".join(fa_err + gfs_err), file=sys.stderr)
+        if fa_err + avs_err + gfs_err:
+            print("Warnings:", "; ".join(fa_err + avs_err + gfs_err), file=sys.stderr)
     return 0
 
 

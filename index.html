@@ -1576,6 +1576,20 @@ h2{font-size:21px}
 @media (max-width: 719px) { .wx-cal-form { grid-template-columns: 1fr 1fr; } .wx-cal-form .wx-btn { grid-column: 1 / -1; } }
 .wx-cal-table { width: 100%; min-width: 0 !important; font-size: 0.8rem; margin-top: 8px; }
 .wx-cal-table th, .wx-cal-table td { padding: 6px 8px; }
+.wx-quad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 640px) { .wx-quad-grid { grid-template-columns: 1fr; } }
+.wx-quad { background: #fff; border: 1px solid var(--rule-light); border-left: 3px solid var(--accent-blue); padding: 10px 12px; font-size: 0.82rem; line-height: 1.55; }
+.wx-quad.lvl-ok { border-left-color: #1f6f54; }
+.wx-quad.lvl-mid { border-left-color: #b06d1a; }
+.wx-quad.lvl-high { border-left-color: var(--alert-red); background: #fdf8f7; }
+.wx-quad-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+.wx-quad-title { font-weight: 700; font-size: 0.84rem; color: var(--ink-primary); }
+.wx-pill { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 1px 6px; border: 1px solid var(--rule-light); white-space: nowrap; }
+.wx-pill.lvl-ok { border-color: #1f6f54; color: #1f6f54; }
+.wx-pill.lvl-mid { border-color: #b06d1a; color: #8c530c; background: #fef9ef; }
+.wx-pill.lvl-high { border-color: var(--alert-red); color: var(--alert-red); background: #fdf3f1; }
+.wx-quad-body { color: var(--ink-primary); }
+.wx-quad-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary); margin-top: 4px; }
 </style></head>
 <body id="top" data-view="all">
 
@@ -2293,7 +2307,7 @@ h2{font-size:21px}
           <span id="wxStamp" class="wx-stamp">資料載入中…</span>
         </div>
         <p class="muted" style="font-size:0.86rem; margin-bottom:10px;">
-          前端直連 NOAA GFS（經 Open-Meteo，含過去 7 天與未來 14 天 250/200 hPa 高空風）與美國 NWS 即時警報；官方 METAR／TAF 與 FAA 航管流控由 GitHub Actions 每小時自動同步至 <code>data/aviation.json</code>（網頁會自動取最新版本並於開著頁面時定期更新）。若填入過去 5 日 FlightAware／Flightradar24 實飛時間，系統會自動與對應日期歷史風場比對並校正偏差。
+          前端直連 <strong>NOAA GFS × 歐洲 ECMWF 雙數值模式</strong>（14 天 250/200 hPa 4D 高空噴流＋出發／落地當小時機場預報）與美國 NWS 即時警報；官方 METAR／TAF 與 FAA 航管流控由 GitHub Actions 每小時自動同步至 <code>data/aviation.json</code>（網頁自動取最新版本並每 15 分鐘背景重整）。累積實飛紀錄會永久封存於 <code>data/flight-history.json</code> 進行殘差校準。
         </p>
 
         <div class="wx-controls no-print">
@@ -2347,16 +2361,18 @@ h2{font-size:21px}
               <div class="wx-chart-head">
                 <strong id="wxChartTitle">沿途 4D 高空噴流順／逆風剖面</strong>
                 <div class="wx-chart-legend">
-                  <span>━ FL340 (250 hPa)</span>
-                  <span>┄ FL390 (200 hPa)</span>
-                  <span>正值＝順風 / 負值＝逆風</span>
+                  <span>━ GFS FL340</span>
+                  <span>┄ GFS FL390</span>
+                  <span style="color:#2a7b6f;">⋯ ECMWF 最佳</span>
+                  <span>正＝順風 / 負＝逆風</span>
                 </div>
               </div>
               <svg id="wxWindSvg" class="wx-svg" viewBox="0 0 640 175" role="img" aria-label="航線高空順逆風剖面圖"></svg>
               <div id="wxDateNotice" class="inline-note"></div>
             </div>
 
-            <div id="wxDispatchNote" class="wx-note">正在以 NOAA GFS 4D 風場計算該航線巡航時間與油量敏感度…</div>
+            <div id="wxQuadGrid" class="wx-quad-grid" aria-live="polite"></div>
+            <div id="wxDispatchNote" class="wx-note" hidden></div>
 
             <div id="wxQuickLinks" class="wx-links no-print"></div>
 
@@ -3903,7 +3919,9 @@ let aviationJson = null;
 let historyJson = null;
 let nwsAlerts = {};
 let gfsCache = {};
+let ecmwfCache = {};
 let surfaceCache = null;
+let arptHourlyCache = null;
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4013,31 +4031,42 @@ function getCandidateCorridors(flight) {
   ];
 }
 
-async function fetchRouteGfs(flight) {
+async function fetchRouteModels(flight) {
   const key = flight.code;
-  if (gfsCache[key]) return gfsCache[key];
+  if (gfsCache[key]) return { gfs: gfsCache[key], ecmwf: ecmwfCache[key] || null };
   const orig = AIRPORTS[flight.origin], dest = AIRPORTS[flight.dest];
   const corridors = getCandidateCorridors(flight);
   const tracks = corridors.map(c => buildCandidateTrack(orig, dest, 8, c.shift, c.label));
   const allSegs = tracks.flatMap(t => t.segs);
   const lats = allSegs.map(s => s.midLat.toFixed(2)).join(',');
   const lons = allSegs.map(s => s.midLon.toFixed(2)).join(',');
-  const url = `https://api.open-meteo.com/v1/gfs?latitude=${lats}&longitude=${lons}` +
-    `&hourly=wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa,wind_direction_200hPa` +
-    `&wind_speed_unit=kn&past_days=7&forecast_days=14&timezone=UTC`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error('Open-Meteo GFS HTTP ' + resp.status);
-  const arr = await resp.json();
-  const list = Array.isArray(arr) ? arr : [arr];
-  const times = list[0]?.hourly?.time || [];
-  const timeIdx = new Map(times.map((t, i) => [t, i]));
-  const trackEntries = tracks.map((tr, ti) => ({
-    track: tr,
-    points: list.slice(ti * 8, (ti + 1) * 8)
-  }));
-  const result = { trackEntries, times, timeIdx };
-  gfsCache[key] = result;
-  return result;
+  const baseQ = `latitude=${lats}&longitude=${lons}&hourly=wind_speed_250hPa,wind_direction_250hPa,wind_speed_200hPa,wind_direction_200hPa&wind_speed_unit=kn&timezone=UTC`;
+  const gfsUrl = `https://api.open-meteo.com/v1/gfs?${baseQ}&past_days=7&forecast_days=14`;
+  const ecmwfUrl = `https://api.open-meteo.com/v1/ecmwf?${baseQ}&forecast_days=14`;
+
+  const parseModel = arr => {
+    const list = Array.isArray(arr) ? arr : [arr];
+    const times = list[0]?.hourly?.time || [];
+    const timeIdx = new Map(times.map((t, i) => [t, i]));
+    const trackEntries = tracks.map((tr, ti) => ({
+      track: tr,
+      points: list.slice(ti * 8, (ti + 1) * 8)
+    }));
+    return { trackEntries, times, timeIdx };
+  };
+
+  const [gfsRes, ecRes] = await Promise.allSettled([
+    fetch(gfsUrl).then(r => { if (!r.ok) throw new Error('GFS HTTP ' + r.status); return r.json(); }),
+    fetch(ecmwfUrl).then(r => r.ok ? r.json() : null)
+  ]);
+  if (gfsRes.status !== 'fulfilled' || !gfsRes.value) {
+    throw new Error(gfsRes.reason?.message || 'Open-Meteo GFS fetch failed');
+  }
+  const gfs = parseModel(gfsRes.value);
+  const ecmwf = (ecRes.status === 'fulfilled' && ecRes.value) ? parseModel(ecRes.value) : null;
+  gfsCache[key] = gfs;
+  ecmwfCache[key] = ecmwf;
+  return { gfs, ecmwf };
 }
 
 // 4D space-time integration for a specific candidate track & cruise level
@@ -4120,10 +4149,15 @@ function getAllRecordsForFlight(code) {
   return merged;
 }
 
-function renderWindSvg(flight, p250, p200, bestLevel) {
+function renderWindSvg(flight, p250, p200, bestLevel, ecBest = null) {
   const svg = $('wxWindSvg');
   const W = 640, H = 175, padL = 52, padR = 18, padT = 18, padB = 28;
-  const vals = [...p250.segProfiles.map(s => s.wParallel), ...p200.segProfiles.map(s => s.wParallel), 40, -40];
+  const vals = [
+    ...p250.segProfiles.map(s => s.wParallel),
+    ...p200.segProfiles.map(s => s.wParallel),
+    ...(ecBest ? ecBest.segProfiles.map(s => s.wParallel) : []),
+    40, -40
+  ];
   const maxAbs = Math.max(60, Math.ceil(Math.max(...vals.map(Math.abs)) / 20) * 20);
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
@@ -4155,14 +4189,18 @@ function renderWindSvg(flight, p250, p200, bestLevel) {
   }).join('');
 
   const xLabels = `<text x="${padL}" y="${H - 8}" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#203342">${AIRPORTS[flight.origin].iata} 出發</text>` +
-    `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#536574">巡航 8 段大圓航點（kt）</text>` +
+    `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#536574">巡航 8 段航點順逆風（kt）</text>` +
     `<text x="${W - padR}" y="${H - 8}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#203342">${AIRPORTS[flight.dest].iata} 抵達</text>`;
+
+  const ecLine = ecBest
+    ? `<path d="${pathFor(ecBest)}" fill="none" stroke="#2a7b6f" stroke-width="1.6" stroke-dasharray="2 3"/>`
+    : '';
 
   svg.innerHTML = gridLines +
     `<path d="${areaPath}" fill="${bestProf.avgTailKt >= 0 ? 'rgba(23,70,101,0.10)' : 'rgba(164,59,36,0.10)'}"/>` +
-    `<path d="${pathFor(p200)}" fill="none" stroke="#536574" stroke-width="1.5" stroke-dasharray="4 3"/>` +
+    `<path d="${pathFor(p200)}" fill="none" stroke="#536574" stroke-width="1.4" stroke-dasharray="4 3"/>` +
     `<path d="${pathFor(p250)}" fill="none" stroke="#174665" stroke-width="2.1"/>` +
-    dots + xLabels;
+    ecLine + dots + xLabels;
 }
 
 function renderQuickLinks(flight) {
@@ -4186,19 +4224,69 @@ async function fetchLayer1Extras() {
       nwsAlerts[icao] = (d.features || []).map(f => f.properties?.event).filter(Boolean).slice(0, 2);
     } catch {}
   }));
-  // 2. Open-Meteo surface snapshot for all 6 airports (CORS: *, always-live backup)
+  // 2. Open-Meteo GFS current + 14-day hourly surface weather for all 6 airports (CORS: *)
   try {
     const keys = Object.keys(AIRPORTS);
     const lats = keys.map(k => AIRPORTS[k].lat).join(',');
     const lons = keys.map(k => AIRPORTS[k].lon).join(',');
-    const r = await fetch(`https://api.open-meteo.com/v1/gfs?latitude=${lats}&longitude=${lons}&current=temperature_2m,wind_speed_10m,wind_gusts_10m,weather_code&wind_speed_unit=kn&timezone=UTC`);
+    const url = `https://api.open-meteo.com/v1/gfs?latitude=${lats}&longitude=${lons}` +
+      `&current=temperature_2m,wind_speed_10m,wind_gusts_10m,weather_code` +
+      `&hourly=temperature_2m,dew_point_2m,visibility,wind_speed_10m,wind_gusts_10m,precipitation,snowfall,cloud_cover_low,weather_code` +
+      `&wind_speed_unit=kn&forecast_days=14&timezone=UTC`;
+    const r = await fetch(url);
     if (r.ok) {
       const arr = await r.json();
       const list = Array.isArray(arr) ? arr : [arr];
       surfaceCache = {};
-      keys.forEach((k, i) => { surfaceCache[k] = list[i]?.current || null; });
+      arptHourlyCache = {};
+      keys.forEach((k, i) => {
+        surfaceCache[k] = list[i]?.current || null;
+        const h = list[i]?.hourly;
+        if (h?.time) {
+          arptHourlyCache[k] = { hourly: h, timeIdx: new Map(h.time.map((t, idx) => [t, idx])) };
+        }
+      });
     }
   } catch {}
+}
+
+function evalAirportAtUtc(icao, msUtc) {
+  const entry = arptHourlyCache?.[icao];
+  if (!entry) return null;
+  const d = new Date(Math.round(msUtc / 3600000) * 3600000);
+  const iso = d.toISOString().slice(0, 13) + ':00';
+  const times = entry.hourly.time;
+  let idx = entry.timeIdx.get(iso);
+  if (idx === undefined) idx = iso < times[0] ? 0 : times.length - 1;
+  const h = entry.hourly;
+  const temp = Number(h.temperature_2m?.[idx]);
+  const dewp = Number(h.dew_point_2m?.[idx]);
+  const visM = Number(h.visibility?.[idx]);
+  const wspd = Number(h.wind_speed_10m?.[idx]);
+  const wgst = Number(h.wind_gusts_10m?.[idx]);
+  const prec = Number(h.precipitation?.[idx] ?? 0);
+  const snow = Number(h.snowfall?.[idx] ?? 0);
+  const lowC = Number(h.cloud_cover_low?.[idx] ?? 0);
+  const wcode = Number(h.weather_code?.[idx] ?? 0);
+  const spread = (Number.isFinite(temp) && Number.isFinite(dewp)) ? (temp - dewp) : 99;
+  const visKm = Number.isFinite(visM) ? visM / 1000 : 99;
+
+  const flags = [];
+  let level = 'ok';
+  if (snow > 0 || (temp <= 1 && prec > 0.2)) { level = 'high'; flags.push('結冰/除冰風險'); }
+  if (visKm < 1.6) { level = 'high'; flags.push(`低能見度 ${visKm.toFixed(1)}km`); }
+  else if (visKm < 5.0) { if (level === 'ok') level = 'mid'; flags.push(`能見度 ${visKm.toFixed(1)}km`); }
+  if (wcode >= 95) { level = 'high'; flags.push('雷雨對流'); }
+  if (wgst >= 35) { level = 'high'; flags.push(`強陣風 ${Math.round(wgst)}kt`); }
+  else if (wgst >= 25) { if (level === 'ok') level = 'mid'; flags.push(`陣風 ${Math.round(wgst)}kt`); }
+  if (spread <= 2 && lowC >= 70) { if (level === 'ok') level = 'mid'; flags.push(`霧/低雲風險 (T−Td ${spread.toFixed(1)}°C)`); }
+  else if (prec >= 1.5) { if (level === 'ok') level = 'mid'; flags.push(`降雨 ${prec.toFixed(1)}mm/h`); }
+
+  return {
+    iso, temp, dewp, spread, visKm, wspd, wgst, prec, snow, lowC, wcode, level,
+    flags,
+    summary: `${wmoText(wcode)} · ${Math.round(temp)}/${Math.round(dewp)}°C · 風 ${Math.round(wspd)}G${Math.round(wgst)}kt · 能見度 ${visKm >= 10 ? '>10' : visKm.toFixed(1)}km`
+  };
 }
 
 function wmoText(code) {
@@ -4291,7 +4379,7 @@ async function renderPrediction() {
   $('wxCalCount').textContent = `${localRecs.length} 筆本機 / ${(historyJson?.flights?.[flight.code]?.records || []).length} 筆雲端`;
 
   try {
-    const gfs = await fetchRouteGfs(flight);
+    const { gfs, ecmwf } = await fetchRouteModels(flight);
     const minDate = gfs.times[0].slice(0, 10);
     const maxDate = gfs.times[gfs.times.length - 1].slice(0, 10);
     let evalDate = reqDate;
@@ -4301,8 +4389,17 @@ async function renderPrediction() {
     const mtt = solveMTT4D(flight, gfs, evalDate);
     const { best, p250, p200, savedVsGcMin } = mtt;
 
+    // Independent ECMWF 4D MTT forecast (when evalDate is inside ECMWF forecast window)
+    let ecMtt = null;
+    if (ecmwf && ecmwf.times.length) {
+      const ecMin = ecmwf.times[0].slice(0, 10), ecMax = ecmwf.times[ecmwf.times.length - 1].slice(0, 10);
+      if (evalDate >= ecMin && evalDate <= ecMax) {
+        ecMtt = solveMTT4D(flight, ecmwf, evalDate);
+      }
+    }
+
     if (reqDate > maxDate) {
-      clampedMsg = `所選 ${reqDate} 超過 NOAA GFS 14 天預報上限（最遠至 ${maxDate}），先以 ${evalDate} 同期噴流風場試算；最佳航路：${best.trackLabel}（約 ${Math.round(best.trackNm).toLocaleString()} nm${savedVsGcMin >= 3 ? `，比純大圓省 ${Math.round(savedVsGcMin)} 分` : ''}）。`;
+      clampedMsg = `所選 ${reqDate} 超過 14 天預報上限（最遠至 ${maxDate}），先以 ${evalDate} 同期噴流試算；最佳航路：${best.trackLabel}（約 ${Math.round(best.trackNm).toLocaleString()} nm${savedVsGcMin >= 3 ? `，比純大圓省 ${Math.round(savedVsGcMin)} 分` : ''}）。`;
     } else if (reqDate < minDate) {
       clampedMsg = `所選 ${reqDate} 早於 GFS 過去 7 天歷史窗（${minDate}），改以 ${evalDate} 計算；最佳航路：${best.trackLabel}。`;
     } else {
@@ -4334,59 +4431,130 @@ async function renderPrediction() {
       ? residuals.reduce((a, b) => a + Math.abs(b), 0) / residuals.length
       : null;
 
-    const estAirMin = best.airMin + calBiasMin;
+    const gfsCalAir = best.airMin + calBiasMin;
+    const ecCalAir = ecMtt ? (ecMtt.best.airMin + calBiasMin) : null;
+    const estAirMin = ecCalAir != null ? (gfsCalAir + ecCalAir) / 2 : gfsCalAir;
+    const spreadMin = ecCalAir != null ? Math.abs(gfsCalAir - ecCalAir) : null;
     const estBlockMin = estAirMin + flight.taxiMin;
     const blockVsSched = estBlockMin - flight.schedBlockMin;
 
     $('wxKpiAir').textContent = fmtHM(estAirMin);
-    $('wxKpiAirSub').textContent = `較優高度 ${best.levelKey === '200hPa' ? 'FL390' : 'FL340'}（另一層 ${fmtHM(best === p200 ? p250.airMin + calBiasMin : p200.airMin + calBiasMin)}）`;
+    $('wxKpiAirSub').textContent = ecCalAir != null
+      ? `GFS ${fmtHM(gfsCalAir)} · ECMWF ${fmtHM(ecCalAir)}`
+      : `較優高度 ${best.levelKey === '200hPa' ? 'FL390' : 'FL340'}（另一層 ${fmtHM(best === p200 ? p250.airMin + calBiasMin : p200.airMin + calBiasMin)}）`;
 
     $('wxKpiBlock').textContent = fmtHM(estBlockMin);
     $('wxKpiBlockSub').textContent = `表訂 ${fmtHM(flight.schedBlockMin)}（${blockVsSched <= 0 ? '偏快 ' : '偏慢 '}${fmtSignedMin(blockVsSched)}）`;
 
     const windSign = best.avgTailKt >= 0 ? '順風 +' : '逆風 ';
     $('wxKpiWind').textContent = `${windSign}${Math.round(best.avgTailKt)} kt`;
-    $('wxKpiWindSub').textContent = `FL340 ${Math.round(p250.avgTailKt) >= 0 ? '+' : ''}${Math.round(p250.avgTailKt)} / FL390 ${Math.round(p200.avgTailKt) >= 0 ? '+' : ''}${Math.round(p200.avgTailKt)} kt`;
+    $('wxKpiWindSub').textContent = ecMtt
+      ? `GFS ${Math.round(best.avgTailKt) >= 0 ? '+' : ''}${Math.round(best.avgTailKt)} / EC ${Math.round(ecMtt.best.avgTailKt) >= 0 ? '+' : ''}${Math.round(ecMtt.best.avgTailKt)} kt`
+      : `FL340 ${Math.round(p250.avgTailKt) >= 0 ? '+' : ''}${Math.round(p250.avgTailKt)} / FL390 ${Math.round(p200.avgTailKt) >= 0 ? '+' : ''}${Math.round(p200.avgTailKt)} kt`;
 
     $('wxKpiCal').textContent = residuals.length ? `實飛校準 (${residuals.length} 班)` : '物理＋基準模式';
     $('wxKpiCalSub').textContent = residuals.length
       ? `殘差 ${fmtSignedMin(calBiasMin)} · MAE ${calMaeMin.toFixed(1)}m`
       : '填入實飛紀錄可自動算殘差';
 
-    $('wxChartTitle').textContent = `${flight.code}（${AIRPORTS[flight.origin].iata} → ${AIRPORTS[flight.dest].iata}，${flight.aircraft}）4D 高空順／逆風剖面`;
+    $('wxChartTitle').textContent = `${flight.code}（${AIRPORTS[flight.origin].iata} → ${AIRPORTS[flight.dest].iata}，${flight.aircraft}）GFS × ECMWF 4D 噴流剖面`;
     $('wxDateNotice').textContent = clampedMsg;
-    renderWindSvg(flight, p250, p200, best.levelKey);
+    renderWindSvg(flight, p250, p200, best.levelKey, ecMtt?.best || null);
 
-    // Dispatch & Payload / Connection impact note
-    const noteEl = $('wxDispatchNote');
-    const fuelDeltaT = ((estAirMin - flight.nominalAirMin) / 60) * flight.burnTph;
-    const destM = aviationJson?.metarTaf?.[flight.dest];
-    const destBad = destM && (destM.flightCategory === 'IFR' || destM.flightCategory === 'LIFR' || destM.tafHazards?.length);
-    let noteText = '';
-    let isWarn = false;
+    // --- 4-Quadrant Comprehensive Forecast Dashboard ---
+    const depMs = Date.parse(evalDate + 'T00:00:00Z') + flight.depHourUtc * 3600000;
+    const arrMs = depMs + estBlockMin * 60000;
+    const leadHrs = (Date.parse(reqDate + 'T00:00:00Z') + flight.depHourUtc * 3600000 - Date.now()) / 3600000;
+    const leadTag = leadHrs <= 30 && leadHrs >= -6
+      ? 'T-30h 內（優先看右側官方 TAF）'
+      : leadHrs > 30
+        ? `距出發約 T-${Math.max(1, Math.round(leadHrs / 24))}d（進 30h 切 TAF）`
+        : '歷史回顧日期';
 
+    // Q1: Dual-model confidence & uncertainty band
+    let q1Lvl = 'ok', q1Badge = '高信心';
+    if (spreadMin == null) { q1Lvl = 'mid'; q1Badge = '單模式 GFS'; }
+    else if (spreadMin > 22) { q1Lvl = 'high'; q1Badge = `分歧 ${Math.round(spreadMin)}m`; }
+    else if (spreadMin > 10) { q1Lvl = 'mid'; q1Badge = `中信心 (±${Math.round(spreadMin / 2)}m)`; }
+    else { q1Badge = `高信心 (差 ${Math.round(spreadMin)}m)`; }
+    const lowAir = Math.min(gfsCalAir, ecCalAir ?? gfsCalAir) - (calMaeMin ? Math.round(calMaeMin) : 10);
+    const highAir = Math.max(gfsCalAir, ecCalAir ?? gfsCalAir) + (calMaeMin ? Math.round(calMaeMin) : 10);
+    const q1Body = ecCalAir != null
+      ? `集成預估空中 <strong>${fmtHM(lowAir)} – ${fmtHM(highAir)}</strong>（GFS ${fmtHM(gfsCalAir)}，ECMWF ${fmtHM(ecCalAir)}）。`
+      : `GFS 預估空中 <strong>${fmtHM(lowAir)} – ${fmtHM(highAir)}</strong>（目前無同日 ECMWF 資料）。`;
+    const q1Meta = `GFS ${best.levelKey === '200hPa' ? 'FL390' : 'FL340'} · ${best.trackLabel}${calMaeMin != null ? ` · 實飛 MAE ${calMaeMin.toFixed(1)}m` : ''}`;
+
+    // Q2: Exact departure-hour & arrival-hour surface weather risk
+    const depWx = evalAirportAtUtc(flight.origin, depMs);
+    const arrWx = evalAirportAtUtc(flight.dest, arrMs);
+    const rankMap = { ok: 0, mid: 1, high: 2 };
+    const worstWxRank = Math.max(rankMap[depWx?.level || 'ok'], rankMap[arrWx?.level || 'ok']);
+    const q2Lvl = worstWxRank === 2 ? 'high' : worstWxRank === 1 ? 'mid' : 'ok';
+    const q2Badge = q2Lvl === 'high' ? '起降警戒' : q2Lvl === 'mid' ? '留意天候' : '起降平穩';
+    const fmtSlot = (icao, wx, tag) => {
+      if (!wx) return `${AIRPORTS[icao].iata} ${tag}：無逐時資料`;
+      const flg = wx.flags.length ? ` <span class="redline">[${wx.flags.join('、')}]</span>` : '';
+      return `<strong>${AIRPORTS[icao].iata} ${tag}</strong>：${esc(wx.summary)}${flg}`;
+    };
+    const q2Body = `${fmtSlot(flight.origin, depWx, '起飛')}<br>${fmtSlot(flight.dest, arrWx, '落地')}`;
+    const q2Meta = leadTag;
+
+    // Q3: Fuel & Payload sensitivity (uses conservative slower air time)
+    const conservativeAir = Math.max(gfsCalAir, ecCalAir ?? gfsCalAir);
+    const fuelDeltaT = ((conservativeAir - flight.nominalAirMin) / 60) * flight.burnTph;
+    const destLowVis = (arrWx && (arrWx.visKm < 5 || arrWx.snow > 0 || (arrWx.spread <= 2 && arrWx.lowC >= 70)));
+    const fSign = fuelDeltaT >= 0 ? '+' : '';
+    let q3Lvl = 'ok', q3Badge = '載重中性', q3Body = '';
     if (flight.noteKind === 'payload-ci022' || flight.noteKind === 'payload-ci031') {
-      const fSign = fuelDeltaT >= 0 ? '+' : '';
-      const fDir = fuelDeltaT <= -0.5
-        ? '高空順風較強，巡航耗油略低於常態，對候補載重邊界屬中性偏正面。'
-        : fuelDeltaT >= 0.8
-          ? '巡航耗油高於常態，若當班又遇重貨，員工票受載重限制風險略升。'
-          : '巡航耗油接近冬季常態區間。';
-      const altTxt = destBad ? `另注意目前 ${AIRPORTS[flight.dest].iata} 天氣警戒（${destM.flightCategory}），若出發日仍低能見度，恐須加帶備降油壓縮載重餘裕。` : '';
-      noteText = `Payload 靈敏度（${flight.aircraft}，巡航估 ${flight.burnTph} t/hr）：相較實飛常態 ${fmtHM(flight.nominalAirMin)}，本次風場造成航油變化約 ${fSign}${fuelDeltaT.toFixed(1)} t。${fDir} ${altTxt}（提醒：外部資料不含實際貨量 MZFW，不可單憑風場推定候補必上。）`;
-      isWarn = fuelDeltaT >= 0.8 || Boolean(destBad);
-    } else if (flight.noteKind === 'conn-dl347') {
-      noteText = `SEA 轉機緩衝 1h13m：依風場預估 Block ${fmtHM(estBlockMin)}（對表訂 ${fmtSignedMin(blockVsSched)}）。若出發當天 MCO 延誤或西向頂風偏強，聯程將由達美保護改簽 19:45 DL3682。`;
-      isWarn = blockVsSched > 15;
-    } else if (flight.noteKind === 'conn-ua852') {
-      noteText = `SFO 轉機緩衝 4h20m（須入境領行李重掛）：依風場預估 Block ${fmtHM(estBlockMin)}（對表訂 ${fmtSignedMin(blockVsSched)}）。起飛前請同步看 KSFO 側風／低雲造成的 FAA Ground Delay。`;
-      isWarn = blockVsSched > 25 || Boolean(aviationJson?.faaNas?.airports?.SFO?.length);
+      if (fuelDeltaT >= 0.8 || destLowVis) { q3Lvl = 'high'; q3Badge = '留意載重壓縮'; }
+      else if (fuelDeltaT <= -0.5) { q3Lvl = 'ok'; q3Badge = '順風省油有利'; }
+      else { q3Lvl = 'ok'; q3Badge = '接近常態'; }
+      q3Body = `保守飛時對常態（${fmtHM(flight.nominalAirMin)}）巡航油量變化約 <strong>${fSign}${fuelDeltaT.toFixed(1)} t</strong>（${flight.aircraft} 估 ${flight.burnTph} t/hr）。${destLowVis ? `目的地 ${AIRPORTS[flight.dest].iata} 落地時段有霧／降雪訊號，若觸發備降油恐進一步壓縮候補載重。` : '目的地落地天候暫無明顯備降油壓力。'}`;
     } else {
-      noteText = `航段判讀：預估 Block ${fmtHM(estBlockMin)}（對表訂 ${fmtSignedMin(blockVsSched)}）。起飛前 6–12 小時建議點下方 FlightAware 連結確認前序班機（Inbound）是否準時抵達。`;
-      isWarn = blockVsSched > 20;
+      q3Lvl = fuelDeltaT >= 0.6 ? 'mid' : 'ok';
+      q3Badge = fuelDeltaT >= 0.6 ? '逆風偏耗油' : '巡航常態';
+      q3Body = `依保守飛時估算，巡航油量較基準變化約 <strong>${fSign}${fuelDeltaT.toFixed(1)} t</strong>（${flight.aircraft}）；主要影響在抵達時刻而非載重限制。`;
     }
-    noteEl.textContent = noteText;
-    noteEl.classList.toggle('is-warn', isWarn);
+    const q3Meta = '外部資料不含實際貨量 (MZFW)，僅反映氣象與油量靈敏度';
+
+    // Q4: Connection / Transfer & Inbound aircraft risk
+    const destFaa = AIRPORTS[flight.dest].faa ? (aviationJson?.faaNas?.airports?.[AIRPORTS[flight.dest].iata] || []) : [];
+    const origFaa = AIRPORTS[flight.origin].faa ? (aviationJson?.faaNas?.airports?.[AIRPORTS[flight.origin].iata] || []) : [];
+    const hasFaa = destFaa.length > 0 || origFaa.length > 0;
+    let q4Lvl = 'ok', q4Badge = '緩衝充裕', q4Body = '';
+    if (flight.noteKind === 'payload-ci022') {
+      q4Lvl = (q2Lvl === 'high' || blockVsSched > 25) ? 'mid' : 'ok';
+      q4Badge = q4Lvl === 'mid' ? '留意隔日接駁' : '過夜緩衝穩健';
+      q4Body = `抵達 SEA 後過夜，隔日 08:13 才接 <strong>AS 305</strong>（分開開票）。關鍵風險在 <strong>1/7 候補能否補上</strong>（12/31 經濟艙訂位率 94.7%），而非巡航誤差。`;
+    } else if (flight.noteKind === 'conn-dl347') {
+      q4Lvl = (blockVsSched > 15 || q2Lvl === 'high' || hasFaa) ? 'high' : 'mid';
+      q4Badge = q4Lvl === 'high' ? '轉機偏緊' : '1h13m 留意';
+      q4Body = `SEA 轉接 <strong>DL3748</strong> 僅 1h13m（預估 Block 對表訂 ${fmtSignedMin(blockVsSched)}）。同票聯程若延誤，達美將保護改簽 19:45 <code>DL3682</code>。`;
+    } else if (flight.noteKind === 'conn-ua852') {
+      q4Lvl = (blockVsSched > 25 || hasFaa) ? 'mid' : 'ok';
+      q4Badge = hasFaa ? 'SFO 現有流控' : '4h20m 充裕';
+      q4Body = `SFO 入境領行李重掛轉 <strong>UA1769</strong>（緩衝 4h20m）；出發前重點監看 KSFO 側風造成的 FAA Ground Delay。`;
+    } else {
+      q4Lvl = (blockVsSched > 20 || hasFaa) ? 'mid' : 'ok';
+      q4Badge = hasFaa ? '機場現有流控' : '依前序確認';
+      q4Body = `預估 Block ${fmtHM(estBlockMin)}（對表訂 ${fmtSignedMin(blockVsSched)}）。${hasFaa ? '目前端點機場有即時 FAA 流控紀錄。' : '端點目前無 FAA 航管流控。'}`;
+    }
+    const q4Meta = '起飛前 6–12 小時請點下方 FlightAware 查前序班機 (Inbound)';
+
+    $('wxQuadGrid').innerHTML = [
+      { title: '1. 雙模式飛時與信心', lvl: q1Lvl, badge: q1Badge, body: q1Body, meta: q1Meta },
+      { title: '2. 起飛／落地當小時天候', lvl: q2Lvl, badge: q2Badge, body: q2Body, meta: q2Meta },
+      { title: '3. 油量與載重敏感度', lvl: q3Lvl, badge: q3Badge, body: q3Body, meta: q3Meta },
+      { title: '4. 轉機與前序延誤風險', lvl: q4Lvl, badge: q4Badge, body: q4Body, meta: q4Meta }
+    ].map(q => `<div class="wx-quad lvl-${q.lvl}">
+      <div class="wx-quad-top"><span class="wx-quad-title">${q.title}</span><span class="wx-pill lvl-${q.lvl}">${esc(q.badge)}</span></div>
+      <div class="wx-quad-body">${q.body}</div>
+      <div class="wx-quad-meta">${esc(q.meta)}</div>
+    </div>`).join('');
+
+    const noteEl = $('wxDispatchNote');
+    noteEl.hidden = true;
+    noteEl.classList.remove('is-warn');
 
     // Calibration table
     const wrap = $('wxCalTableWrap');
@@ -4403,10 +4571,12 @@ async function renderPrediction() {
       wrap.innerHTML = '<p class="inline-note" style="margin:6px 0 0;">尚無逐班實飛紀錄（目前採用公開基準＋4D 物理積分）。從 FlightAware 或 FR24 抄入近 3–5 班空中時間即可啟用殘差校準。</p>';
     }
 
-    $('wxStamp').textContent = `GFS 即時更新：${fmtTwTime(new Date().toISOString())}`;
+    $('wxStamp').textContent = `GFS×ECMWF 同步：${fmtTwTime(new Date().toISOString())}`;
   } catch (err) {
-    $('wxDispatchNote').textContent = '無法連線 Open-Meteo GFS（可能處於離線狀態），請改用下方 FlightAware / NOAA AWC 直連核對。錯誤：' + err.message;
-    $('wxDispatchNote').classList.add('is-warn');
+    const noteEl = $('wxDispatchNote');
+    noteEl.hidden = false;
+    noteEl.textContent = '無法連線 Open-Meteo GFS（可能處於離線狀態），請改用下方 FlightAware / NOAA AWC 直連核對。錯誤：' + err.message;
+    noteEl.classList.add('is-warn');
   }
 }
 
@@ -4424,7 +4594,7 @@ async function fetchFreshestJson(relPath) {
 }
 
 async function initAll(forceGfs = false) {
-  if (forceGfs) gfsCache = {};
+  if (forceGfs) { gfsCache = {}; ecmwfCache = {}; arptHourlyCache = null; }
   lastAutoRefreshMs = Date.now();
   $('wxStamp').textContent = '同步氣象與高空風場中…';
   try {

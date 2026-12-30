@@ -32,10 +32,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch NOAA AWC METAR/TAF, FAA NAS, and optional AeroAPI
+      - name: Fetch NOAA AWC METAR/TAF, FAA NAS, and optional flight sync
         env:
           FLIGHTAWARE_API_KEY: ${{ secrets.FLIGHTAWARE_API_KEY }}
+          AVIATIONSTACK_API_KEY: ${{ secrets.AVIATIONSTACK_API_KEY }}
           FORCE_AEROAPI: ${{ inputs.force_aeroapi == 'true' && '1' || '0' }}
+          FORCE_FLIGHT_SYNC: ${{ inputs.force_aeroapi == 'true' && '1' || '0' }}
         run: python scripts/fetch_aviation.py
 
       - name: Commit updated data files if changed
