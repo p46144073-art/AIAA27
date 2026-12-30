@@ -1,0 +1,50 @@
+name: Update Aviation Weather & Flight Data
+
+on:
+  schedule:
+    # Every 2 hours (UTC): refreshes official NOAA AWC METAR/TAF and FAA NAS status.
+    # Optional FlightAware AeroAPI sync is automatically throttled to >=10h intervals in script.
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      force_aeroapi:
+        description: "Force FlightAware AeroAPI sync (if FLIGHTAWARE_API_KEY secret is set)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-aviation-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch NOAA AWC METAR/TAF, FAA NAS, and optional AeroAPI
+        env:
+          FLIGHTAWARE_API_KEY: ${{ secrets.FLIGHTAWARE_API_KEY }}
+          FORCE_AEROAPI: ${{ inputs.force_aeroapi == 'true' && '1' || '0' }}
+        run: python scripts/fetch_aviation.py
+
+      - name: Commit updated data files if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/aviation.json data/flight-history.json
+          if git diff --cached --quiet; then
+            echo "No changes to aviation data."
+            exit 0
+          fi
+          git commit -m "chore(data): update aviation weather and flight status"
+          git push

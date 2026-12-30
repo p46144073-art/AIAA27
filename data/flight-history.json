@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "updatedAtUtc": "2026-12-30T18:58:21Z",
+  "aeroApiEnabled": false,
+  "lastAeroApiSyncUtc": null,
+  "flights": {
+    "CI022": {
+      "code": "CI022",
+      "ident": "CAL22",
+      "origin": "RCTP",
+      "dest": "KSEA",
+      "aircraft": "A359",
+      "schedBlockMin": 635,
+      "baselineAirMin": 578,
+      "baselineAirRangeMin": [
+        565,
+        595
+      ],
+      "baselineBlockRangeMin": [
+        595,
+        615
+      ],
+      "baselineSource": "FlightAware / Flightradar24 公開統計（A359 實飛約 9h30–9h45，Block 約 9h55–10h10）",
+      "records": []
+    },
+    "CI031": {
+      "code": "CI031",
+      "ident": "CAL31",
+      "origin": "CYVR",
+      "dest": "RCTP",
+      "aircraft": "B77W",
+      "schedBlockMin": 785,
+      "baselineAirMin": 768,
+      "baselineAirRangeMin": [
+        750,
+        810
+      ],
+      "baselineBlockRangeMin": [
+        775,
+        830
+      ],
+      "baselineSource": "FlightAware / Flightradar24 公開統計（B77W 實飛約 12h30–13h30，平均約 12h48）",
+      "records": []
+    },
+    "AS 305": {
+      "code": "AS 305",
+      "ident": "ASA305",
+      "origin": "KSEA",
+      "dest": "KMIA",
+      "aircraft": "B39M",
+      "schedBlockMin": 354,
+      "baselineAirMin": 317,
+      "baselineAirRangeMin": [
+        300,
+        335
+      ],
+      "baselineBlockRangeMin": [
+        340,
+        365
+      ],
+      "baselineSource": "FlightAware / Flightradar24 公開統計（B737 MAX 9 實飛平均約 5h17，區間 5h00–5h35）",
+      "records": []
+    },
+    "DL347": {
+      "code": "DL347",
+      "ident": "DAL347",
+      "origin": "KMCO",
+      "dest": "KSEA",
+      "aircraft": "A21N",
+      "schedBlockMin": 390,
+      "baselineAirMin": 348,
+      "baselineAirRangeMin": [
+        337,
+        359
+      ],
+      "baselineBlockRangeMin": [
+        375,
+        400
+      ],
+      "baselineSource": "FlightAware / Flightradar24 公開統計（A321neo 實飛約 5h37–5h59，Block 約 6h28–6h30）",
+      "records": []
+    },
+    "UA852": {
+      "code": "UA852",
+      "ident": "UAL852",
+      "origin": "RCTP",
+      "dest": "KSFO",
+      "aircraft": "B77W",
+      "schedBlockMin": 700,
+      "baselineAirMin": 655,
+      "baselineAirRangeMin": [
+        635,
+        685
+      ],
+      "baselineBlockRangeMin": [
+        675,
+        715
+      ],
+      "baselineSource": "TPE–SFO 東向噴流基準（大圓 5,612 nm，B77W 巡航基準）",
+      "records": []
+    },
+    "UA1769": {
+      "code": "UA1769",
+      "ident": "UAL1769",
+      "origin": "KSFO",
+      "dest": "KMIA",
+      "aircraft": "B39M",
+      "schedBlockMin": 331,
+      "baselineAirMin": 298,
+      "baselineAirRangeMin": [
+        285,
+        318
+      ],
+      "baselineBlockRangeMin": [
+        320,
+        345
+      ],
+      "baselineSource": "SFO–MIA 橫跨美國東向基準（大圓 2,245 nm）",
+      "records": []
+    },
+    "UA2620": {
+      "code": "UA2620",
+      "ident": "UAL2620",
+      "origin": "KMCO",
+      "dest": "KSFO",
+      "aircraft": "B39M",
+      "schedBlockMin": 373,
+      "baselineAirMin": 338,
+      "baselineAirRangeMin": [
+        320,
+        360
+      ],
+      "baselineBlockRangeMin": [
+        355,
+        390
+      ],
+      "baselineSource": "MCO–SFO 西向頂風基準（大圓 2,125 nm）",
+      "records": []
+    },
+    "UA871": {
+      "code": "UA871",
+      "ident": "UAL871",
+      "origin": "KSFO",
+      "dest": "RCTP",
+      "aircraft": "B77W",
+      "schedBlockMin": 855,
+      "baselineAirMin": 825,
+      "baselineAirRangeMin": [
+        795,
+        860
+      ],
+      "baselineBlockRangeMin": [
+        835,
+        885
+      ],
+      "baselineSource": "SFO–TPE 西向冬季強逆風基準（大圓 5,612 nm）",
+      "records": []
+    }
+  }
+}
