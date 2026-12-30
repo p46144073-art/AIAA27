@@ -1590,6 +1590,27 @@ h2{font-size:21px}
 .wx-pill.lvl-high { border-color: var(--alert-red); color: var(--alert-red); background: #fdf3f1; }
 .wx-quad-body { color: var(--ink-primary); }
 .wx-quad-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary); margin-top: 4px; }
+/* 藍泉州立公園水文與海牛決策模組 */
+.bs-dash { margin: 12px 0; padding-top: 12px; border-top: 1px solid var(--rule-light); }
+.bs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.bs-head strong { font-size: 0.9rem; color: var(--ink-primary); }
+.bs-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+@media (max-width: 719px) { .bs-kpis { grid-template-columns: 1fr; } }
+.bs-kpi { background: #fff; border: 1px solid var(--rule-light); border-top: 2px solid var(--accent-blue); padding: 8px 10px; }
+.bs-kpi.lvl-high { border-top-color: var(--alert-red); background: #fdf8f7; }
+.bs-kpi.lvl-mid { border-top-color: #b06d1a; }
+.bs-kpi.lvl-ok { border-top-color: #1f6f54; }
+.bs-kpi-lbl { font-size: 0.74rem; color: var(--ink-secondary); }
+.bs-kpi-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; color: var(--ink-primary); margin: 2px 0; }
+.bs-kpi-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-secondary); line-height: 1.4; }
+.bs-chart-wrap { background: #fff; border: 1px solid var(--rule-light); padding: 8px 10px; margin-bottom: 8px; }
+.bs-verdict { background: #fff; border-left: 3px solid var(--accent-blue); padding: 8px 10px; font-size: 0.82rem; line-height: 1.55; margin-bottom: 8px; }
+.bs-verdict.lvl-high { border-left-color: var(--alert-red); background: #fdf8f7; }
+.bs-verdict.lvl-mid { border-left-color: #b06d1a; }
+.bs-verdict.lvl-ok { border-left-color: #1f6f54; }
+.bs-actions { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 0.8rem; margin-bottom: 8px; }
+.bs-actions button { min-height: 36px; padding: 0 12px; border: 1px solid var(--accent-blue); background: #fff; color: var(--accent-blue); font: 600 0.78rem var(--font-sans); border-radius: 4px; cursor: pointer; }
+.bs-actions button:hover { background: #e3eef3; }
 </style></head>
 <body id="top" data-view="all">
 
@@ -2824,7 +2845,44 @@ h2{font-size:21px}
 
           <div class="chk-phase">出發前預約與證件（12/27–1/6）</div>
           <h3 id="ticketHeading">景點購票與預約</h3><p>全組買妥或預約後再勾選。未參加的項目會略過。<a href="#entryCosts">調整景點</a></p><p id="checkSawgrass" class="muted">1/9 Sawgrass 暫定 11:00–12:00 報到。業者已確認免收國家公園附加費，航班延誤可致電 <a href="tel:+19543890202">+1 954-389-0202</a> 請業者改約。12/29 查票可選三位，取消預勾保障後為 US$104.93。完成訂位後勾選下方船票。</p><div id="ticketList"></div>
-<div id="blueReserve" class="reserv"><strong>1/13 藍泉州立公園 · 日間入園</strong><p id="parkStatus"></p>最早可提前 60 天預訂。進入 Day-Use Passes 後選 Blue Spring State Park 與 1/13。當日剩餘名額尚未核實，以下可手動記錄。<br><a href="https://reserve.floridastateparks.org/Web/Memberships/CustomerMembershipPasses.aspx" target="_blank" rel="noopener">查名額與預約</a>　<a href="https://www.floridastateparks.org/learn/frequently-asked-questions-blue-spring-day-use" target="_blank" rel="noopener">官方規則</a>
+<div id="blueReserve" class="reserv"><strong>1/13 藍泉州立公園 · 日間入園與水文預報</strong><p id="parkStatus"></p>最早可提前 60 天預訂。進入 Day-Use Passes 後選 Blue Spring State Park 與 1/13。官方預約系統具反機器人保護、無公開剩餘名額 API，請點連結人工查詢並於下方記錄；下方同步接入 <strong>USGS 實測水文＋NOAA 官方淹水預報＋1/13 氣溫海牛評估</strong>。<br><a href="https://reserve.floridastateparks.org/Web/Memberships/CustomerMembershipPasses.aspx" target="_blank" rel="noopener">查名額與預約</a>　<a href="https://www.floridastateparks.org/learn/frequently-asked-questions-blue-spring-day-use" target="_blank" rel="noopener">官方規則</a>
+<div id="bsDash" class="bs-dash" aria-live="polite">
+  <div class="bs-head">
+    <strong>即時水位／淹水退水預報 × 1/13 海牛條件</strong>
+    <span id="bsStamp" class="wx-stamp">同步 USGS / NOAA 水文中…</span>
+  </div>
+  <div class="bs-kpis">
+    <div id="bsKpiFloodBox" class="bs-kpi">
+      <div class="bs-kpi-lbl">聖約翰河水位（NOAA DLAF1）</div>
+      <div id="bsKpiFlood" class="bs-kpi-val">—</div>
+      <div id="bsKpiFloodSub" class="bs-kpi-sub">載入官方淹水分級與 7 日預報</div>
+    </div>
+    <div id="bsKpiTempBox" class="bs-kpi">
+      <div class="bs-kpi-lbl">藍泉 vs 河水水溫（USGS）</div>
+      <div id="bsKpiTemp" class="bs-kpi-val">—</div>
+      <div id="bsKpiTempSub" class="bs-kpi-sub">海牛冷壓門檻 20°C (68°F)</div>
+    </div>
+    <div id="bsKpiWxBox" class="bs-kpi">
+      <div class="bs-kpi-lbl">1/13 Orange City 氣溫與退水推估</div>
+      <div id="bsKpiWx" class="bs-kpi-val">—</div>
+      <div id="bsKpiWxSub" class="bs-kpi-sub">載入 16 天逐日預報</div>
+    </div>
+  </div>
+  <div class="bs-chart-wrap">
+    <div class="wx-chart-head" style="margin-bottom:4px;font-size:0.78rem;">
+      <strong>聖約翰河 DeLand 水位實測與 NOAA 7 日預報（ft）</strong>
+      <span class="mono muted" style="font-size:0.72rem;">━ 實測/預報 · ┄ 1/13 線性外推</span>
+    </div>
+    <svg id="bsStageSvg" class="wx-svg" viewBox="0 0 600 135" role="img" aria-label="聖約翰河水位退水預報圖"></svg>
+  </div>
+  <div id="bsVerdict" class="bs-verdict">正在整合 NOAA 官方退水預報、USGS 水溫與 1/13 氣溫預報…</div>
+  <div class="bs-actions no-print">
+    <button type="button" id="bsRefreshBtn">重新抓取水文與預報</button>
+    <a href="https://water.noaa.gov/gauges/dlaf1" target="_blank" rel="noopener noreferrer">NOAA DLAF1 官方淹水圖 ↗</a>
+    <a href="https://waterdata.usgs.gov/monitoring-location/02235500/" target="_blank" rel="noopener noreferrer">USGS 藍泉即時站 ↗</a>
+    <a href="https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park" target="_blank" rel="noopener noreferrer">藍泉園區公告 ↗</a>
+  </div>
+</div>
 <label>查詢結果 <select id="avail"><option>尚未確認</option><option>有名額</option><option>已額滿</option><option>尚未開放</option><option>園區暫停開放</option></select></label>
 <label>預約確認編號 <input id="bookingNo" placeholder="選填，僅存本機"></label>收到確認信後，勾選上方藍泉預約，並離線保存入園憑證。</div>
           <label class="chk-item" data-role="both"><input type="checkbox" class="todo-box" data-id="c6"><span>寄信給 1/13、1/14、1/15 三位 AIAA Session Chair 確認下午場放檔時間（<a href="https://scitech.aiaa.org/call-for-content/technical-presenter-resources/" target="_blank" rel="noopener">AIAA 發表人說明</a>）</span></label>
@@ -4689,5 +4747,222 @@ setInterval(() => { if (!document.hidden) initAll(true); }, 15 * 60 * 1000);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && Date.now() - lastAutoRefreshMs > 15 * 60 * 1000) initAll(true);
 });
+})();</script><script>(()=>{
+const $ = id => document.getElementById(id);
+if (!$('bsDash')) return;
+
+const FLOOD_LABELS = {
+  major: ['MAJOR 重大淹水', 'lvl-high'],
+  moderate: ['MODERATE 中度淹水', 'lvl-high'],
+  minor: ['MINOR 輕度淹水', 'lvl-mid'],
+  action: ['ACTION 警戒水位', 'lvl-mid'],
+  no_flooding: ['正常水位', 'lvl-ok']
+};
+
+function cToF(c) { return c * 9 / 5 + 32; }
+function fmtTw(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  return new Intl.DateTimeFormat('zh-TW', {
+    month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+    hourCycle: 'h23', timeZone: 'Asia/Taipei'
+  }).format(d) + ' TST';
+}
+
+function renderStageSvg(obsDaily, fcstPts, extrapPt, cats) {
+  const svg = $('bsStageSvg');
+  const W = 600, H = 135, padL = 44, padR = 54, padT = 14, padB = 24;
+  const allPts = [...obsDaily, ...fcstPts, ...(extrapPt ? [extrapPt] : [])];
+  if (allPts.length < 2) { svg.innerHTML = ''; return; }
+  const tMin = allPts[0].t, tMax = allPts[allPts.length - 1].t;
+  const tSpan = Math.max(1, tMax - tMin);
+  const yVals = [...allPts.map(p => p.v), cats.action || 3.5, cats.major || 5.3];
+  const yMin = Math.floor(Math.min(...yVals) * 2 - 0.5) / 2;
+  const yMax = Math.ceil(Math.max(...yVals) * 2 + 0.5) / 2;
+  const xAt = t => padL + ((t - tMin) / tSpan) * (W - padL - padR);
+  const yAt = v => padT + (1 - (v - yMin) / Math.max(0.5, yMax - yMin)) * (H - padT - padB);
+
+  const refs = [
+    { v: cats.major || 5.3, lbl: 'Major 5.3', col: '#a43b24' },
+    { v: cats.moderate || 4.8, lbl: 'Mod 4.8', col: '#b06d1a' },
+    { v: cats.minor || 4.0, lbl: 'Minor 4.0', col: '#536574' },
+    { v: cats.action || 3.5, lbl: 'Act 3.5', col: '#8fa3ae' }
+  ];
+  const refSvg = refs.map(r => {
+    const y = yAt(r.v).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${r.col}" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75"/>` +
+      `<text x="${W - padR + 4}" y="${Number(y) + 3}" font-family="IBM Plex Mono,monospace" font-size="8.8" fill="${r.col}">${r.lbl}</text>`;
+  }).join('');
+
+  const pathOf = pts => pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xAt(p.t).toFixed(1)},${yAt(p.v).toFixed(1)}`).join(' ');
+  const obsPath = obsDaily.length ? `<path d="${pathOf(obsDaily)}" fill="none" stroke="#203342" stroke-width="2"/>` : '';
+  const fcPath = fcstPts.length ? `<path d="${pathOf(fcstPts)}" fill="none" stroke="#174665" stroke-width="2.2"/>` : '';
+  const exPath = (extrapPt && fcstPts.length)
+    ? `<line x1="${xAt(fcstPts[fcstPts.length - 1].t).toFixed(1)}" y1="${yAt(fcstPts[fcstPts.length - 1].v).toFixed(1)}" x2="${xAt(extrapPt.t).toFixed(1)}" y2="${yAt(extrapPt.v).toFixed(1)}" stroke="#b06d1a" stroke-width="1.8" stroke-dasharray="4 3"/>` +
+      `<circle cx="${xAt(extrapPt.t).toFixed(1)}" cy="${yAt(extrapPt.v).toFixed(1)}" r="3.5" fill="#b06d1a"/>` +
+      `<text x="${xAt(extrapPt.t).toFixed(1)}" y="${(yAt(extrapPt.v) - 7).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8c530c">1/13 估 ${extrapPt.v.toFixed(1)}ft</text>`
+    : '';
+
+  const first = allPts[0], mid = fcstPts.length ? fcstPts[fcstPts.length - 1] : allPts[Math.floor(allPts.length / 2)], last = allPts[allPts.length - 1];
+  const fmtD = ms => { const d = new Date(ms); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+  const xTicks = `<text x="${padL}" y="${H - 6}" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#536574">${fmtD(first.t)}</text>` +
+    `<text x="${xAt(mid.t).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#174665">NOAA 預報至 ${fmtD(mid.t)}</text>` +
+    `<text x="${xAt(last.t).toFixed(1)}" y="${H - 6}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#203342">${fmtD(last.t)}</text>`;
+
+  const yTicks = [yMin, (yMin + yMax) / 2, yMax].map(v =>
+    `<text x="${padL - 5}" y="${(yAt(v) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#536574">${v.toFixed(1)}</text>`
+  ).join('');
+
+  svg.innerHTML = refSvg + yTicks + obsPath + fcPath + exPath + xTicks;
+}
+
+async function loadBlueSpring() {
+  $('bsStamp').textContent = '同步 USGS / NOAA / Open-Meteo 中…';
+  try {
+    const [usgsRes, gaugeRes, stageRes, wxRes] = await Promise.allSettled([
+      fetch('https://waterservices.usgs.gov/nwis/iv/?format=json&sites=02235500,02236000&parameterCd=00010,00060,00065&period=P1D&siteStatus=active').then(r => r.ok ? r.json() : null),
+      fetch('https://api.water.noaa.gov/nwps/v1/gauges/02236000').then(r => r.ok ? r.json() : null),
+      fetch('https://api.water.noaa.gov/nwps/v1/gauges/02236000/stageflow').then(r => r.ok ? r.json() : null),
+      fetch('https://api.open-meteo.com/v1/gfs?latitude=28.9475&longitude=-81.3395&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&forecast_days=16&timezone=America/New_York').then(r => r.ok ? r.json() : null)
+    ]);
+
+    // 1. Parse USGS live readings
+    const usgs = {};
+    if (usgsRes.status === 'fulfilled' && usgsRes.value) {
+      for (const ts of usgsRes.value?.value?.timeSeries || []) {
+        const site = ts.sourceInfo?.siteCode?.[0]?.value;
+        const pcd = ts.variable?.variableCode?.[0]?.value;
+        const vals = ts.values?.[0]?.value || [];
+        const last = [...vals].reverse().find(v => v.value && v.value !== '-999999');
+        if (site && pcd && last) {
+          usgs[site] = usgs[site] || {};
+          usgs[site][pcd] = { v: Number(last.value), t: last.dateTime };
+        }
+      }
+    }
+
+    // 2. Parse NOAA NWPS official flood status & 7-day hydrograph forecast
+    const gauge = gaugeRes.status === 'fulfilled' ? gaugeRes.value : null;
+    const sf = stageRes.status === 'fulfilled' ? stageRes.value : null;
+    const catsRaw = gauge?.flood?.categories || {};
+    const cats = {
+      major: catsRaw.major?.stage ?? 5.3,
+      moderate: catsRaw.moderate?.stage ?? 4.8,
+      minor: catsRaw.minor?.stage ?? 4.0,
+      action: catsRaw.action?.stage ?? 3.5
+    };
+    const obsStage = gauge?.status?.observed?.primary ?? usgs['02236000']?.['00065']?.v ?? null;
+    const floodCat = gauge?.status?.observed?.floodCategory || 'no_flooding';
+    const [catLbl, catCls] = FLOOD_LABELS[floodCat] || ['未知', 'lvl-mid'];
+
+    const fcRaw = (sf?.forecast?.data || []).filter(p => typeof p.primary === 'number' && p.primary > -100);
+    const obsRaw = (sf?.observed?.data || []).filter(p => typeof p.primary === 'number' && p.primary > -100);
+    // Downsample observed to last 4 days (1 point per 6h) for crisp chart
+    const cutoffMs = Date.now() - 4 * 86400000;
+    const obsPts = [];
+    for (let i = 0; i < obsRaw.length; i += 24) {
+      const t = Date.parse(obsRaw[i].validTime);
+      if (t >= cutoffMs) obsPts.push({ t, v: obsRaw[i].primary });
+    }
+    if (obsRaw.length) {
+      const lastO = obsRaw[obsRaw.length - 1];
+      obsPts.push({ t: Date.parse(lastO.validTime), v: lastO.primary });
+    }
+    const fcPts = fcRaw.map(p => ({ t: Date.parse(p.validTime), v: p.primary }));
+
+    let ratePerDay = null, fcEnd = null, extrapJan13 = null;
+    const jan13Ms = Date.parse('2027-01-13T15:00:00Z'); // 10:00 AM EST
+    if (fcPts.length >= 2) {
+      const f0 = fcPts[0], f1 = fcPts[fcPts.length - 1];
+      fcEnd = f1;
+      const days = (f1.t - f0.t) / 86400000;
+      if (days > 0.5) {
+        ratePerDay = (f1.v - f0.v) / days;
+        if (jan13Ms > f1.t) {
+          const extraDays = (jan13Ms - f1.t) / 86400000;
+          extrapJan13 = { t: jan13Ms, v: Math.max(0.5, f1.v + ratePerDay * extraDays) };
+        }
+      }
+    }
+
+    $('bsKpiFloodBox').className = 'bs-kpi ' + catCls;
+    $('bsKpiFlood').textContent = obsStage != null ? `${obsStage.toFixed(2)} ft（${catLbl}）` : '尚未取得';
+    $('bsKpiFloodSub').textContent = fcEnd
+      ? `NOAA 預報至 ${new Date(fcEnd.t).getUTCMonth() + 1}/${new Date(fcEnd.t).getUTCDate()} 為 ${fcEnd.v.toFixed(2)} ft（${ratePerDay >= 0 ? '+' : ''}${ratePerDay.toFixed(2)} ft/日）`
+      : `門檻：Minor ${cats.minor} / Mod ${cats.moderate} / Major ${cats.major} ft`;
+
+    // 3. Water temp & Manatee cold-stress index
+    const springC = usgs['02235500']?.['00010']?.v;
+    const riverC = usgs['02236000']?.['00010']?.v;
+    const springFlow = usgs['02235500']?.['00060']?.v;
+    let tempCls = 'lvl-mid';
+    if (riverC != null) {
+      tempCls = riverC <= 18 ? 'lvl-ok' : riverC <= 20.5 ? 'lvl-mid' : 'lvl-high';
+    }
+    $('bsKpiTempBox').className = 'bs-kpi ' + tempCls;
+    $('bsKpiTemp').textContent = (springC != null && riverC != null)
+      ? `泉 ${springC.toFixed(1)}°C / 河 ${riverC.toFixed(1)}°C`
+      : '尚未取得水溫';
+    $('bsKpiTempSub').textContent = (springC != null && riverC != null)
+      ? `河水 ${cToF(riverC).toFixed(0)}°F（${riverC < 20 ? '低於 68°F 門檻，海牛集中度高' : '偏暖，海牛較易外游'}）${springFlow ? ` · 湧泉 ${Math.round(springFlow)} cfs` : ''}`
+      : 'USGS 02235500 / 02236000';
+
+    // 4. Open-Meteo Orange City 1/13 weather + 48h pre-cooling + total precip
+    const wx = wxRes.status === 'fulfilled' ? wxRes.value?.daily : null;
+    let jan13Txt = '尚未進入 16 天窗', jan13Sub = 'Orange City 逐日預報', rainSum = 0, jan13Min = null;
+    if (wx?.time) {
+      const idx13 = wx.time.indexOf('2027-01-13');
+      rainSum = (wx.precipitation_sum || []).slice(0, idx13 >= 0 ? idx13 + 1 : 14).reduce((a, b) => a + Number(b || 0), 0);
+      if (idx13 >= 0) {
+        jan13Min = wx.temperature_2m_min[idx13];
+        const jan13Max = wx.temperature_2m_max[idx13];
+        const p13 = wx.precipitation_sum[idx13];
+        const preMin = Math.min(...[idx13 - 2, idx13 - 1].filter(i => i >= 0).map(i => wx.temperature_2m_min[i]));
+        jan13Txt = `${jan13Min.toFixed(0)}–${jan13Max.toFixed(0)}°C（雨 ${p13.toFixed(0)}mm）`;
+        jan13Sub = `前 48h 最低 ${preMin.toFixed(0)}°C · 期間累積雨 ${rainSum.toFixed(0)}mm` +
+          (extrapJan13 ? ` · 1/13 推估水位 ~${extrapJan13.v.toFixed(1)} ft` : '');
+      }
+    }
+    const wxCls = (extrapJan13 && extrapJan13.v >= cats.moderate) ? 'lvl-high'
+      : (extrapJan13 && extrapJan13.v >= cats.minor) ? 'lvl-mid' : 'lvl-ok';
+    $('bsKpiWxBox').className = 'bs-kpi ' + wxCls;
+    $('bsKpiWx').textContent = jan13Txt;
+    $('bsKpiWxSub').textContent = jan13Sub;
+
+    renderStageSvg(obsPts, fcPts, extrapJan13, cats);
+
+    // 5. Combined 1/13 Go / No-Go recommendation
+    const vEl = $('bsVerdict');
+    const stageAt13 = extrapJan13 ? extrapJan13.v : (fcEnd ? fcEnd.v : obsStage);
+    let vCls = 'lvl-ok', floodMsg = '', manateeMsg = '';
+    if (stageAt13 != null && stageAt13 >= cats.moderate) {
+      vCls = 'lvl-high';
+      floodMsg = `退水偏慢：依 NOAA 7 日趨勢推估 1/13 河水位仍近 ${stageAt13.toFixed(1)} ft（中度淹水線 ${cats.moderate} ft 以上），步道／觀景台仍有淹水封閉與河水倒灌混濁高風險。`;
+    } else if (stageAt13 != null && stageAt13 >= cats.minor) {
+      vCls = 'lvl-mid';
+      floodMsg = `退水中但未完全脫離：推估 1/13 河水位約 ${stageAt13.toFixed(1)} ft（輕度淹水線 ${cats.minor} ft 以上），可能仍有局部低窪木棧道積水或水色偏濁，1/11 務必核對園區公告。`;
+    } else {
+      floodMsg = `水位趨穩（推估約 ${stageAt13 != null ? stageAt13.toFixed(1) + ' ft' : '正常'}），觀景台淹水風險偏低。`;
+    }
+    if (riverC != null && riverC < 20) {
+      manateeMsg = `海牛條件：目前河水僅 ${riverC.toFixed(1)}°C（遠低於 20°C 門檻），${jan13Min != null && jan13Min >= 15 ? '雖 1/13 氣溫回溫至 ' + jan13Min.toFixed(0) + '°C 以上，但河水有熱慣性仍具看點。' : '低溫有利大量海牛聚集在恆溫泉道內。'}`;
+    } else {
+      manateeMsg = '海牛條件：河水偏暖，聚集數量可能較少。';
+    }
+    vEl.className = 'bs-verdict ' + vCls;
+    vEl.innerHTML = `<strong>1/13 綜合預判：</strong>${floodMsg} ${manateeMsg}` +
+      (vCls !== 'lvl-ok' ? ' <strong>建議保留 1/13 上午改逛 AIAA Expo Hall（08:45 開放）備案。</strong>' : '');
+
+    $('bsStamp').textContent = `水文同步：${fmtTw(gauge?.status?.observed?.validTime || new Date().toISOString())}`;
+  } catch (err) {
+    $('bsVerdict').className = 'bs-verdict lvl-mid';
+    $('bsVerdict').textContent = '暫時無法連線 USGS / NOAA 水文 API，請點下方官方連結直接查核。錯誤：' + err.message;
+  }
+}
+
+$('bsRefreshBtn').addEventListener('click', loadBlueSpring);
+loadBlueSpring();
+setInterval(() => { if (!document.hidden) loadBlueSpring(); }, 30 * 60 * 1000);
 })();</script></body>
 </html>
