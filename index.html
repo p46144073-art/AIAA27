@@ -2293,7 +2293,7 @@ h2{font-size:21px}
           <span id="wxStamp" class="wx-stamp">資料載入中…</span>
         </div>
         <p class="muted" style="font-size:0.86rem; margin-bottom:10px;">
-          前端直連 NOAA GFS（經 Open-Meteo，含過去 7 天與未來 14 天 250/200 hPa 高空風）與美國 NWS 即時警報；官方 METAR／TAF 與 FAA 航管流控由 GitHub Actions 每 2 小時同步至 <code>data/aviation.json</code>。若填入過去 5 日 FlightAware／Flightradar24 實飛時間，系統會自動與對應日期歷史風場比對並校正偏差。
+          前端直連 NOAA GFS（經 Open-Meteo，含過去 7 天與未來 14 天 250/200 hPa 高空風）與美國 NWS 即時警報；官方 METAR／TAF 與 FAA 航管流控由 GitHub Actions 每小時自動同步至 <code>data/aviation.json</code>（網頁會自動取最新版本並於開著頁面時定期更新）。若填入過去 5 日 FlightAware／Flightradar24 實飛時間，系統會自動與對應日期歷史風場比對並校正偏差。
         </p>
 
         <div class="wx-controls no-print">
@@ -4403,16 +4403,30 @@ async function renderPrediction() {
   }
 }
 
+const RAW_BASE = 'https://raw.githubusercontent.com/p46144073-art/AIAA27/main/';
+let lastAutoRefreshMs = 0;
+
+async function fetchFreshestJson(relPath) {
+  const ts = Date.now();
+  const urls = [RAW_BASE + relPath + '?t=' + ts, relPath + '?t=' + ts];
+  const results = await Promise.allSettled(urls.map(u => fetch(u).then(r => r.ok ? r.json() : null)));
+  const valid = results.filter(r => r.status === 'fulfilled' && r.value).map(r => r.value);
+  if (!valid.length) return null;
+  valid.sort((a, b) => String(b.updatedAtUtc || '').localeCompare(String(a.updatedAtUtc || '')));
+  return valid[0];
+}
+
 async function initAll(forceGfs = false) {
   if (forceGfs) gfsCache = {};
+  lastAutoRefreshMs = Date.now();
   $('wxStamp').textContent = '同步氣象與高空風場中…';
   try {
-    const [avRes, histRes] = await Promise.allSettled([
-      fetch('data/aviation.json?t=' + Date.now()).then(r => r.ok ? r.json() : null),
-      fetch('data/flight-history.json?t=' + Date.now()).then(r => r.ok ? r.json() : null)
+    const [avVal, histVal] = await Promise.all([
+      fetchFreshestJson('data/aviation.json'),
+      fetchFreshestJson('data/flight-history.json')
     ]);
-    if (avRes.status === 'fulfilled' && avRes.value) aviationJson = avRes.value;
-    if (histRes.status === 'fulfilled' && histRes.value) historyJson = histRes.value;
+    if (avVal) aviationJson = avVal;
+    if (histVal) historyJson = histVal;
   } catch {}
   await fetchLayer1Extras();
   await renderPrediction();
@@ -4490,5 +4504,10 @@ document.querySelectorAll('[data-view-set]').forEach(btn => {
 const yday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
 $('wxRecDate').value = yday;
 initAll(false);
+// Auto-refresh every 15 minutes while page is open, or on returning to tab if >15 min stale
+setInterval(() => { if (!document.hidden) initAll(true); }, 15 * 60 * 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - lastAutoRefreshMs > 15 * 60 * 1000) initAll(true);
+});
 })();</script></body>
 </html>

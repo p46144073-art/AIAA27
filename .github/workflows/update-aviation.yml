@@ -2,9 +2,10 @@ name: Update Aviation Weather & Flight Data
 
 on:
   schedule:
-    # Every 2 hours (UTC): refreshes official NOAA AWC METAR/TAF and FAA NAS status.
+    # Every hour at :07 UTC (shortly after :53/:00 global METAR bulletins):
+    # refreshes official NOAA AWC METAR/TAF and FAA NAS status.
     # Optional FlightAware AeroAPI sync is automatically throttled to >=10h intervals in script.
-    - cron: "17 */2 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       force_aeroapi:
