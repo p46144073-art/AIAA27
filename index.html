@@ -2129,9 +2129,9 @@ h2{font-size:21px}
               <td data-label="組別與航段"><div class="v"><strong>華航組｜跨太平洋員工票</strong><br>1/7 TPE→SEA<br>1/22 YVR→TPE</div></td>
               <td data-label="狀態"><div class="v"><span class="status-booked">[候補／員工票]</span></div></td>
               <td data-label="航班與時刻" class="mono"><div class="v">去：CI022 (23:35 → 18:10)<br>回：CI031 (01:35 → 05:40+1)</div></td>
-              <td data-label="票種與行李"><div class="v">員工優待票<br>（依員工規定）</div></td>
-              <td data-label="單人實付" class="mono text-right"><div class="v"><strong>約 NT$1,600</strong></div></td>
-              <td data-label="備註"><div class="v">來回預估約 NT$1,600／人（含稅費估算，依實際開票結算為準）。</div></td>
+              <td data-label="票種與行李"><div class="v">ID00 員工優待票<br>（依員工規定）</div></td>
+              <td data-label="單人實付" class="mono text-right"><div class="v"><strong>NT$3,110</strong></div></td>
+              <td data-label="備註"><div class="v">每人去程 TPE → SEA NT$1,366，回程 YVR → TPE NT$1,744。</div></td>
             </tr>
             <tr data-role="ci">
               <td data-label="組別與航段"><div class="v"><strong>華航組｜去程單程</strong><br>1/8 SEA → MIA</div></td>
@@ -2151,8 +2151,8 @@ h2{font-size:21px}
             </tr>
             <tr class="row-focus" data-role="ci">
               <td data-label="組別與航段" colspan="3"><div class="v"><strong>華航組機票總計（北美兩段＋託運 US$45+45＋員工票來回）</strong></div></td>
-              <td data-label="票種與行李"><div class="v">NT$13,680 + US$231 + US$90 + NT$1,600</div></td>
-              <td data-label="單人實付" class="mono text-right"><div class="v"><strong>約 NT$25,915 / 人</strong><br><span class="muted">(純北美含行李約 NT$24,315)</span></div></td>
+              <td data-label="票種與行李"><div class="v">NT$13,680 + US$231 + US$90 + NT$3,110</div></td>
+              <td data-label="單人實付" class="mono text-right"><div class="v"><strong>約 NT$27,425 / 人</strong><br><span class="muted">(純北美含行李約 NT$24,315)</span></div></td>
               <td data-label="備註"><div class="v">未計美元段海外刷卡手續費；北美兩段獨立拆買，去程候補異動不牽連回程。</div></td>
             </tr>
           </tbody>
@@ -2460,7 +2460,7 @@ h2{font-size:21px}
               <div class="field"><label for="inCiGoTwd">去程 SEA→MIA 機票 (TWD)</label><input id="inCiGoTwd" type="number" step="10" class="input" value="13680"></div>
               <div class="field"><label for="inCiRetUsd">回程 MCO→YVR 機票 (USD)</label><input id="inCiRetUsd" type="number" step="1" class="input" value="231"></div>
               <div class="field"><label for="inCiBag">來回託運行李 US$45+45 (USD)</label><input id="inCiBag" type="number" step="5" class="input" value="90"></div>
-              <div class="field"><label for="inCiStaff">華航員工票來回預估 (TWD)</label><input id="inCiStaff" type="number" step="100" class="input" value="1600"></div>
+              <div class="field"><label for="inCiStaff">華航 ID00 來回（TWD／人）</label><input id="inCiStaff" type="number" step="1" class="input" value="3110"><small>桃園 → 西雅圖 NT$1,366，溫哥華 → 桃園 NT$1,744</small></div>
               <div class="field"><label for="inSeaHotel">1/7 西雅圖過夜預估 (TWD，未訂)</label><input id="inSeaHotel" type="number" step="1" class="input" value="2200"></div>
               <div class="field"><label for="inYvrHotel">溫哥華 5 晚住宿預估 (TWD，未訂)</label><input id="inYvrHotel" type="number" step="1" class="input" value="12500"></div>
               <div class="field span-2"><label for="inYvrAct">溫哥華市區交通與 eTA（不含威士拿及門票，CAD）</label><input id="inYvrAct" type="number" step="0.01" class="input" value="54.05"><small id="oldYvr"></small></div>
@@ -2699,7 +2699,7 @@ h2{font-size:21px}
         ciGoTwd: 13680,
         ciRetUsd: 231,
         ciBagUsd: 90,
-        ciStaff: 1600,
+        ciStaff: 1366 + 1744,
         seaHotel: 2200,
         yvrHotel: 12500,
         yvrActCad: 185,
@@ -2759,6 +2759,10 @@ h2{font-size:21px}
       }
 
       let state = loadState();
+      if (!state.id00Updated) {
+        if (Number(state.ciStaff) === 1600) state.ciStaff = DEFAULTS.ciStaff;
+        state.id00Updated = true;
+      }
       if (!state.reservationsDec29) {
         state.stay.mian = "Aloft Miami Doral, 3265 NW 107th Avenue, Doral, FL 33172";
         state.rentalEur = "confirmed";
@@ -3058,7 +3062,7 @@ function calculate() {
         const miscPer = num("esta") * usd + num("insNet");
         const ciItems = [
           { k: "北美機票＋來回託運", v: ciFlightTwd },
-          { k: "華航員工票來回預估", v: num("ciStaff") },
+          { k: "華航 ID00 來回", v: num("ciStaff") },
           { k: "8 天租車分攤 (1/3)", v: rentalPer },
           { k: "佛州住宿/停車/油費分攤", v: flSharedPer },
           { k: "佛州景點與樂園門票", v: flTicketsPer },
