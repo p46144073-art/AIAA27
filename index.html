@@ -2249,7 +2249,7 @@ h2{font-size:21px}
       <!-- 下方非對稱 8 : 4 -->
       <div class="grid-8-4" data-role="ci">
         <div>
-          <p class="muted">依 2026/12/31 提供的華航紀錄，僅更新 1/7 CI022 與 1/22 CI031。空位與員工候補均按 C／W／Y 排列。候補及載重仍以航空公司當日作業為準。</p><h3>華航員工票訂位趨勢（12/11 → 12/22 → 12/27 → 12/31）</h3>
+          <p class="muted">依 2027/01/02 提供的華航紀錄，更新 1/7 CI022 與 1/22 CI031，並保留歷史紀錄比較。空位與員工候補均按 C／W／Y 排列。候補及載重仍以航空公司當日作業為準。</p><h3>華航員工票訂位趨勢（12/11 → 12/22 → 12/27 → 12/31 → 1/2）</h3>
           <div class="table-scroll" style="margin-bottom:0;">
             <table style="min-width:640px;">
               <thead>
@@ -2267,9 +2267,9 @@ h2{font-size:21px}
                   <td data-label="航班與配置"><div class="v"><strong>1/7（四）CI022</strong><br><span class="mono muted">TPE T2 23:35 → SEA 18:10</span><br><span class="mono muted">A359 29/31/243 (303座)</span></div></td>
                   <td data-label="12/11 空位" class="mono"><div class="v">14/5/40 (59)</div></td>
                   <td data-label="12/22 空位" class="mono"><div class="v">14/4/28 (46)</div></td>
-                  <td data-label="最近空位與員工候補" class="mono"><div class="v"><strong>12/31 15/5/13 (33)</strong><br>候補 2/0/1<br><span class="muted">12/27 11/5/25 (41)<br>候補 0/0/0</span></div></td>
-                  <td data-label="訂位率" class="mono"><div class="v"><span class="redline">全 89.1%</span><br>Y 94.7%</div></td>
-                  <td data-label="趨勢判讀"><div class="v">較 12/27 少 8 席，經濟艙從 25 席降至 13 席。商務艙配置由 26 座調為 29 座。持續追蹤候補，1/6、1/8 沒有班次。</div></td>
+                  <td data-label="最近空位與員工候補" class="mono"><div class="v"><strong>1/2 15/5/12 (32)</strong><br>候補 2/0/3<br><span class="muted">12/31 15/5/13 (33)｜候補 2/0/1<br>12/27 11/5/25 (41)｜候補 0/0/0</span></div></td>
+                  <td data-label="訂位率" class="mono"><div class="v"><span class="redline">全 89.4%</span><br>Y 95.1%</div></td>
+                  <td data-label="趨勢判讀"><div class="v">較 12/31 減 1 席（Y 13→12），員工候補增至 2/0/3（Y 多 2 人）。Y 艙已破 95%，但 C/W 仍有 20 席餘位；1/6、1/8 無班次，持續緊盯候補。</div></td>
                 </tr>
                 <tr>
                   <td data-label="航班與配置"><div class="v"><strong>1/22（五）CI021</strong><br><span class="mono muted">SEA Main 00:10 → TPE T2 05:20+1</span><br><span class="mono muted">A359 32/31/243 (306座)</span></div></td>
@@ -2291,9 +2291,9 @@ h2{font-size:21px}
                   <td data-label="航班與配置"><div class="v"><strong>1/22（五）CI031</strong><br><span class="mono muted">YVR INTL 01:35 → TPE T2 05:40+1</span><br><span class="mono muted">B77W 40/62/256 (358座)</span></div></td>
                   <td data-label="12/11 空位" class="mono"><div class="v">26/41/139 (206)</div></td>
                   <td data-label="12/22 空位" class="mono"><div class="v">25/38/121 (184)</div></td>
-                  <td data-label="最近空位與員工候補" class="mono"><div class="v"><strong>12/31 21/40/108 (169)</strong><br>候補 0/0/1<br><span class="muted">12/27 25/37/112 (174)<br>候補 0/0/0</span></div></td>
-                  <td data-label="訂位率" class="mono"><div class="v">全 52.8%<br>Y 57.8%</div></td>
-                  <td data-label="趨勢判讀"><div class="v">較 12/27 少 5 席，經濟艙從 112 席降至 108 席。員工候補集中在經濟艙，共 1 人。</div></td>
+                  <td data-label="最近空位與員工候補" class="mono"><div class="v"><strong>1/2 22/40/101 (163)</strong><br>候補 0/0/1<br><span class="muted">12/31 21/40/108 (169)｜候補 0/0/1<br>12/27 25/37/112 (174)｜候補 0/0/0</span></div></td>
+                  <td data-label="訂位率" class="mono"><div class="v">全 54.5%<br>Y 60.5%</div></td>
+                  <td data-label="趨勢判讀"><div class="v">較 12/31 減 6 席（C +1、W 持平、Y 108→101），員工候補維持 0/0/1，全艙尚餘 163 席，空間充裕。</div></td>
                 </tr>
                 <tr>
                   <td data-label="航班與配置"><div class="v"><strong>1/23（六）CI031</strong><br><span class="mono muted">YVR INTL 01:35 → TPE T2 05:40+1</span><br><span class="mono muted">B77W 40/62/256 (358座)</span></div></td>
@@ -4583,7 +4583,7 @@ async function renderPrediction() {
     if (flight.noteKind === 'payload-ci022') {
       q4Lvl = (q2Lvl === 'high' || blockVsSched > 25) ? 'mid' : 'ok';
       q4Badge = q4Lvl === 'mid' ? '留意隔日接駁' : '過夜緩衝穩健';
-      q4Body = `抵達 SEA 後過夜，隔日 08:13 才接 <strong>AS 305</strong>（分開開票）。關鍵風險在 <strong>1/7 候補能否補上</strong>（12/31 經濟艙訂位率 94.7%），而非巡航誤差。`;
+      q4Body = `抵達 SEA 後過夜，隔日 08:13 才接 <strong>AS 305</strong>（分開開票）。關鍵風險在 <strong>1/7 候補能否補上</strong>（1/2 經濟艙訂位率 95.1%，候補 2/0/3），而非巡航誤差。`;
     } else if (flight.noteKind === 'conn-dl347') {
       q4Lvl = (blockVsSched > 15 || q2Lvl === 'high' || hasFaa) ? 'high' : 'mid';
       q4Badge = q4Lvl === 'high' ? '轉機偏緊' : '1h13m 留意';
