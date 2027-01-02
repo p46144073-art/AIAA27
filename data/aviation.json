@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2027-01-01T23:31:19Z",
+  "updatedAtUtc": "2027-01-02T05:54:20Z",
   "sources": {
     "awc": "https://aviationweather.gov/api/data/metar",
     "faa": "https://nasstatus.faa.gov/api/airport-status-information"
@@ -49,123 +49,18 @@
       "faa": true
     }
   ],
-  "metarTaf": {
-    "CYVR": {
-      "icao": "CYVR",
-      "obsTime": "2027-01-01T23:00:00.000Z",
-      "tempC": 8,
-      "dewpC": 6,
-      "wdir": 60,
-      "wspdKt": 5,
-      "wgstKt": null,
-      "visibSm": 20.0,
-      "ceilingFt": 4300,
-      "altimHpa": 1008.9,
-      "wxString": "",
-      "flightCategory": "VFR",
-      "rawMetar": "METAR CYVR 012300Z 06005KT 20SM BKN043 08/06 A2979 RMK SC7 SLP089",
-      "rawTaf": "TAF CYVR 012040Z 0121/0224 08010KT P6SM SCT040 BKN070 TEMPO 0121/0122 P6SM -SHRA BKN030 OVC070 FM020300 09005KT P6SM BKN040 PROB30 0207/0210 2SM BR FM021000 09005KT P6SM SCT008 OVC020 PROB30 0210/0216 1SM BR BKN008 OVC012 FM021800 09008KT P6SM SCT012 BKN025 TEMPO 0218/0224 6SM -SHRA BR OVC012 RMK NXT FCST BY 020000Z",
-      "tafHazards": []
-    },
-    "KMCO": {
-      "icao": "KMCO",
-      "obsTime": "2027-01-01T23:00:00.000Z",
-      "tempC": 17,
-      "dewpC": 7,
-      "wdir": 30,
-      "wspdKt": 7,
-      "wgstKt": null,
-      "visibSm": 10.0,
-      "ceilingFt": null,
-      "altimHpa": 1023.5,
-      "wxString": "",
-      "flightCategory": "VFR",
-      "rawMetar": "METAR KMCO 012253Z 03007KT 10SM FEW040 17/07 A3022",
-      "rawTaf": "TAF KMCO 012320Z 0200/0306 01005KT P6SM SKC FM020600 34004KT P6SM SKC TEMPO 0210/0214 3SM BR FM021500 32006KT P6SM SKC",
-      "tafHazards": []
-    },
-    "KMIA": {
-      "icao": "KMIA",
-      "obsTime": "2027-01-01T23:00:00.000Z",
-      "tempC": 21.1,
-      "dewpC": 10.6,
-      "wdir": 30,
-      "wspdKt": 5,
-      "wgstKt": null,
-      "visibSm": 10.0,
-      "ceilingFt": null,
-      "altimHpa": 1020.7,
-      "wxString": "",
-      "flightCategory": "VFR",
-      "rawMetar": "METAR KMIA 012253Z 03005KT 10SM SCT045 21/11 A3014 RMK AO2 SLP207 T02110106 $",
-      "rawTaf": "TAF KMIA 012320Z 0200/0306 04008KT P6SM FEW050 FM020300 34006KT P6SM SKC FM021400 35007KT P6SM SKC",
-      "tafHazards": []
-    },
-    "KSEA": {
-      "icao": "KSEA",
-      "obsTime": "2027-01-01T23:00:00.000Z",
-      "tempC": 8.3,
-      "dewpC": 1.7,
-      "wdir": 360,
-      "wspdKt": 6,
-      "wgstKt": null,
-      "visibSm": 10.0,
-      "ceilingFt": 13000,
-      "altimHpa": 1007.5,
-      "wxString": "",
-      "flightCategory": "VFR",
-      "rawMetar": "METAR KSEA 012253Z 36006KT 10SM FEW070 SCT110 BKN130 BKN200 08/02 A2975 RMK AO2 SLP081 T00830017 $",
-      "rawTaf": "TAF KSEA 012328Z 0200/0306 02007KT P6SM SCT100 FM020600 09005KT P6SM BKN100 FM021300 16005KT P6SM VCFG FEW025 OVC040 FM021800 17005KT P6SM BKN050 FM030500 15008KT P6SM VCSH BKN050",
-      "tafHazards": [
-        "濃霧低能見度 (FG)"
-      ]
-    },
-    "KSFO": {
-      "icao": "KSFO",
-      "obsTime": "2027-01-01T23:00:00.000Z",
-      "tempC": 11.7,
-      "dewpC": 6.1,
-      "wdir": 350,
-      "wspdKt": 3,
-      "wgstKt": null,
-      "visibSm": 10.0,
-      "ceilingFt": 15000,
-      "altimHpa": 999.1,
-      "wxString": "",
-      "flightCategory": "VFR",
-      "rawMetar": "METAR KSFO 012256Z 35003KT 10SM FEW005 FEW017 BKN150 BKN180 12/06 A2950 RMK AO2 SLP988 T01170061",
-      "rawTaf": "TAF KSFO 012103Z 0121/0224 16005KT P6SM VCSH BKN050 OVC150 FM020300 31010KT P6SM BKN050 FM020500 31015G25KT P6SM SCT250 FM021200 29020G30KT P6SM SCT250 FM022000 31015KT P6SM SCT050",
-      "tafHazards": [
-        "TAF 預報強陣風達 30 kt"
-      ]
-    },
-    "RCTP": {
-      "icao": "RCTP",
-      "obsTime": "2027-01-01T23:00:00.000Z",
-      "tempC": 13,
-      "dewpC": 9,
-      "wdir": 40,
-      "wspdKt": 14,
-      "wgstKt": null,
-      "visibSm": 6.0,
-      "ceilingFt": 2800,
-      "altimHpa": 1027,
-      "wxString": "",
-      "flightCategory": "MVFR",
-      "rawMetar": "METAR RCTP 012300Z 04014KT 9999 FEW015 BKN028 13/09 Q1027 NOSIG RMK A3035",
-      "rawTaf": "TAF RCTP 012300Z 0200/0306 05015KT 9999 FEW015 BKN032 TEMPO 0200/0206 FEW010 BKN020 TEMPO 0206/0210 FEW010 BKN020",
-      "tafHazards": []
-    }
-  },
+  "metarTaf": {},
   "faaNas": {
-    "updateTime": "Fri Jan 1 23:30:26 2027 GMT",
+    "updateTime": "Sat Jan 2 05:53:52 2027 GMT",
     "airports": {
       "MCO": [],
       "MIA": [],
       "SEA": [],
       "SFO": []
     },
-    "nationalCount": 11
+    "nationalCount": 6
   },
-  "errors": []
+  "errors": [
+    "AWC METAR/TAF fetch error: HTTP Error 502: Bad Gateway"
+  ]
 }
